@@ -1,5 +1,5 @@
 #NEXUS
-[written Tue Oct 29 18:11:02 ART 2024 by Mesquite  version 3.81 (build 955) at Jorge-MacBook-Pro.local/127.0.0.1]
+[written Wed Oct 30 14:15:05 ART 2024 by Mesquite  version 3.81 (build 955) at Jorge-MacBook-Pro.local/127.0.0.1]
 
 BEGIN TAXA;
 	TITLE Taxa;
@@ -4557,7 +4557,7 @@ Begin MESQUITE;
 		MESQUITESCRIPTVERSION 2;
 		TITLE AUTO;
 		tell ProjectCoordinator;
-		timeSaved 1730236262875;
+		timeSaved 1730308505476;
 		getEmployee #mesquite.minimal.ManageTaxa.ManageTaxa;
 		tell It;
 			setID 0 1298567559463790215;
@@ -4653,6 +4653,7 @@ Begin MESQUITE;
 					tell It;
 						setTool mesquite.charMatrices.BasicDataWindowMaker.BasicDataWindow.ibeam;
 					endTell;
+					setActive;
 					setTool mesquite.charMatrices.BasicDataWindowMaker.BasicDataWindow.ibeam;
 					colorCells  #mesquite.charMatrices.ColorByState.ColorByState;
 				tell It;
@@ -4798,7 +4799,6 @@ Begin MESQUITE;
 					tell It;
 						setTool mesquite.lists.CharacterList.CharacterListWindow.ibeam;
 					endTell;
-					setActive;
 				endTell;
 				showWindow;
 				getEmployee #mesquite.lists.CharListAnnotPanel.CharListAnnotPanel;
