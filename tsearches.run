@@ -8,6 +8,7 @@ groupme	/* tree group */
 ;
 set parl pmode ;
 set parl 0 ;
+timeout 00:03:00 ;
 quote PARL is 'parl';
 
 /* tree searches for Baboth et a. */
