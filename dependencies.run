@@ -33,10 +33,12 @@ xlinks
 	185 :1 { (192 1) | (192 2) }
 	;
 
+
 xlinks 
-	203 :2 < +1 206 1 >
 	206 :1 < +1 204 0 >
-	; /* The second condition has been penalized */
+	203 :2 < +1 206 1 >
+	;	/* The second condition has been penalized.
+
 
 xlinks
 	208 :0 <+1 209 1 >
@@ -49,12 +51,14 @@ xlinks
 xlinks
 	217 :0 <+1 236 0 >
 	217 :1 { (236 1) | (236 2) }
-	; /* first condition was penalized */
+	;	/* first condition was penalized */
+
 
 xlinks
 	210 :0 | 210 :1 <+1 237 0 >
 	210 :2 | 210 :3 < 237 1 >
-	; /* first condition penalized */
+	;	/* first condition penalized */
+
 
 xlinks
 	249 :1 & 252 :1 < 237 0 >

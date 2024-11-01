@@ -1,23 +1,19 @@
+tgr noauto;
 macro = ;
 hold 100/1000;
+collapse - ;
 
 var :
-parl 	/* are you running parallel? */
+parl	/* are you running parallel? */
 Kvalue	/* concavity explored */
 groupme	/* tree group */
 ;
 set parl pmode ;
-set parl 0 ;
 timeout 00:03:00 ;
 quote PARL is 'parl';
 
 /* tree searches for Baboth et a. */
 
-outgroup Deltatheridium ;
-
-agroup =0 (Eutheria_and_other) Prokennalestes Maelestes Asioryctes UF_27881 ;
-
-taxc -  {Eutheria_and_other} ;
 
 k0;
 
@@ -25,11 +21,11 @@ k0;
 xli ] ;
 pi - ;
 	if ('parl')
-		xm : replic 8 hit 10 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
+		xm : replic 8 hit 10 drift 15 norat norss noxss nocss nofuse;
 		ptnt begin ewNODEP_parallel 8= xm;;return;
-		ptnt wait [1200] ();
+		ptnt wait [2400];
 		ptnt get . ;
-		sort ; best ; bb ;
+		sort ; best ; bb ; 
 
 		else
 		
@@ -42,9 +38,9 @@ pi - ;
 xli [ ;
 pi - ;
 	if ('parl')
-		xm : replic 8 hit 10 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
+		xm : replic 8 hit 10 drift 15 norat norss noxss nocss nofuse ;
 		ptnt begin ewDEP_parallel 8= xm;;return;
-		ptnt wait [1200] ();
+		ptnt wait [1200];
 		ptnt get . ;
 		sort ; best ; bb ;
 
@@ -55,7 +51,7 @@ pi - ;
 		end
 	tgroup =1 (ew_dep) . ; tv > ; k0 ;
 
-
+	
 
 /* Searches under extended implied weighting and no dependencies */
 set groupme 1;
@@ -69,7 +65,7 @@ loop 5+5 25
 	if ('parl')
 		xm : replic 8 hit 10 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
 		ptnt begin xpiNODEP_parallel 8= xm;;return;
-		ptnt wait [1200] ();
+		ptnt wait [2400];
 		ptnt get . ;
 		sort ; best ; bb ;
 
@@ -91,9 +87,9 @@ loop 5+5 25
 	xpi (*0.5 ;
 	xpi ({1}{2}{3}{4}{5}{6}{7}{8} /'Kvalue';
 	if ('parl')
-		xm : replic 8 hit 10 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
+		xm : replic 8 hit 10 drift 15 norat norss noxss nocss nofuse;
 		ptnt begin xpiDEP_parallel 8= xm;;return;
-		ptnt wait [1200] ();
+		ptnt wait [1200];
 		ptnt get . ;
 		sort ; best ; bb ;
 
@@ -110,4 +106,5 @@ loop 5+5 25
 tv < ; 
 tgroup ;
 macro - ;
+tgr auto;
 p/;
