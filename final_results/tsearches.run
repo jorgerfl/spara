@@ -3,16 +3,25 @@ macro = ;
 hold 100/1000;
 collapse - ;
 
+
+agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromiciops_gliroides ;
+force + [{0}] ;
+const = ; 
+
+
 var :
 parl	/* are you running parallel? */
 Kvalue	/* concavity explored */
 groupme	/* tree group */
+tarsup	/* target tree in resampling */
 ;
+
 set parl pmode ;
-timeout 00:03:00 ;
+set parl 0 ;
+timeout 01:00:00 ;
 quote PARL is 'parl';
 
-/* tree searches for Baboth et a. */
+/* Tree searches for Baboth et a. */
 
 
 k0;
@@ -33,6 +42,20 @@ pi - ;
 		bb ;
 		end
 	tsave * final_tree-ewnodep.tre ; save ; tsa/ ;
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample replic 100 boot freq nogc from 'tarsup';
+			ttag &ewnodep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample replic 100 boot freq nogc from 0;
+			ttag &ewnodep_support.svg ;
+			ttag - ;
+
+		end
 
 /* Searches under equal weighting and dependencies */
 xli [ ;
@@ -50,9 +73,21 @@ pi - ;
 		bb ;
 		end
 	tsave * final_tree-ewdep.tre ; save ; tsa/ ;
-	tgroup =1 (ew_dep) . ; tv > ; k0 ;
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample replic 100 boot freq nogc from 'tarsup';
+			ttag &ewdep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample replic 100 boot freq nogc from 0;
+			ttag &ewdep_support.svg ;
+			ttag - ;
 
-	
+		end
+
 
 /* Searches under extended implied weighting and no dependencies */
 set groupme 1;
@@ -76,6 +111,20 @@ loop 5+5 25
 		bb ;
 		end
 	tsave * final_tree-'Kvalue'nodep.tre ; save ; tsa/ ;
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample replic 100 boot freq nogc from 'tarsup';
+			ttag &'Kvalue'nodep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample replic 100 boot freq nogc from 0;
+			ttag &'Kvalue'nodep_support.svg ;
+			ttag - ;
+
+		end
 
 	set groupme ++ ;
 	tgroup ='groupme' ('Kvalue'_nodep) . ; tv > ; k0 ;
@@ -102,6 +151,21 @@ loop 5+5 25
 		bb ;
 		end
 	tsave * final_tree-'Kvalue'dep.tre ; save ; tsa/ ;
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample replic 100 boot freq nogc from 'tarsup';
+			ttag &'Kvalue'dep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample replic 100 boot freq nogc from 0;
+			ttag &'Kvalue'dep_support.svg ;
+			ttag - ;
+
+		end
+
 	set groupme ++ ;
 	tgroup ='groupme' ('Kvalue'_dep) . ; tv > ; k0 ;
 
