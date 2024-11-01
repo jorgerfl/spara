@@ -32,7 +32,7 @@ pi - ;
 		xm = hit 2 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
 		bb ;
 		end
-	tgroup =0 (ew_nodep) . ; tv > ; k0 ;
+	tsave * final_tree-ewnodep.tre ; save ; tsa/ ;
 
 /* Searches under equal weighting and dependencies */
 xli [ ;
@@ -49,6 +49,7 @@ pi - ;
 		xm = hit 2 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
 		bb ;
 		end
+	tsave * final_tree-ewdep.tre ; save ; tsa/ ;
 	tgroup =1 (ew_dep) . ; tv > ; k0 ;
 
 	
@@ -74,6 +75,8 @@ loop 5+5 25
 		xm = replic 5 hit 5 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
 		bb ;
 		end
+	tsave * final_tree-'Kvalue'nodep.tre ; save ; tsa/ ;
+
 	set groupme ++ ;
 	tgroup ='groupme' ('Kvalue'_nodep) . ; tv > ; k0 ;
 
@@ -98,6 +101,7 @@ loop 5+5 25
 		xm = replic 5 hit 5 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
 		bb ;
 		end
+	tsave * final_tree-'Kvalue'dep.tre ; save ; tsa/ ;
 	set groupme ++ ;
 	tgroup ='groupme' ('Kvalue'_dep) . ; tv > ; k0 ;
 
