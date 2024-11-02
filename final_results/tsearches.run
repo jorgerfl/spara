@@ -17,7 +17,6 @@ tarsup	/* target tree in resampling */
 ;
 
 set parl pmode ;
-set parl 0 ;
 timeout 01:00:00 ;
 quote PARL is 'parl';
 

@@ -28,11 +28,11 @@
 <line x1="195" y1="465" x2="166" y2="465" />
 <line x1="166" y1="430" x2="137" y2="430" />
 <line x1="195" y1="395" x2="166" y2="395" />
-<line x1="224" y1="340" x2="195" y2="340" />
-<line x1="253" y1="355" x2="224" y2="355" />
-<line x1="195" y1="322" x2="166" y2="322" />
-<line x1="202" y1="260" x2="166" y2="260" />
-<line x1="231" y1="275" x2="202" y2="275" />
+<line x1="231" y1="340" x2="202" y2="340" />
+<line x1="260" y1="355" x2="231" y2="355" />
+<line x1="202" y1="322" x2="166" y2="322" />
+<line x1="195" y1="260" x2="166" y2="260" />
+<line x1="224" y1="275" x2="195" y2="275" />
 <line x1="166" y1="273" x2="137" y2="273" />
 <line x1="137" y1="267" x2="108" y2="267" />
 <line x1="166" y1="195" x2="137" y2="195" />
@@ -72,13 +72,13 @@
 <line x1="215" y1="445" x2="195" y2="445" />
 <line x1="215" y1="385" x2="195" y2="385" />
 <line x1="215" y1="405" x2="195" y2="405" />
-<line x1="273" y1="345" x2="253" y2="345" />
-<line x1="244" y1="325" x2="224" y2="325" />
-<line x1="273" y1="365" x2="253" y2="365" />
-<line x1="215" y1="305" x2="195" y2="305" />
-<line x1="222" y1="245" x2="202" y2="245" />
-<line x1="251" y1="265" x2="231" y2="265" />
-<line x1="251" y1="285" x2="231" y2="285" />
+<line x1="280" y1="345" x2="260" y2="345" />
+<line x1="251" y1="325" x2="231" y2="325" />
+<line x1="280" y1="365" x2="260" y2="365" />
+<line x1="222" y1="305" x2="202" y2="305" />
+<line x1="215" y1="245" x2="195" y2="245" />
+<line x1="244" y1="265" x2="224" y2="265" />
+<line x1="244" y1="285" x2="224" y2="285" />
 <line x1="157" y1="105" x2="137" y2="105" />
 <line x1="186" y1="225" x2="166" y2="225" />
 <line x1="157" y1="125" x2="137" y2="125" />
@@ -117,11 +117,11 @@
 <line x1="196" y1="425" x2="196" y2="506" />
 <line x1="167" y1="395" x2="167" y2="465" />
 <line x1="196" y1="385" x2="196" y2="405" />
-<line x1="225" y1="325" x2="225" y2="355" />
-<line x1="254" y1="345" x2="254" y2="365" />
-<line x1="196" y1="305" x2="196" y2="340" />
-<line x1="203" y1="245" x2="203" y2="275" />
-<line x1="232" y1="265" x2="232" y2="285" />
+<line x1="232" y1="325" x2="232" y2="355" />
+<line x1="261" y1="345" x2="261" y2="365" />
+<line x1="203" y1="305" x2="203" y2="340" />
+<line x1="196" y1="245" x2="196" y2="275" />
+<line x1="225" y1="265" x2="225" y2="285" />
 <line x1="167" y1="225" x2="167" y2="322" />
 <line x1="138" y1="105" x2="138" y2="430" />
 <line x1="167" y1="185" x2="167" y2="205" />
@@ -167,13 +167,13 @@
 <text x="221" y="447" stroke-width="1">Mayulestes_ferox</text>
 <text x="221" y="387" stroke-width="1">Andinodelphys_cochabambensis</text>
 <text x="221" y="407" stroke-width="1">Pucadelphys_andinus</text>
-<text x="279" y="347" stroke-width="1">Thylacinus_cynocephalus</text>
-<text x="250" y="327" stroke-width="1">Sminthopsis_crassicaudata</text>
-<text x="279" y="367" stroke-width="1">Dasyurus_spp.</text>
-<text x="221" y="307" stroke-width="1">Dromiciops_gliroides</text>
-<text x="228" y="247" stroke-width="1">Monodelphis_spp.</text>
-<text x="257" y="267" stroke-width="1">Metachirus_nudicaudatus</text>
-<text x="257" y="287" stroke-width="1">Didelphis_albiventris</text>
+<text x="286" y="347" stroke-width="1">Thylacinus_cynocephalus</text>
+<text x="257" y="327" stroke-width="1">Sminthopsis_crassicaudata</text>
+<text x="286" y="367" stroke-width="1">Dasyurus_spp.</text>
+<text x="228" y="307" stroke-width="1">Dromiciops_gliroides</text>
+<text x="221" y="247" stroke-width="1">Monodelphis_spp.</text>
+<text x="250" y="267" stroke-width="1">Metachirus_nudicaudatus</text>
+<text x="250" y="287" stroke-width="1">Didelphis_albiventris</text>
 <text x="163" y="107" stroke-width="1">Mimoperadectes_spp.</text>
 <text x="192" y="227" stroke-width="1">Herpetotherium_fugax</text>
 <text x="163" y="127" stroke-width="1">Asiatherium_reshetovi</text>
@@ -187,42 +187,42 @@
 <text x="33" y="27" stroke-width="1">Deltatheridium_pretrituberculare</text>
 </g>
 <g stroke-width="2" stroke="black" font-family="Verdana" font-style="regular" font-size="12">
-<text filter="url(#solid)" x="288" y="523" stroke-width="1">60</text>
-<text filter="url(#solid)" x="317" y="541" stroke-width="1">59</text>
-<text filter="url(#solid)" x="346" y="556" stroke-width="1">76</text>
-<text filter="url(#solid)" x="444" y="963" stroke-width="1">22</text>
-<text filter="url(#solid)" x="473" y="981" stroke-width="1">27</text>
-<text filter="url(#solid)" x="502" y="996" stroke-width="1">40</text>
-<text filter="url(#solid)" x="415" y="944" stroke-width="1">33</text>
-<text filter="url(#solid)" x="444" y="896" stroke-width="1">88</text>
-<text filter="url(#solid)" x="386" y="907" stroke-width="1">24</text>
-<text filter="url(#solid)" x="415" y="871" stroke-width="1">75</text>
-<text filter="url(#solid)" x="328" y="836" stroke-width="1">24</text>
+<text filter="url(#solid)" x="288" y="523" stroke-width="1">61</text>
+<text filter="url(#solid)" x="317" y="541" stroke-width="1">65</text>
+<text filter="url(#solid)" x="346" y="556" stroke-width="1">79</text>
+<text filter="url(#solid)" x="444" y="963" stroke-width="1">27</text>
+<text filter="url(#solid)" x="473" y="981" stroke-width="1">17</text>
+<text filter="url(#solid)" x="502" y="996" stroke-width="1">41</text>
+<text filter="url(#solid)" x="415" y="944" stroke-width="1">35</text>
+<text filter="url(#solid)" x="444" y="896" stroke-width="1">91</text>
+<text filter="url(#solid)" x="386" y="907" stroke-width="1">33</text>
+<text filter="url(#solid)" x="415" y="871" stroke-width="1">56</text>
+<text filter="url(#solid)" x="328" y="836" stroke-width="1">30</text>
 <text filter="url(#solid)" x="357" y="866" stroke-width="1">11</text>
 <text filter="url(#solid)" x="377" y="776" stroke-width="1">22</text>
-<text filter="url(#solid)" x="308" y="789" stroke-width="1">5</text>
-<text filter="url(#solid)" x="328" y="743" stroke-width="1">3</text>
-<text filter="url(#solid)" x="348" y="761" stroke-width="1">12</text>
-<text filter="url(#solid)" x="366" y="676" stroke-width="1">35</text>
-<text filter="url(#solid)" x="230" y="549" stroke-width="1">82</text>
-<text filter="url(#solid)" x="259" y="612" stroke-width="1">10</text>
-<text filter="url(#solid)" x="288" y="702" stroke-width="1">4</text>
-<text filter="url(#solid)" x="308" y="616" stroke-width="1">18</text>
-<text filter="url(#solid)" x="337" y="646" stroke-width="1">10</text>
-<text filter="url(#solid)" x="366" y="616" stroke-width="1">54</text>
-<text filter="url(#solid)" x="201" y="507" stroke-width="1">78</text>
-<text filter="url(#solid)" x="172" y="466" stroke-width="1">54</text>
-<text filter="url(#solid)" x="143" y="431" stroke-width="1">41</text>
-<text filter="url(#solid)" x="172" y="396" stroke-width="1">89</text>
-<text filter="url(#solid)" x="201" y="341" stroke-width="1">60</text>
-<text filter="url(#solid)" x="230" y="356" stroke-width="1">51</text>
-<text filter="url(#solid)" x="172" y="323" stroke-width="1">99</text>
-<text filter="url(#solid)" x="172" y="261" stroke-width="1">100</text>
-<text filter="url(#solid)" x="208" y="276" stroke-width="1">66</text>
-<text filter="url(#solid)" x="143" y="274" stroke-width="1">44</text>
-<text filter="url(#solid)" x="114" y="268" stroke-width="1">28</text>
-<text filter="url(#solid)" x="143" y="196" stroke-width="1">99</text>
-<text filter="url(#solid)" x="85" y="177" stroke-width="1">43</text>
+<text filter="url(#solid)" x="308" y="789" stroke-width="1">1</text>
+<text filter="url(#solid)" x="328" y="743" stroke-width="1">6</text>
+<text filter="url(#solid)" x="348" y="761" stroke-width="1">10</text>
+<text filter="url(#solid)" x="366" y="676" stroke-width="1">36</text>
+<text filter="url(#solid)" x="230" y="549" stroke-width="1">81</text>
+<text filter="url(#solid)" x="259" y="612" stroke-width="1">12</text>
+<text filter="url(#solid)" x="288" y="702" stroke-width="1">2</text>
+<text filter="url(#solid)" x="308" y="616" stroke-width="1">19</text>
+<text filter="url(#solid)" x="337" y="646" stroke-width="1">13</text>
+<text filter="url(#solid)" x="366" y="616" stroke-width="1">64</text>
+<text filter="url(#solid)" x="201" y="507" stroke-width="1">82</text>
+<text filter="url(#solid)" x="172" y="466" stroke-width="1">58</text>
+<text filter="url(#solid)" x="143" y="431" stroke-width="1">35</text>
+<text filter="url(#solid)" x="172" y="396" stroke-width="1">85</text>
+<text filter="url(#solid)" x="208" y="341" stroke-width="1">54</text>
+<text filter="url(#solid)" x="237" y="356" stroke-width="1">48</text>
+<text filter="url(#solid)" x="172" y="323" stroke-width="1">100</text>
+<text filter="url(#solid)" x="172" y="261" stroke-width="1">99</text>
+<text filter="url(#solid)" x="201" y="276" stroke-width="1">63</text>
+<text filter="url(#solid)" x="143" y="274" stroke-width="1">53</text>
+<text filter="url(#solid)" x="114" y="268" stroke-width="1">27</text>
+<text filter="url(#solid)" x="143" y="196" stroke-width="1">98</text>
+<text filter="url(#solid)" x="85" y="177" stroke-width="1">33</text>
 <text filter="url(#solid)" x="13" y="83" stroke-width="1">100</text>
 <text filter="url(#solid)" x="49" y="121" stroke-width="1">100</text>
 </g>
