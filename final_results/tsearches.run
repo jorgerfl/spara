@@ -118,7 +118,7 @@ loop 5+5 25
 
 
 
-	/*	support values
+	/*	support values*/
 	if(ntrees >= 1)
 			ne * ;
 			set tarsup ntrees ;
@@ -133,7 +133,7 @@ loop 5+5 25
 			ttag - ;
 
 		end
-		*/
+
 
 	stop
 
@@ -175,7 +175,7 @@ loop 5+5 25
 				tsave * suboptimalDEP_'Kvalue'.tre ; save {1} ; tsave /;
 				tch 0.'ot';
 
-	/* support values 
+	/* support values */ 
 	if(ntrees >= 1)
 			ne * ;
 			set tarsup ntrees ;
@@ -190,7 +190,7 @@ loop 5+5 25
 			ttag - ;
 
 		end
-	*/
+
 
 
 
