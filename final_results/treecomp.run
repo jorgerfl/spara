@@ -1,0 +1,15 @@
+macro = ; 
+
+	/* ------------------------------------------------------------------------ *\
+	|| Pairwise comparison between trees derived from each analytical condition ||
+	\* ------------------------------------------------------------------------ */
+
+var :
+simspr[12]	/* Similarity by SPR moves */
+simnod[12]	/* Similarity by proportion of shared nodes */
+;
+
+
+
+macro - ;
+p/;
