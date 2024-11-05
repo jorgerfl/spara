@@ -5,11 +5,105 @@ macro = ;
 	\* ------------------------------------------------------------------------ */
 
 var :
-simspr[12]	/* Similarity by SPR moves */
-simnod[12]	/* Similarity by proportion of shared nodes */
+simspr[12,12]	/* Similarity by SPR moves */
+simnod[12,12]	/* Similarity by proportion of shared nodes */
+gt		/* target tree group */
+agt		/* alternative tre group */
+counter		/* counts the number of comparisons */
+pos_x[12]	/* position of the square in the plot */
+pos_y[12]	/* position of the square in the plot */
+R		/* rgb for simspr */
+G		/* rgb for simspr */
+B		/* rgb for simspr */
 ;
 
+k0 ;
+collapse - ;
+tgroup - . ;
+tgroup auto ;
 
+p ewnodep.tre ;
+p ewdep.tre ;
+p 5nodep.tre ;
+p 10nodep.tre ;
+p 15nodep.tre ;
+p 20nodep.tre ;
+p 25nodep.tre ;
+p 5dep.tre ;
+p 10dep.tre ;
+p 15dep.tre ;
+p 20dep.tre ;
+p 25dep.tre ;
+
+cls;clb;
+
+loop =grtar 0 11 /* there are 12 groups */
+	set gt #grtar ;
+	loop =other_group 0 11 /* group where trees to be compared are included */
+		set agt #other_group ;
+		if ('gt' != 'agt') /* gt = rows, agt = columns */
+			set counter 0 ;
+			loop =target 0 ntrees /* trees in the gt group */
+				if(isintgroup['gt' #target])
+					loop =compared 0 ntrees /* trees to compare */
+						if(isintgroup['agt' #compared])
+							set counter ++ ;
+							set simspr['gt', 'agt'] += sprsim [#target #compared] ;
+							end
+						stop
+				end
+			stop
+			set simspr['gt', 'agt'] ('simspr['gt', 'agt']'/'counter') ;
+		else
+			set simspr['gt', 'agt'] 1 ;
+		end
+	stop
+stop
+
+
+sil = console ;
+loop 0 11
+set pos_x[#1] ((#1*60)+70);
+set pos_y[#1] ((#1*60)+70);
+stop
+
+quote /, ewnodep.tre, ewdep.tre, 5nodep.tre, 10nodep.tre, 15nodep.tre, 20nodep.tre, 25nodep.tre, 5dep.tre, 10dep.tre, 15dep.tre, 20dep.tre, 25dep.tre &10;
+lquote [ ; 
+log plot.svg;
+quote &10&10;
+quote <svg width=&34 900&34&32	height=&34 900&34&32		xmlns=&34http://www.w3.org/2000/svg&34> &10;
+
+loop =row 0 11
+	/*quote $tgroup #row, ;*/
+	loop =col 0 11
+
+		quote $tgroup #row, $tgroup #col;
+
+		/*set simspr[#row, #col] ('simspr[#row, #col]'*(-1)) ;*/
+		set R (255-('simspr[#row, #col]'*255)) ;
+		set B (255-('simspr[#row, #col]'*255)) ;
+		set G '/.2B';
+
+		quote
+		<rect
+		width=	&34 59.5&34&32
+		height=	&34 59.5&34&32 
+		x=		&34 'pos_x[#col]'&34&32
+		y=		&34 'pos_y[#row]'&34&32 
+		stroke=	&34none&34&32
+		fill=	&34rgb('R','G','/.2B')&34&32 
+		style=	&34fill-opacity:'/.2simspr[#row, #col]'&59stroke-opacity:0.5&34
+		/>&10;
+	stop
+	quote &10;
+stop
+quote </svg>;
+log/;
+sil - console ;
+lquote] ;
 
 macro - ;
 p/;
+
+quote :<rect width=&34 'sq_size'&34&32 height=&34 'sq_size'&34&32 x=&34 'posx[#tre]'&34&32 y=&34 'posy[0]'&34&32 stroke=&34black&34&32 fill=&34rgb('R','G','B')&34&32
+ style=&34fill-opacity:'opacity'&59stroke-opacity:'opacity'&34 />&10;
