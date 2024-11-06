@@ -1,13 +1,28 @@
 
 
-<svg width="900" height="900" 	xmlns="http://www.w3.org/2000/svg"> 
+<svg width="2500" height="900" 	xmlns="http://www.w3.org/2000/svg"> 
 <defs>
-    	<linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%" >
-      		<stop offset="0%" style="stop-color:white;stop-opacity:1" />
-      		<stop offset="100%" style="stop-color:red;stop-opacity:1" />
-    	</linearGradient>
-  	</defs>
-  	<rect width="200" height="50" fill="url(#gradient1)" />
+	<linearGradient id="gradient1" x1="100%" y1="0%" x2="100%" y2="100%" >
+		<stop offset="0%" style="stop-color:white;stop-opacity:1" />
+		<stop offset="100%" style="stop-color:red;stop-opacity:1" />
+	</linearGradient>
+	</defs>
+	<rect x="900" y="400" width="50" height="175" fill="url(#gradient1)" />
+<text 
+	x="880" 
+	y="370" 
+	font-family="Arial" 	font-size="16" 	fill="black" >SPR similarity
+	</text> 
+<text 
+	x="950" 
+	y="400" 
+	font-family="Arial" 	font-size="14" 	fill="black" >-- 1
+	</text> 
+<text 
+	x="950" 
+	y="578" 
+	font-family="Arial" 	font-size="14" 	fill="black" >-- 0.7
+	</text> 
 <text x="175" y="90" font="5" fill="black" transform="rotate(45 175 50)" text-anchor="end" >
 ewnodep.tre
 </text>
@@ -83,83 +98,83 @@ ewdep.tre
 ewnodep.tre, ewnodep.tre: 1 (255)
 <rect
 width=	"59.5" height=	"59.5" x=	"125" y=	"100" stroke=	"none" fill=	"rgb(255.00,255.00,255.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, ewdep.tre: 0.919585 (186.158925)
+ewnodep.tre, ewdep.tre: 0.918759 (185.451810)
 <rect
-width=	"59.5" height=	"59.5" x=	"185" y=	"100" stroke=	"none" fill=	"rgb(255.00,186.16,186.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 5nodep.tre: 0.720167 (15.442800)
+width=	"59.5" height=	"59.5" x=	"185" y=	"100" stroke=	"none" fill=	"rgb(255.00,185.45,185.45)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 5nodep.tre: 0.723867 (18.610155)
 <rect
-width=	"59.5" height=	"59.5" x=	"245" y=	"100" stroke=	"none" fill=	"rgb(255.00,15.44,15.44)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 10nodep.tre: 0.810823 (93.050775)
+width=	"59.5" height=	"59.5" x=	"245" y=	"100" stroke=	"none" fill=	"rgb(255.00,18.61,18.61)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 10nodep.tre: 0.816836 (98.198460)
 <rect
-width=	"59.5" height=	"59.5" x=	"305" y=	"100" stroke=	"none" fill=	"rgb(255.00,93.05,93.05)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 15nodep.tre: 0.817068 (98.396850)
+width=	"59.5" height=	"59.5" x=	"305" y=	"100" stroke=	"none" fill=	"rgb(255.00,98.20,98.20)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 15nodep.tre: 0.823312 (103.742160)
 <rect
-width=	"59.5" height=	"59.5" x=	"365" y=	"100" stroke=	"none" fill=	"rgb(255.00,98.40,98.40)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 20nodep.tre: 0.817068 (98.396850)
+width=	"59.5" height=	"59.5" x=	"365" y=	"100" stroke=	"none" fill=	"rgb(255.00,103.74,103.74)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 20nodep.tre: 0.823312 (103.742160)
 <rect
-width=	"59.5" height=	"59.5" x=	"425" y=	"100" stroke=	"none" fill=	"rgb(255.00,98.40,98.40)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 25nodep.tre: 0.817068 (98.396850)
+width=	"59.5" height=	"59.5" x=	"425" y=	"100" stroke=	"none" fill=	"rgb(255.00,103.74,103.74)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 25nodep.tre: 0.823312 (103.742160)
 <rect
-width=	"59.5" height=	"59.5" x=	"485" y=	"100" stroke=	"none" fill=	"rgb(255.00,98.40,98.40)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 5dep.tre: 0.778446 (65.333805)
+width=	"59.5" height=	"59.5" x=	"485" y=	"100" stroke=	"none" fill=	"rgb(255.00,103.74,103.74)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 5dep.tre: 0.780296 (66.917355)
 <rect
-width=	"59.5" height=	"59.5" x=	"545" y=	"100" stroke=	"none" fill=	"rgb(255.00,65.33,65.33)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 10dep.tre: 0.816142 (97.604310)
+width=	"59.5" height=	"59.5" x=	"545" y=	"100" stroke=	"none" fill=	"rgb(255.00,66.92,66.92)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 10dep.tre: 0.822387 (102.950385)
 <rect
-width=	"59.5" height=	"59.5" x=	"605" y=	"100" stroke=	"none" fill=	"rgb(255.00,97.60,97.60)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 15dep.tre: 0.816142 (97.604310)
+width=	"59.5" height=	"59.5" x=	"605" y=	"100" stroke=	"none" fill=	"rgb(255.00,102.95,102.95)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 15dep.tre: 0.822387 (102.950385)
 <rect
-width=	"59.5" height=	"59.5" x=	"665" y=	"100" stroke=	"none" fill=	"rgb(255.00,97.60,97.60)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 20dep.tre: 0.816142 (97.604310)
+width=	"59.5" height=	"59.5" x=	"665" y=	"100" stroke=	"none" fill=	"rgb(255.00,102.95,102.95)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 20dep.tre: 0.822387 (102.950385)
 <rect
-width=	"59.5" height=	"59.5" x=	"725" y=	"100" stroke=	"none" fill=	"rgb(255.00,97.60,97.60)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewnodep.tre, 25dep.tre: 0.932007 (196.793190)
+width=	"59.5" height=	"59.5" x=	"725" y=	"100" stroke=	"none" fill=	"rgb(255.00,102.95,102.95)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewnodep.tre, 25dep.tre: 0.929232 (194.417355)
 <rect
-width=	"59.5" height=	"59.5" x=	"785" y=	"100" stroke=	"none" fill=	"rgb(255.00,196.79,196.79)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"785" y=	"100" stroke=	"none" fill=	"rgb(255.00,194.42,194.42)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
-ewdep.tre, ewnodep.tre: 0.919602 (186.173460)
+ewdep.tre, ewnodep.tre: 0.918098 (184.885965)
 <rect
-width=	"59.5" height=	"59.5" x=	"125" y=	"160" stroke=	"none" fill=	"rgb(255.00,186.17,186.17)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"125" y=	"160" stroke=	"none" fill=	"rgb(255.00,184.89,184.89)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 ewdep.tre, ewdep.tre: 1 (255)
 <rect
 width=	"59.5" height=	"59.5" x=	"185" y=	"160" stroke=	"none" fill=	"rgb(255.00,255.00,255.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 5nodep.tre: 0.723404 (18.213885)
+ewdep.tre, 5nodep.tre: 0.726444 (20.816160)
 <rect
-width=	"59.5" height=	"59.5" x=	"245" y=	"160" stroke=	"none" fill=	"rgb(255.00,18.21,18.21)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 10nodep.tre: 0.813830 (95.625000)
+width=	"59.5" height=	"59.5" x=	"245" y=	"160" stroke=	"none" fill=	"rgb(255.00,20.82,20.82)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 10nodep.tre: 0.816109 (97.576005)
 <rect
-width=	"59.5" height=	"59.5" x=	"305" y=	"160" stroke=	"none" fill=	"rgb(255.00,95.62,95.62)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 15nodep.tre: 0.788754 (74.158080)
+width=	"59.5" height=	"59.5" x=	"305" y=	"160" stroke=	"none" fill=	"rgb(255.00,97.58,97.58)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 15nodep.tre: 0.796353 (80.663385)
 <rect
-width=	"59.5" height=	"59.5" x=	"365" y=	"160" stroke=	"none" fill=	"rgb(255.00,74.16,74.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 20nodep.tre: 0.788754 (74.158080)
+width=	"59.5" height=	"59.5" x=	"365" y=	"160" stroke=	"none" fill=	"rgb(255.00,80.66,80.66)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 20nodep.tre: 0.796353 (80.663385)
 <rect
-width=	"59.5" height=	"59.5" x=	"425" y=	"160" stroke=	"none" fill=	"rgb(255.00,74.16,74.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 25nodep.tre: 0.788754 (74.158080)
+width=	"59.5" height=	"59.5" x=	"425" y=	"160" stroke=	"none" fill=	"rgb(255.00,80.66,80.66)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 25nodep.tre: 0.796353 (80.663385)
 <rect
-width=	"59.5" height=	"59.5" x=	"485" y=	"160" stroke=	"none" fill=	"rgb(255.00,74.16,74.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 5dep.tre: 0.791033 (76.109085)
+width=	"59.5" height=	"59.5" x=	"485" y=	"160" stroke=	"none" fill=	"rgb(255.00,80.66,80.66)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 5dep.tre: 0.796353 (80.663385)
 <rect
-width=	"59.5" height=	"59.5" x=	"545" y=	"160" stroke=	"none" fill=	"rgb(255.00,76.11,76.11)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 10dep.tre: 0.833587 (112.538385)
+width=	"59.5" height=	"59.5" x=	"545" y=	"160" stroke=	"none" fill=	"rgb(255.00,80.66,80.66)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 10dep.tre: 0.838906 (117.091920)
 <rect
-width=	"59.5" height=	"59.5" x=	"605" y=	"160" stroke=	"none" fill=	"rgb(255.00,112.54,112.54)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 15dep.tre: 0.833587 (112.538385)
+width=	"59.5" height=	"59.5" x=	"605" y=	"160" stroke=	"none" fill=	"rgb(255.00,117.09,117.09)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 15dep.tre: 0.838906 (117.091920)
 <rect
-width=	"59.5" height=	"59.5" x=	"665" y=	"160" stroke=	"none" fill=	"rgb(255.00,112.54,112.54)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-ewdep.tre, 20dep.tre: 0.833587 (112.538385)
+width=	"59.5" height=	"59.5" x=	"665" y=	"160" stroke=	"none" fill=	"rgb(255.00,117.09,117.09)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+ewdep.tre, 20dep.tre: 0.838906 (117.091920)
 <rect
-width=	"59.5" height=	"59.5" x=	"725" y=	"160" stroke=	"none" fill=	"rgb(255.00,112.54,112.54)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"725" y=	"160" stroke=	"none" fill=	"rgb(255.00,117.09,117.09)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 ewdep.tre, 25dep.tre: 0.945289 (208.163385)
 <rect
 width=	"59.5" height=	"59.5" x=	"785" y=	"160" stroke=	"none" fill=	"rgb(255.00,208.16,208.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
-5nodep.tre, ewnodep.tre: 0.719704 (15.046275)
+5nodep.tre, ewnodep.tre: 0.707909 (4.949040)
 <rect
-width=	"59.5" height=	"59.5" x=	"125" y=	"220" stroke=	"none" fill=	"rgb(255.00,15.05,15.05)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-5nodep.tre, ewdep.tre: 0.724924 (19.515150)
+width=	"59.5" height=	"59.5" x=	"125" y=	"220" stroke=	"none" fill=	"rgb(255.00,4.95,4.95)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+5nodep.tre, ewdep.tre: 0.715046 (11.058840)
 <rect
-width=	"59.5" height=	"59.5" x=	"185" y=	"220" stroke=	"none" fill=	"rgb(255.00,19.52,19.52)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"185" y=	"220" stroke=	"none" fill=	"rgb(255.00,11.06,11.06)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 5nodep.tre, 5nodep.tre: 1 (255)
 <rect
 width=	"59.5" height=	"59.5" x=	"245" y=	"220" stroke=	"none" fill=	"rgb(255.00,255.00,255.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
@@ -187,46 +202,46 @@ width=	"59.5" height=	"59.5" x=	"665" y=	"220" stroke=	"none" fill=	"rgb(255.00,
 5nodep.tre, 20dep.tre: 0.765957 (54.642165)
 <rect
 width=	"59.5" height=	"59.5" x=	"725" y=	"220" stroke=	"none" fill=	"rgb(255.00,54.64,54.64)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-5nodep.tre, 25dep.tre: 0.723404 (18.213885)
+5nodep.tre, 25dep.tre: 0.702128 (0)
 <rect
-width=	"59.5" height=	"59.5" x=	"785" y=	"220" stroke=	"none" fill=	"rgb(255.00,18.21,18.21)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"785" y=	"220" stroke=	"none" fill=	"rgb(255.00,0.00,0.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
-10nodep.tre, ewnodep.tre: 0.818224 (99.386505)
+10nodep.tre, ewnodep.tre: 0.812673 (94.634580)
 <rect
-width=	"59.5" height=	"59.5" x=	"125" y=	"280" stroke=	"none" fill=	"rgb(255.00,99.39,99.39)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, ewdep.tre: 0.823708 (104.081310)
+width=	"59.5" height=	"59.5" x=	"125" y=	"280" stroke=	"none" fill=	"rgb(255.00,94.63,94.63)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, ewdep.tre: 0.816109 (97.576005)
 <rect
-width=	"59.5" height=	"59.5" x=	"185" y=	"280" stroke=	"none" fill=	"rgb(255.00,104.08,104.08)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"185" y=	"280" stroke=	"none" fill=	"rgb(255.00,97.58,97.58)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 10nodep.tre, 5nodep.tre: 0.765957 (54.642165)
 <rect
 width=	"59.5" height=	"59.5" x=	"245" y=	"280" stroke=	"none" fill=	"rgb(255.00,54.64,54.64)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 10nodep.tre, 10nodep.tre: 1 (255)
 <rect
 width=	"59.5" height=	"59.5" x=	"305" y=	"280" stroke=	"none" fill=	"rgb(255.00,255.00,255.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 15nodep.tre: 0.936170 (200.356815)
+10nodep.tre, 15nodep.tre: 0.914894 (182.143185)
 <rect
-width=	"59.5" height=	"59.5" x=	"365" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 20nodep.tre: 0.936170 (200.356815)
+width=	"59.5" height=	"59.5" x=	"365" y=	"280" stroke=	"none" fill=	"rgb(255.00,182.14,182.14)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 20nodep.tre: 0.914894 (182.143185)
 <rect
-width=	"59.5" height=	"59.5" x=	"425" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 25nodep.tre: 0.936170 (200.356815)
+width=	"59.5" height=	"59.5" x=	"425" y=	"280" stroke=	"none" fill=	"rgb(255.00,182.14,182.14)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 25nodep.tre: 0.914894 (182.143185)
 <rect
-width=	"59.5" height=	"59.5" x=	"485" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 5dep.tre: 0.851064 (127.500000)
+width=	"59.5" height=	"59.5" x=	"485" y=	"280" stroke=	"none" fill=	"rgb(255.00,182.14,182.14)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 5dep.tre: 0.829787 (109.285350)
 <rect
-width=	"59.5" height=	"59.5" x=	"545" y=	"280" stroke=	"none" fill=	"rgb(255.00,127.50,127.50)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 10dep.tre: 0.957447 (218.571465)
+width=	"59.5" height=	"59.5" x=	"545" y=	"280" stroke=	"none" fill=	"rgb(255.00,109.29,109.29)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 10dep.tre: 0.936170 (200.356815)
 <rect
-width=	"59.5" height=	"59.5" x=	"605" y=	"280" stroke=	"none" fill=	"rgb(255.00,218.57,218.57)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 15dep.tre: 0.957447 (218.571465)
+width=	"59.5" height=	"59.5" x=	"605" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 15dep.tre: 0.936170 (200.356815)
 <rect
-width=	"59.5" height=	"59.5" x=	"665" y=	"280" stroke=	"none" fill=	"rgb(255.00,218.57,218.57)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 20dep.tre: 0.957447 (218.571465)
+width=	"59.5" height=	"59.5" x=	"665" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 20dep.tre: 0.936170 (200.356815)
 <rect
-width=	"59.5" height=	"59.5" x=	"725" y=	"280" stroke=	"none" fill=	"rgb(255.00,218.57,218.57)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-10nodep.tre, 25dep.tre: 0.829787 (109.285350)
+width=	"59.5" height=	"59.5" x=	"725" y=	"280" stroke=	"none" fill=	"rgb(255.00,200.36,200.36)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+10nodep.tre, 25dep.tre: 0.808511 (91.071465)
 <rect
-width=	"59.5" height=	"59.5" x=	"785" y=	"280" stroke=	"none" fill=	"rgb(255.00,109.29,109.29)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"785" y=	"280" stroke=	"none" fill=	"rgb(255.00,91.07,91.07)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
 15nodep.tre, ewnodep.tre: 0.824699 (104.929695)
 <rect
@@ -339,12 +354,12 @@ width=	"59.5" height=	"59.5" x=	"725" y=	"460" stroke=	"none" fill=	"rgb(255.00,
 <rect
 width=	"59.5" height=	"59.5" x=	"785" y=	"460" stroke=	"none" fill=	"rgb(255.00,109.29,109.29)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
-5dep.tre, ewnodep.tre: 0.778446 (65.333805)
+5dep.tre, ewnodep.tre: 0.775671 (62.958225)
 <rect
-width=	"59.5" height=	"59.5" x=	"125" y=	"520" stroke=	"none" fill=	"rgb(255.00,65.33,65.33)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-5dep.tre, ewdep.tre: 0.784195 (70.255305)
+width=	"59.5" height=	"59.5" x=	"125" y=	"520" stroke=	"none" fill=	"rgb(255.00,62.96,62.96)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+5dep.tre, ewdep.tre: 0.791033 (76.109085)
 <rect
-width=	"59.5" height=	"59.5" x=	"185" y=	"520" stroke=	"none" fill=	"rgb(255.00,70.26,70.26)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"185" y=	"520" stroke=	"none" fill=	"rgb(255.00,76.11,76.11)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 5dep.tre, 5nodep.tre: 0.872340 (145.713885)
 <rect
 width=	"59.5" height=	"59.5" x=	"245" y=	"520" stroke=	"none" fill=	"rgb(255.00,145.71,145.71)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
@@ -372,9 +387,9 @@ width=	"59.5" height=	"59.5" x=	"665" y=	"520" stroke=	"none" fill=	"rgb(255.00,
 5dep.tre, 20dep.tre: 0.893617 (163.928535)
 <rect
 width=	"59.5" height=	"59.5" x=	"725" y=	"520" stroke=	"none" fill=	"rgb(255.00,163.93,163.93)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-5dep.tre, 25dep.tre: 0.808511 (91.071465)
+5dep.tre, 25dep.tre: 0.787234 (72.856815)
 <rect
-width=	"59.5" height=	"59.5" x=	"785" y=	"520" stroke=	"none" fill=	"rgb(255.00,91.07,91.07)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"785" y=	"520" stroke=	"none" fill=	"rgb(255.00,72.86,72.86)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
 10dep.tre, ewnodep.tre: 0.825624 (105.721470)
 <rect
@@ -487,15 +502,15 @@ width=	"59.5" height=	"59.5" x=	"725" y=	"700" stroke=	"none" fill=	"rgb(255.00,
 <rect
 width=	"59.5" height=	"59.5" x=	"785" y=	"700" stroke=	"none" fill=	"rgb(255.00,145.71,145.71)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 
-25dep.tre, ewnodep.tre: 0.932007 (196.793190)
+25dep.tre, ewnodep.tre: 0.930851 (195.803535)
 <rect
-width=	"59.5" height=	"59.5" x=	"125" y=	"760" stroke=	"none" fill=	"rgb(255.00,196.79,196.79)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"125" y=	"760" stroke=	"none" fill=	"rgb(255.00,195.80,195.80)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 25dep.tre, ewdep.tre: 0.945289 (208.163385)
 <rect
 width=	"59.5" height=	"59.5" x=	"185" y=	"760" stroke=	"none" fill=	"rgb(255.00,208.16,208.16)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
-25dep.tre, 5nodep.tre: 0.702128 (0)
+25dep.tre, 5nodep.tre: 0.723404 (18.213885)
 <rect
-width=	"59.5" height=	"59.5" x=	"245" y=	"760" stroke=	"none" fill=	"rgb(255.00,0.00,0.00)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
+width=	"59.5" height=	"59.5" x=	"245" y=	"760" stroke=	"none" fill=	"rgb(255.00,18.21,18.21)" style=	"fill-opacity:1;stroke-opacity:0.5"/>
 25dep.tre, 10nodep.tre: 0.829787 (109.285350)
 <rect
 width=	"59.5" height=	"59.5" x=	"305" y=	"760" stroke=	"none" fill=	"rgb(255.00,109.29,109.29)" style=	"fill-opacity:1;stroke-opacity:0.5"/>

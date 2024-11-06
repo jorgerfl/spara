@@ -76,21 +76,53 @@ set pos_x[#1] ((#1*60)+125);
 set pos_y[#1] ((#1*60)+100);
 stop
 
-quote /, ewnodep.tre, ewdep.tre, 5nodep.tre, 10nodep.tre, 15nodep.tre, 20nodep.tre, 25nodep.tre, 5dep.tre, 10dep.tre, 15dep.tre, 20dep.tre, 25dep.tre &10;
+
+			/* Creating a svg heatmap where maximum similarity by SPR is white and minimum red */
 lquote [ ; 
 log plot.svg;
 quote &10&10;
-quote <svg width=&34 900&34&32	height=&34 900&34&32		xmlns=&34http://www.w3.org/2000/svg&34> &10;
+quote <svg width=&34 2500&34&32	height=&34 900&34&32		xmlns=&34http://www.w3.org/2000/svg&34> &10; /* Dimensions of the SVG image */
 
+	/* First create a scale bar (gradient vertical object) */
 quote
 	<defs>
-    	<linearGradient id=&34gradient1&34&32 x1=&34 0&37&34&32 y1=&34 0&37&34&32 x2=&34 100&37&34&32 y2=&34 0&37&34&32>
-      		<stop offset=&34 0&37&34&32 style=&34stop-color:white&59 stop-opacity:1&34&32 />
-      		<stop offset=&34 100&37&34&32 style=&34stop-color:red&59 stop-opacity:1&34&32 />
-    	</linearGradient>
-  	</defs>
-  	<rect width=&34 200&34&32 height=&34 50&34&32 fill=&34url(&35gradient1)&34&32 />;
+	<linearGradient id=&34gradient1&34&32 x1=&34 100&37&34&32 y1=&34 0&37&34&32 x2=&34 100&37&34&32 y2=&34 100&37&34&32>
+		<stop offset=&34 0&37&34&32 style=&34stop-color:white&59 stop-opacity:1&34&32 />
+		<stop offset=&34 100&37&34&32 style=&34stop-color:red&59 stop-opacity:1&34&32 />
+	</linearGradient>
+	</defs>
+	<rect x=&34 900&34&32 y=&34 400&34&32 width=&34 50&34&32 height=&34 175&34&32 fill=&34url(&35gradient1)&34&32 />; /*scale bar*/
 
+quote 
+	<text 
+	x=&34 880&34&32 
+	y=&34 370&34&32 
+	font-family=&34Arial&34&32
+	font-size=&34 16&34&32
+	fill=&34black&34&32>SPR similarity
+	</text> ; /*scale bar title*/
+
+quote 
+	<text 
+	x=&34 950&34&32 
+	y=&34 400&34&32 
+	font-family=&34Arial&34&32
+	font-size=&34 14&34&32
+	fill=&34black&34&32>-- 'max'
+	</text> ; /*scale bar white reference*/
+
+quote 
+	<text 
+	x=&34 950&34&32 
+	y=&34 578&34&32 
+	font-family=&34Arial&34&32
+	font-size=&34 14&34&32
+	fill=&34black&34&32>-- '/.1min'
+	</text> ; /*scale bar red reference*/
+		/* End of the scale bar (vertical gradient) */
+
+
+		/* Column names */
 loop =col 0 11
 		set text_x 'pos_x[#col]'+50;
 		quote <text x=&34 'text_x'&34&32 y=&34 90&34&32 font=&34 5&34&32 fill=&34black&34&32
@@ -101,6 +133,7 @@ loop =col 0 11
 		stop
 
 
+		/* Row names */
 loop =row 0 11
 		set text_y 'pos_y[#row]'+40;
 		quote <text x=&34 100&34&32 y=&34 'text_y'&34&32 font=&34 5&34&32 fill=&34black&34&32 text-anchor=&34end&34&32>
@@ -109,11 +142,11 @@ loop =row 0 11
 				;
 		stop
 
+		/* The actual heatmap */
 loop =row 0 11
-	/*quote $tgroup #row, ;*/
 	loop =col 0 11
 
-
+			/* Rescale values to fill in boxes with a colour gradient: maximum value is white, minimum red */
 		set scaled ('simspr[#row, #col]' - 'min')/('max'-'min');
 		set scaled ('scaled' * 255) ;
 		set R 255 ;
@@ -122,8 +155,9 @@ loop =row 0 11
 		set opaque (1-'/.2simspr[#row, #col]') ;
 
 
-		quote $tgroup #row, $tgroup #col: 'simspr[#row, #col]' ('scaled');
+		quote $tgroup #row, $tgroup #col: 'simspr[#row, #col]' ('scaled'); /* just to have a reference in the svg file */
 
+			/* Each box, coloured according to the rescaled SPR value */
 		quote
 		<rect
 		width=	&34 59.5&34&32
@@ -139,11 +173,10 @@ loop =row 0 11
 stop
 quote </svg>;
 log/;
+
 sil - console ;
 lquote] ;
 
 macro - ;
 p/;
 
-quote :<rect width=&34 'sq_size'&34&32 height=&34 'sq_size'&34&32 x=&34 'posx[#tre]'&34&32 y=&34 'posy[0]'&34&32 stroke=&34black&34&32 fill=&34rgb('R','G','B')&34&32
- style=&34fill-opacity:'opacity'&59stroke-opacity:'opacity'&34 />&10;
