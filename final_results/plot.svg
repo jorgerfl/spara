@@ -8,7 +8,8 @@
 	</linearGradient>
 	</defs>
 	<rect x="900" y="400" width="50" height="175" fill="url(#gradient1)" />
-<text 
+
+	<text 
 	x="880" 
 	y="370" 
 	font-family="Arial" 	font-size="16" 	fill="black" >SPR similarity
