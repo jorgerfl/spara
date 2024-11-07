@@ -16,12 +16,6 @@ library(svglite)
 library(phangorn)
 
 
-##### Empirical
-#setwd("/Users/jorgeflores/Desktop/mydata/Flores_et_Cariglino/corsiniopsis/bapal")
-#setwd("/Users/jorgeflores/Desktop/mydata/Flores_et_Cariglino/corsiniopsis/msm1")
-#setwd("C:/Users/jrflores/Desktop/pal_r")
-
-
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
 vartimer = 1000
 nt = 10
@@ -30,8 +24,9 @@ nt = 10
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
 #branch lengths here actually are discarded
 #arboles <- c(read.nexus("maxcalibrated_tree.tre"), read.nexus("mincalibrated_tree.tre"))
-arboles <- ReadTntTree("final_tree-ewdep.tre")
-#arboles <- read.nexus("maxcalibrated_tree.tre")
+optimal_tree <- ReadTntTree("15dep.tre")
+suboptimal_trees <- ReadTntTree("suboptimalDEP_15.tre")
+
 
 #This is the max-minFAD matrix
 FAD <- read.csv("FAD.csv", header=T, row.names=1)
