@@ -29,12 +29,17 @@ suboptimal_trees <- ReadTntTree("suboptimalDEP_15.tre")
 
 #checks whether I have one or multiple trees in "optimal_tree"
 if (inherits(optimal_tree, "multiPhylo")) {
-  cat("The object is of class 'multiPhylo' -- \n")
+  cat("The object is of class 'multiPhylo' -- a strict consensus is computed \n")
+  
+  #Establish a consensus tree, to function as reference
+  #to discard node comparisons between bootstrap replicates
+  reference_tree <- consensus(arboles, rooted = TRUE)
+  
 } else if (inherits(optimal_tree, "phylo")) {
-  cat("The object is of class 'phylo'.\n")
-} else {
-  cat("The object is neither 'phylo' nor 'multiPhylo'.\n")
-}
+  cat("The object is of class 'phylo' -- no strict consensus computed \n")
+  
+  reference_tree <- optimal_tree
+} else { stop("The object is neither 'phylo' nor 'multiPhylo'.\n") }
 
 
 #This is the max-minFAD matrix
@@ -42,11 +47,11 @@ FAD <- read.csv("FAD.csv", header=T, row.names=1)
 rangeCont <- as.matrix(FAD)
 
 
-#Establish a consensus tree, to function as reference
-#to discard node comparisons between bootstrap replicates
-reference_tree <- consensus(arboles, rooted = TRUE)
-write.nexus(reference_tree, file = "reference_temporal_tree.temp")
-reference_tree <- read.nexus("reference_temporal_tree.temp")
+#delete: Establish a consensus tree, to function as reference
+#delete: to discard node comparisons between bootstrap replicates
+#delete: reference_tree <- consensus(arboles, rooted = TRUE)
+#delete: write.nexus(reference_tree, file = "reference_temporal_tree.temp")
+#delete: reference_tree <- read.nexus("reference_temporal_tree.temp")
 ggtree(reference_tree, layout = "rectangular", 
        ladderize=TRUE,
        right=TRUE,
@@ -68,7 +73,7 @@ reference_tree_tibble <- as_tibble(reference_tree)
 #and using the respective root time. 
 #Node ages, for all the replicates, are saved in 'nodeages'.
 #Note that in "nodeages" ncol = (replicates * iterations in timePaleoPhy)
-#From "nodeages" you can take the min and max for each node and add it to a tibble.
+#From "nodeages" you can take the min and max for each node and add them to a tibble.
 #Again, not all nodes in "nodeages" are found in the reference tree
 bootrep <- NULL
 counterA = 0
