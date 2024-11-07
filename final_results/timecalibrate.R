@@ -23,10 +23,18 @@ nt = 10
 #1. STEP - PREPARING DATA ####
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
 #branch lengths here actually are discarded
-#arboles <- c(read.nexus("maxcalibrated_tree.tre"), read.nexus("mincalibrated_tree.tre"))
-
 optimal_tree <- ReadTntTree("15dep.tre")
 suboptimal_trees <- ReadTntTree("suboptimalDEP_15.tre")
+
+
+#checks whether I have one or multiple trees in "optimal_tree"
+if (inherits(optimal_tree, "multiPhylo")) {
+  cat("The object is of class 'multiPhylo' -- \n")
+} else if (inherits(optimal_tree, "phylo")) {
+  cat("The object is of class 'phylo'.\n")
+} else {
+  cat("The object is neither 'phylo' nor 'multiPhylo'.\n")
+}
 
 
 #This is the max-minFAD matrix
