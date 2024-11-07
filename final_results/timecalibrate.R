@@ -14,7 +14,7 @@ library(castor)
 library(paleotree)
 library(svglite)
 library(phangorn)
-
+library(ULT)
 
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
 vartimer = 1000
@@ -24,6 +24,7 @@ nt = 10
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
 #branch lengths here actually are discarded
 #arboles <- c(read.nexus("maxcalibrated_tree.tre"), read.nexus("mincalibrated_tree.tre"))
+
 optimal_tree <- ReadTntTree("15dep.tre")
 suboptimal_trees <- ReadTntTree("suboptimalDEP_15.tre")
 
