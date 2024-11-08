@@ -14,11 +14,34 @@ library(castor)
 library(paleotree)
 library(svglite)
 library(phangorn)
-library(ULT)
+
+plotmytree <- function(phylo_tree) {
+    if(!inherits(phylo_tree, "phylo")){
+      stop("No phylo object\n")
+    }
+  
+    figure <- ggtree(phylo_tree, layout = "rectangular", 
+                 ladderize=TRUE,
+                 right=TRUE,
+                 size=1,
+                 color="#333333")+
+      geom_range(range = 'range', colour='red', size=1.75, alpha=0.25)+
+      geom_tiplab(size=3, offset = 3)+
+      coord_geo(xlim=c(-500,Ntip(phylo_tree)+25), ylim=c(0.5,Ntip(phylo_tree)), expand=T,
+                dat = list("eras", "periods", "epochs"), abbrv = list(T, T, T), 
+                skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
+                pos = list("top", "top", "top"),
+                alpha = 1, height = unit(.75, "line"),
+                rot = 0, size = 1.75, neg = TRUE) +
+      scale_x_continuous(breaks=seq(-500,0,50), labels=abs(seq(-500,0,50)))+
+      theme_tree2()
+    
+    return(figure)
+}
 
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
 vartimer = 1000
-nt = 10
+sampletime = 10
 
 #1. STEP - PREPARING DATA ####
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
@@ -27,65 +50,85 @@ optimal_tree <- ReadTntTree("15dep.tre")
 suboptimal_trees <- ReadTntTree("suboptimalDEP_15.tre")
 
 
-#checks whether I have one or multiple trees in "optimal_tree"
-if (inherits(optimal_tree, "multiPhylo")) {
+# checks whether I have one or multiple trees in "optimal_tree"
+if (inherits(optimal_tree, "multiPhylo"))
+  {
   cat("The object is of class 'multiPhylo' -- a strict consensus is computed \n")
   
   #Establish a consensus tree, to function as reference
-  #to discard node comparisons between bootstrap replicates
-  reference_tree <- consensus(arboles, rooted = TRUE)
+  reference_tree <- consensus(allreplicates, rooted = TRUE)
   
-} else if (inherits(optimal_tree, "phylo")) {
-  cat("The object is of class 'phylo' -- no strict consensus computed \n")
-  
-  reference_tree <- optimal_tree
-} else { stop("The object is neither 'phylo' nor 'multiPhylo'.\n") }
+  } else if (inherits(optimal_tree, "phylo"))
+    { cat("The object is of class 'phylo' -- no strict consensus computed \n")
+      reference_tree <- optimal_tree} else { stop("The object is neither 'phylo' nor 'multiPhylo'.\n") }
 
+# all individual trees
+  allreplicates <- c(optimal_tree, suboptimal_trees)
 
 #This is the max-minFAD matrix
-FAD <- read.csv("FAD.csv", header=T, row.names=1)
-rangeCont <- as.matrix(FAD)
+  FAD <- read.csv("FAD.csv", header=T, row.names=1)
+  rangeCont <- as.matrix(FAD)
 
-
-#delete: Establish a consensus tree, to function as reference
-#delete: to discard node comparisons between bootstrap replicates
-#delete: reference_tree <- consensus(arboles, rooted = TRUE)
-#delete: write.nexus(reference_tree, file = "reference_temporal_tree.temp")
-#delete: reference_tree <- read.nexus("reference_temporal_tree.temp")
-ggtree(reference_tree, layout = "rectangular", 
-       ladderize=TRUE,
-       right=TRUE,
-       size=1,
-       color="#252525")+
-  geom_tiplab(size=2)
+#Plot reference
 reference_tree_tibble <- as_tibble(reference_tree)
-#nodes here are present in the replicates
-#but not all nodes in the replicates are found here
-#that's why the reference_tree and the corresponding tibble
-#have less number of nodes (or rows)
-
+plot((as.phylo(reference_tree_tibble))); nodelabels(cex=0.75, frame = "none"); tiplabels(cex=0.75, frame = "none")
 
 
 #2. STEP - TIME-SCALING INDIVIDUAL TREES ####
-#Time-scale with timePaleoPhy each replicate within 'arboles'
-#This will return replicates with root time and branch lengths
-#Such replicates are then used to estimate node ages with dateNodes
-#and using the respective root time. 
+#Time-scale with timePaleoPhy each tree found in "optimal_tree" and "suboptimal_trees"
+#This will return optimal and suboptimal trees (replicates) with root time and branch lengths.
+#Such replicates are then used to estimate node ages in the reference tree
+#using "dateNodes" and the respective root time.
+dated_trees <- NULL
+#for (i in 1:length(allreplicates)) {
+for (i in 1:1) {
+    tree_i <- allreplicates[[i]]
+    tree_i_dated <- timePaleoPhy(tree = tree_i,
+                                 ntrees = sampletime, 
+                                 randres = F, 
+                                 vartime = 10,
+                                 dateTreatment = "minMax",
+                                 timeData = rangeCont, 
+                                 type = "equal", 
+                                 plot = F)
+          
+      dated_trees <- append(dated_trees, tree_i_dated, after = length(dated_trees))
+    
+
+}
+
+
+
+#KEEP WORKING:
+tib1 <- reference_tree_tibble
+for (z in 1:2) {
+  cat("z", z, "\n")
+  coso <- as_tibble(tree_i_dated[[z]])
+  colnames(coso) <- paste(colnames(coso), z, sep = ".")
+  #print(coso)
+  
+  tib1 <- bind_rows(tib1, coso)
+}
+
+
+
 #Node ages, for all the replicates, are saved in 'nodeages'.
-#Note that in "nodeages" ncol = (replicates * iterations in timePaleoPhy)
+#Note that in "nodeages" ncol = ("allreplicates" * iterations in timePaleoPhy)
 #From "nodeages" you can take the min and max for each node and add them to a tibble.
 #Again, not all nodes in "nodeages" are found in the reference tree
 bootrep <- NULL
 counterA = 0
 nodeages <- matrix(data = NA,
-                   nrow = length(arboles[["_0"]][["tip.label"]])+arboles[["_0"]][["Nnode"]],
-                   ncol = (length(arboles) * nt))
-for (i in 1:length(arboles)) {
-  temp <- arboles[[i]]
-  tempB <- timePaleoPhy(temp, ntrees = 10,
-                        randres = F, vartime = nt,
+                   nrow = length(allreplicates[[1]][["tip.label"]])+allreplicates[[1]][["Nnode"]],
+                   ncol = (length(allreplicates) * sampletime))
+for (i in 1:length(allreplicates)) {
+  temp <- allreplicates[[i]]
+  tempB <- timePaleoPhy(temp,
+                        ntrees = sampletime,
+                        randres = F,
+                        vartime = 10,
                         dateTreatment = "minMax",
-                        rangeCont,
+                        timeData = rangeCont,
                         type = "equal",
                         plot = F) #tmpB has now ntrees replicates 
   
@@ -114,7 +157,7 @@ for (i in 1:length(arboles)) {
 noduli <- unique(reference_tree[["edge"]][,1])
 nodequivalence <- matrix(data = NA,
                          nrow = length(noduli),
-                         ncol = 1 + (length(arboles) * nt))
+                         ncol = 1 + (length(allreplicates) * sampletime))
 nodequivalence[,1] <- noduli #indexes in the ref. tree
 
 #ancestor node indexes for a given set of tips
@@ -236,15 +279,15 @@ reference_tree_tibble$range <- range_string
 
 
 #The variable "tpp" will save a single topology taken from the BUR trees as saved
-#in "arboles". In "tpp", there are "ntrees" replicates with randomly inferred 
+#in "allreplicates". In "tpp", there are "ntrees" replicates with randomly inferred 
 #branch lengths and root time, estimated on the basis of FAD-LAD and vartime
-#consen_tree <- consensus.edges(arboles, method = c('mean.edges', 'least.squares'))
+#consen_tree <- consensus.edges(allreplicates, method = c('mean.edges', 'least.squares'))
 
 #Get branch lenghts for the ref tree from the FAD by time-scaling
 consen_tree <- reference_tree 
 
 tpp <- timePaleoPhy(consen_tree, ntrees = 10,
-                    randres = F, vartime = nt,
+                    randres = F, vartime = sampletime,
                     dateTreatment = "minMax",
                     rangeCont,
                     type = "equal",
