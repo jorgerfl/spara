@@ -14,30 +14,8 @@ library(castor)
 library(paleotree)
 library(svglite)
 library(phangorn)
+library(tibble)
 
-plotmytree <- function(phylo_tree) {
-    if(!inherits(phylo_tree, "phylo")){
-      stop("No phylo object\n")
-    }
-  
-    figure <- ggtree(phylo_tree, layout = "rectangular", 
-                 ladderize=TRUE,
-                 right=TRUE,
-                 size=1,
-                 color="#333333")+
-      geom_range(range = 'range', colour='red', size=1.75, alpha=0.25)+
-      geom_tiplab(size=3, offset = 3)+
-      coord_geo(xlim=c(-500,Ntip(phylo_tree)+25), ylim=c(0.5,Ntip(phylo_tree)), expand=T,
-                dat = list("eras", "periods", "epochs"), abbrv = list(T, T, T), 
-                skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
-                pos = list("top", "top", "top"),
-                alpha = 1, height = unit(.75, "line"),
-                rot = 0, size = 1.75, neg = TRUE) +
-      scale_x_continuous(breaks=seq(-500,0,50), labels=abs(seq(-500,0,50)))+
-      theme_tree2()
-    
-    return(figure)
-}
 
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
 vartimer = 1000
@@ -67,10 +45,15 @@ if (inherits(optimal_tree, "multiPhylo"))
 
 #This is the max-minFAD matrix
   FAD <- read.csv("FAD.csv", header=T, row.names=1)
+  macheado <- match(reference_tree$tip.label, rownames(FAD)) #check that tiplabels and names in FAD match
+  FAD <- FAD[macheado,]
   rangeCont <- as.matrix(FAD)
 
 #Plot reference
 reference_tree_tibble <- as_tibble(reference_tree)
+reference_tree_tibble$median_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
+reference_tree_tibble$min_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
+reference_tree_tibble$max_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
 plot((as.phylo(reference_tree_tibble))); nodelabels(cex=0.75, frame = "none"); tiplabels(cex=0.75, frame = "none")
 
 
@@ -80,8 +63,7 @@ plot((as.phylo(reference_tree_tibble))); nodelabels(cex=0.75, frame = "none"); t
 #Such replicates are then used to estimate node ages in the reference tree
 #using "dateNodes" and the respective root time.
 dated_trees <- NULL
-#for (i in 1:length(allreplicates)) {
-for (i in 1:1) {
+for (i in 1:length(allreplicates)) {
     tree_i <- allreplicates[[i]]
     tree_i_dated <- timePaleoPhy(tree = tree_i,
                                  ntrees = sampletime, 
@@ -91,25 +73,19 @@ for (i in 1:1) {
                                  timeData = rangeCont, 
                                  type = "equal", 
                                  plot = F)
-          
-      dated_trees <- append(dated_trees, tree_i_dated, after = length(dated_trees))
-    
 
+    dated_trees <- append(dated_trees, tree_i_dated, after = length(dated_trees))
+}
+#Create a list of tibbles, where each tibble is a dated tree
+dated_trees_tibbled <- vector(mode = "list", length = length(dated_trees))
+for (z in 1:length(dated_trees_tibbled)) {
+  dated_trees_tibbled[[z]] <- as_tibble(dated_trees[[z]])
+  dated_trees_tibbled[[z]][["nodeages"]] <- dateNodes(tree = dated_trees[[z]])
+  dated_trees_tibbled[[z]][["nodeages"]] <- round(dated_trees_tibbled[[z]][["nodeages"]], digits = 3)
+  dated_trees_tibbled[[z]][["nodeages"]] <- as.vector(dated_trees_tibbled[[z]][["nodeages"]])
 }
 
-
-
-#KEEP WORKING:
-tib1 <- reference_tree_tibble
-for (z in 1:2) {
-  cat("z", z, "\n")
-  coso <- as_tibble(tree_i_dated[[z]])
-  colnames(coso) <- paste(colnames(coso), z, sep = ".")
-  #print(coso)
-  
-  tib1 <- bind_rows(tib1, coso)
-}
-
+#moiche <- as.treedata(dated_trees_tibbled[[1]]) WORKS AND IT'S PLOTTABLE WITH GGTREE!
 
 
 #Node ages, for all the replicates, are saved in 'nodeages'.
