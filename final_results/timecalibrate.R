@@ -16,10 +16,60 @@ library(svglite)
 library(phangorn)
 library(tibble)
 
+setwd("/Users/jorgeflores/Desktop/mydata/spara/final_results")
+
+#00. FUNCTIONS ####
+vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, reference_phylo, reference_tibble, A){
+  
+  if(!inherits(dated_multiphylo_list, "multiPhylo")){ stop("Not multiPhylo list object given")}
+  if(!is.list(dated_multiphylo_tibble_list)){ stop("Not dated trees tibble list object given")}
+  
+  if(!inherits(reference_phylo, "phylo")){ stop("Not reference Phylo object given")}
+  if(!inherits(reference_tibble, "tbl_tree")){ stop("Not reference tibble tree object given")}
+  
+  #Actual code starts here
+  eqterminals <- vector(mode = "logical", length = length(reference_phylo$tip.label))
+  eqterminals[] <- NA
+  tr2labels <- matchLabels(reference_phylo, dated_multiphylo_list[[A]])
+  tr2labels <- as.vector(tr2labels[,2])
+  eqterminals[1:length(tr2labels)] <- tr2labels
+  
+  eqnodes <- vector(mode = "logical", length = (nrow(reference_tibble)-length(reference_phylo$tip.label)) )
+  eqnodes[] <- NA
+  tr2nodes <- matchNodes(reference_phylo, dated_multiphylo_list[[A]], method = "descendants")
+  tr2nodes <- as.vector(tr2nodes[,2])
+  eqnodes[1:length(tr2nodes)] <- tr2nodes
+  
+  eqgroups <- c(eqterminals,eqnodes)
+  eqages <- vector(mode = "integer", length = length(eqgroups))
+  eqages[] <- NA
+  
+  eqbranchlen <- vector(mode = "integer", length = length(eqgroups))
+  eqbranchlen[] <- NA
+  
+    
+  for (zz in 1:length(eqgroups)) {
+    if(!is.na(eqgroups[zz])){
+      eqages[zz] <- dated_multiphylo_tibble_list[[A]]$nodeages[eqgroups[zz]]
+      eqbranchlen[zz] <- dated_multiphylo_tibble_list[[A]]$branch.length[eqgroups[zz]]
+    }
+  }
+  #end of actual code
+  
+  stringA <- paste("node", A, sep = ".")
+  stringB <- paste("ages", A, sep = ".")
+  stringC <- paste("branch.length", A, sep = ".")
+  
+  output_matrix <- matrix(data = c(eqgroups, eqages, eqbranchlen), ncol = 3)
+  colnames(output_matrix) <- c(stringA, stringB, stringC)
+  
+  return(output_matrix)
+}
+
 
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
-vartimer = 1000
-sampletime = 10
+vartimer = 10
+sampletime = 100
 
 #1. STEP - PREPARING DATA ####
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
@@ -43,9 +93,10 @@ if (inherits(optimal_tree, "multiPhylo"))
 # all individual trees
   allreplicates <- c(optimal_tree, suboptimal_trees)
 
-#This is the max-minFAD matrix
+#The max-minFAD (or FAD-LAD) matrix
+#check that tiplabels and names in FAD match
   FAD <- read.csv("FAD.csv", header=T, row.names=1)
-  macheado <- match(reference_tree$tip.label, rownames(FAD)) #check that tiplabels and names in FAD match
+  macheado <- match(reference_tree$tip.label, rownames(FAD)) 
   FAD <- FAD[macheado,]
   rangeCont <- as.matrix(FAD)
 
@@ -54,6 +105,7 @@ reference_tree_tibble <- as_tibble(reference_tree)
 reference_tree_tibble$median_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
 reference_tree_tibble$min_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
 reference_tree_tibble$max_age <- vector(mode = "logical", length = nrow(reference_tree_tibble))
+reference_tree_tibble$branch.length <- vector(mode = "logical", length = nrow(reference_tree_tibble))
 plot((as.phylo(reference_tree_tibble))); nodelabels(cex=0.75, frame = "none"); tiplabels(cex=0.75, frame = "none")
 
 
@@ -68,7 +120,7 @@ for (i in 1:length(allreplicates)) {
     tree_i_dated <- timePaleoPhy(tree = tree_i,
                                  ntrees = sampletime, 
                                  randres = F, 
-                                 vartime = 10,
+                                 vartime = vartimer,
                                  dateTreatment = "minMax",
                                  timeData = rangeCont, 
                                  type = "equal", 
@@ -85,314 +137,129 @@ for (z in 1:length(dated_trees_tibbled)) {
   dated_trees_tibbled[[z]][["nodeages"]] <- as.vector(dated_trees_tibbled[[z]][["nodeages"]])
 }
 
-#moiche <- as.treedata(dated_trees_tibbled[[1]]) WORKS AND IT'S PLOTTABLE WITH GGTREE!
-
-
-#Node ages, for all the replicates, are saved in 'nodeages'.
-#Note that in "nodeages" ncol = ("allreplicates" * iterations in timePaleoPhy)
-#From "nodeages" you can take the min and max for each node and add them to a tibble.
-#Again, not all nodes in "nodeages" are found in the reference tree
-bootrep <- NULL
-counterA = 0
-nodeages <- matrix(data = NA,
-                   nrow = length(allreplicates[[1]][["tip.label"]])+allreplicates[[1]][["Nnode"]],
-                   ncol = (length(allreplicates) * sampletime))
-for (i in 1:length(allreplicates)) {
-  temp <- allreplicates[[i]]
-  tempB <- timePaleoPhy(temp,
-                        ntrees = sampletime,
-                        randres = F,
-                        vartime = 10,
-                        dateTreatment = "minMax",
-                        timeData = rangeCont,
-                        type = "equal",
-                        plot = F) #tmpB has now ntrees replicates 
+#Now time-scale only the optimal trees to compute consensus edge.lengths in the reference tree
+optimal_dated <- NULL
+if(inherits(optimal_tree, "phylo")){
   
+  tree_i_optimal <- optimal_tree
+  tree_i_dated_optimal <- timePaleoPhy(tree = tree_i_optimal,
+                                       ntrees = sampletime, 
+                                       randres = F, 
+                                       vartime = vartimer,
+                                       dateTreatment = "minMax",
+                                       timeData = rangeCont, 
+                                       type = "equal", 
+                                       plot = F)
+  optimal_dated <- append(optimal_dated, tree_i_dated_optimal, after = length(optimal_dated))
   
-  for (j in 1:length(tempB)) {
-    counterA = counterA + 1
-    tempC <- tempB[[j]]
-    roottiming = tempC$root.time
-    nodeages[,counterA] <- round(dateNodes(tempC, rootAge = roottiming),
-                                 digits = 3)
-    bootrep <- append(bootrep, tempC, after = length(bootrep) )
-  }
-} #Output here "nodeages" and "bootrep". The former has node ages for all trees, the latter has the trees
-
-
-
-#3. STEP - FINDING EQUIVALENT NODES IN IND. TREES RELATIVB TO THE REFERENCE TREE ####
-#Because not all the nodes in the individual trees are found in the reference (i.e., the tibble)
-#it is necessary to find which nodes in "nodeages" correspond to the actual nodes in the reference.
-#Now, using the reference tree, the non-equivalent nodes among replicates
-#(and iterations from paleotree) will be discarded from "nodeages".
-#The idea is to use a matrix to save the indexes of the equivalent nodes ("nodequivalence")
-#The first column in "nodequivalence" is the node indexes in the reference tree
-
-#Initializing variables:
-noduli <- unique(reference_tree[["edge"]][,1])
-nodequivalence <- matrix(data = NA,
-                         nrow = length(noduli),
-                         ncol = 1 + (length(allreplicates) * sampletime))
-nodequivalence[,1] <- noduli #indexes in the ref. tree
-
-#ancestor node indexes for a given set of tips
-mrca_in_bur <- vector(mode = "numeric", length = length(bootrep)) 
-
-for (y in 1:length(noduli)) { #looping through nodes in ref. tree
+} else if(inherits(optimal_tree, "multiPhylo")) {
   
-  #if it is an inner node, subtracts the descendants tips
-  if(noduli[y] > length(reference_tree$tip.label) ){
-    
-    tipsnum <- Descendants(reference_tree, noduli[y], type = "tips")
-    listax <- reference_tree_tibble$label[tipsnum[[1]]]
-    
-    for (x in 1:length(bootrep)) { #looping through replicates
-      
-      mrca_in_bur[x] <- find_mrca(listax, bootrep[[x]])
-      
-    }
-    nodequivalence[y,2:ncol(nodequivalence)] <- mrca_in_bur
-  }
+  for (i in 1:length(optimal_tree)) {
+    tree_i_optimal <- optimal_tree[[i]]
+    tree_i_dated_optimal <- timePaleoPhy(tree = tree_i_optimal,
+                                         ntrees = sampletime, 
+                                         randres = F, 
+                                         vartime = vartimer,
+                                         dateTreatment = "minMax",
+                                         timeData = rangeCont, 
+                                         type = "equal", 
+                                         plot = F)
+    optimal_dated <- append(optimal_dated, tree_i_dated_optimal, after = length(optimal_dated))}
+  
+}
+consedges <- consensus.edges(optimal_dated)
+
+
+
+
+final_mat <- NULL
+for (j in 1:length(dated_trees)) {
+  temporal_mat <- vectoreame(dated_multiphylo_list = dated_trees, dated_multiphylo_tibble = dated_trees_tibbled,
+                             reference_phylo = reference_tree, reference_tibble = reference_tree_tibble, A = j)
+  final_mat <- cbind(final_mat, temporal_mat)
+}
+
+# Remove columns with names matching "node.X" and "ages.X"
+final_branch.lengths <- final_mat[, !grepl("^node\\..*$", colnames(final_mat))]
+final_branch.lengths <- final_branch.lengths[, !grepl("^ages\\..*$", colnames(final_branch.lengths))]
+# Estimate median of branch lengths as final columns
+final_branch.lengths <- cbind(final_branch.lengths, NA)
+colnames(final_branch.lengths)[ncol(final_branch.lengths)] <- "branch.length"
+for (yy in 1:nrow(final_branch.lengths)) {
+  final_branch.lengths[yy,ncol(final_branch.lengths)] <- median(unname(unlist(final_branch.lengths[yy,1:ncol(final_branch.lengths)])),
+                                                                    na.rm = T) 
+}
+
+reference_tree_tibble <- cbind(reference_tree_tibble, final_mat)
+
+# Remove columns with names matching "node.X" and "branch.length.X"
+reference_tree_tibble <- reference_tree_tibble[, !grepl("^node\\..*$", colnames(reference_tree_tibble))]
+reference_tree_tibble <- reference_tree_tibble[, !grepl("^branch\\.length\\..*$", colnames(reference_tree_tibble))]
+
+# Estimate median values from ages, minimum and maximum ages and median branch lengths
+for (ii in 1:nrow(reference_tree_tibble)) {
+  
+  #Ages:
+  reference_tree_tibble$median_age[ii] <- median(unname(unlist(reference_tree_tibble[ii,8:ncol(reference_tree_tibble)])),
+                                                 na.rm = T)
+  reference_tree_tibble$min_age[ii] <- min(unname(unlist(reference_tree_tibble[ii,8:ncol(reference_tree_tibble)])),
+                                           na.rm = T)
+  reference_tree_tibble$max_age[ii] <- max(unname(unlist(reference_tree_tibble[ii,8:ncol(reference_tree_tibble)])),
+                                           na.rm = T)
+
 }
 
 
 
-#4. STEP - FINDING AGES IN EQUIVALENT NODES (RELATIVE TO REF. TREE) AND ESTIMATING MEDIAN AND RANGES ####
-#Traverse the reference tree (using the first column of "nodequivalence") searching for
-#ages across replicates stored in "nodeages" (1:ncol(nodeages)) but keeping track of the
-#equivalent node in the replicate in question (stored in "nodequivalence" as "2:ncol(nodequivalence)").
-#Check for oldest and youngest ages, and estimate median ages from "nodeages", where the
-#row numbers are the nodes in the replicate trees.
-
-#"ageequivalence" saves ages for equivalent nodes across replicates (relative to ref. tree)
-ageequivalence <- matrix(data = NA, nrow = nrow(nodequivalence), ncol = ncol(nodequivalence))
-nodemin <- vector(mode = "numeric", length = nrow(nodequivalence))
-nodemax <- vector(mode = "numeric", length = nrow(nodequivalence))
-#catext <- file("text.txt")
-#cat("OUTPUT\n", file = catext, fill = T);close(catext)
-for (i  in 1:nrow(nodequivalence)) {
-  
-  #node in reference tree
-  nodeinreference = nodequivalence[i,1] 
-  
-  for (j in 2:ncol(nodequivalence)) {
-    #node in replicate tree (j >= 2), equivalent to node 'nodeinreference'
-    nodinburtree = nodequivalence[i,j]
-    #nodinburtree = nodequivalence[nodeinreference,j]
-    
-    ageequivalence[i, j] <- nodeages[nodinburtree, (j-1)]
-  }
-}
-
-#Saving the median age across replicates in the very first column
-for (ii in 1:nrow(ageequivalence)) {
-  ageequivalence[ii, 1] <- median(ageequivalence[ii, 2:ncol(ageequivalence)])
-}
-
-#Adding two columns, the maximum and minimum across replicates 
-ageequivalence <- cbind(ageequivalence, c(nodemax))
-ageequivalence <- cbind(ageequivalence, c(nodemin))
-
-#Saving maximum and minimum values
-for (iii in 1:nrow(ageequivalence)) {
-  ageequivalence[iii, ncol(ageequivalence)-1] <- max(ageequivalence[iii, 2:ncol(ageequivalence)-2])
-}
-for (iv in 1:nrow(ageequivalence)) {
-  ageequivalence[iv, ncol(ageequivalence)] <- min(ageequivalence[iv, 2:ncol(ageequivalence)-2])
-}
-
-
-#Creating "fillers" to add columns to the ref. tree tibble
-filler_tip_age <- vector(mode = "numeric", length = length(reference_tree$tip.label))
-filler_nodes <- c(filler_tip_age, ageequivalence[,1]) 
-filler_maxnodes <-  c(filler_tip_age, ageequivalence[,ncol(ageequivalence)-1])
-filler_minnodes <-  c(filler_tip_age, ageequivalence[,ncol(ageequivalence)])
-
-reference_tree_tibble$median_age <- filler_nodes
-
-#The FAD matrix might have rows in a different order from that of the tibble
-#so let's rearrange it accordingly
-vectornamed <- reference_tree_tibble$label[1:length(reference_tree$tip.label)]
-FAD <- FAD[match(vectornamed, rownames(FAD)), , drop = FALSE]
-
-#Get the median age for the tips using the FAD 
-for (w in 1:nrow(reference_tree_tibble)) {
-  
-  if(w <= length(reference_tree$tip.label)) {
-    
-    reference_tree_tibble$median_age[[w]] <- median(c(FAD[w,][[1]], FAD[w,][[2]]))
-  }
-  
-}
-
-
-#Get the ranges for the tips from the FAD
+#Tibble to plot later on
+main_tibble <- reference_tree_tibble[,1:6]
+main_tibble <- cbind(main_tibble,final_branch.lengths[,ncol(final_branch.lengths)])
+colnames(main_tibble)[ncol(main_tibble)] <- "branch.length"
+#Create ranges from min and max ages
 range_string <-  list()
-counter = length(reference_tree$tip.label)+1
-for (x in 1:length(filler_nodes)) {
+for (x in 1:nrow(main_tibble)) {
   
-  if(x > length(reference_tree$tip.label)){
-    range_string[[x]] <- c(filler_maxnodes[[x]], filler_minnodes[[x]])
-    
-  } else {
-    
-    
-    range_string[[x]] <- c(FAD[x,][[1]], FAD[x,][[2]])
-  }
+    range_string[[x]] <- c(main_tibble$min_age[[x]], main_tibble$max_age[[x]])
+
 }
-reference_tree_tibble$range <- range_string
-#At this point, reference_tree_tibble should have median node ages and 
-#age ranges as a list double vectors of length two
-#branch lenghts are missing, though
+cols_to_delete <- c("min_age", "max_age")
+main_tibble <- main_tibble[,!colnames(main_tibble) %in% cols_to_delete]
+main_tibble$range <- range_string
+
+main_tibble <- as_tibble(main_tibble)
+write.nexus(consedges, file = "temporal.temp")
+main_tree <- as_tibble(read.nexus("temporal.temp"))
+main_tree$median_ages <- main_tibble$median_age
+main_tree$range <- main_tibble$range
+main_tree <- as.treedata(main_tree)
 
 
-
-
-
-#5. STEP - PROCESSING AND PLOTTING (FIG. 3) ####
-
-
-
-#The variable "tpp" will save a single topology taken from the BUR trees as saved
-#in "allreplicates". In "tpp", there are "ntrees" replicates with randomly inferred 
-#branch lengths and root time, estimated on the basis of FAD-LAD and vartime
-#consen_tree <- consensus.edges(allreplicates, method = c('mean.edges', 'least.squares'))
-
-#Get branch lenghts for the ref tree from the FAD by time-scaling
-consen_tree <- reference_tree 
-
-tpp <- timePaleoPhy(consen_tree, ntrees = 10,
-                    randres = F, vartime = sampletime,
-                    dateTreatment = "minMax",
-                    rangeCont,
-                    type = "equal",
-                    plot = F) 
-
-
-#Summary of branch lengths found in "tpp"
-sumtree <- consensus.edges(tpp, method = "mean.edge")
-
-
-#Export, "re-read" the summary tree and transform to tibble
-write.nexus(sumtree, file = "temporal_tree.temp")
-datedtree <- read.nexus("temporal_tree.temp")
-tibbleame <- as_tibble(datedtree)
-
-#Adding columns from the ref tibble
-tibbleame$median_ages <- reference_tree_tibble$median_age
-tibbleame$range <- reference_tree_tibble$range
-#Now I have got branch lengths, median ages and ranges
-
-#plot 
-moiche <- as.treedata(tibbleame)
-f3 <- ggtree(moiche, layout = "rectangular", 
+f3 <- ggtree(main_tree, layout = "rectangular", 
              ladderize=TRUE,
              right=TRUE,
              size=1,
              color="#333333")+
   geom_range(range = 'range', colour='red', size=1.75, alpha=0.25)+
   geom_tiplab(size=3, offset = 3)+
-  coord_geo(xlim=c(-500,Ntip(moiche)+25), ylim=c(0.5,Ntip(moiche)), expand=T,
-            dat = list("eras", "periods", "epochs"), abbrv = list(T, T, T), 
+  coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
+            dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
             skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
             pos = list("top", "top", "top"),
-            alpha = 1, height = unit(.75, "line"),
+            alpha = 1, height = unit(0.75, "line"),
             rot = 0, size = 1.75, neg = TRUE) +
-  scale_x_continuous(breaks=seq(-500,0,50), labels=abs(seq(-500,0,50)))+
-  theme_tree2();revts(f3)
-
-
-#6. STEP - PROCESSING AND PLOTTING (FIG. 4) ####
-#plot(as.phylo(moiche));nodelabels(cex=0.5, frame="none");tiplabels(cex=1, frame = "none", col = "red")
-vec <- unlist(c(Descendants(as.phylo(moiche), node = c(98, 106,130), type = "tip"), 36, 37, 69, 70))
-
-#Dropping tips
-cropped <- DropTipPhylo(as.phylo(moiche), vec)
-croppedtd <- as.treedata(cropped)
-
-#Saving for mapping in TNT
-write.beast(croppedtd, file = "croppedtd.tre")
-
-
-#f4 <- ggtree(croppedtd, layout = "rectangular", 
-#             ladderize=TRUE,
-#             right=TRUE,
-#             size=1,
-#             color="#333333")+
-#geom_range(range = 'range', colour='red', size=1.75, alpha=0.25)+
-#  geom_tiplab(size=3, offset = 3)+
-#  coord_geo(xlim=c(-500,Ntip(croppedtd)+25), ylim=c(0.5,Ntip(croppedtd)), expand=T,
-#            dat = list("eras", "periods", "epochs"), abbrv = list(T, T, T), 
-#            skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
-#            pos = list("top", "top", "top"),
-#            alpha = 1, height = unit(.75, "line"),
-#            rot = 0, size = 1.75, neg = TRUE) +
-#  scale_x_continuous(breaks=seq(-500,0,50), labels=abs(seq(-500,0,50)))+
-#  theme_tree2();revts(f4)
-
-#The actual characters are two characters linked with the "xlink" command in TNT
-#bapalclad <- ReadTntCharacters("bapalclad.tnt")
-
-#Tibble the cropped tree
-croppedtd_tib <- as_tibble(croppedtd)
-plot(as.phylo(croppedtd_tib));nodelabels(cex=0.5, frame = "none")
-
-#Reorder the matrix columns
-#vectornamed <- croppedtd_tib$label[1:length(croppedtd@phylo$tip.label)]
-#bapalclad <- bapalclad[match(vectornamed, rownames(bapalclad)), , drop = FALSE]
-
-#Add an empty column to include states as mapped by TNT
-annotate_tib <- vector(mode = "character", length = nrow(croppedtd_tib))
-croppedtd_tib$map <- annotate_tib
-
-#Edit empty column
-#Eleven nodes are to be edited
-croppedtd_tib$map[44] <- "short stalk"
-croppedtd_tib$map[38] <- "inapplicable"
-croppedtd_tib$map[36] <- "sessil"
-croppedtd_tib$map[35] <- "nonbranched stalk \n or short stalk \n or sessil"
-croppedtd_tib$map[31] <- "nonbranched stalk"
-croppedtd_tib$map[27] <- "inapplicable"
-croppedtd_tib$map[23] <- "branched stalk"
-croppedtd_tib$map[21] <- "short stalk"
-croppedtd_tib$map[14] <- "?"
-croppedtd_tib$map[12] <- "sessil"
-croppedtd_tib$map[9] <- "short stalk"
-croppedtd_tib$map[8] <- "nonbranched stalk"
-croppedtd_tib$map[6] <- "short stalk \n or sessil"
+  scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
+                     expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
 
 
 
-#Transform and plot
-croppedtd_tib <-  as.treedata(croppedtd_tib)
-croppedtd_tib@phylo$tip.label <- rectiplab <- c("R_sandaolingensis†",
-                                                "R_ferganica†",
-                                                "R_fluitans",           
-                                                "C_fimbriata",
-                                                "C_coriandrina",
-                                                "C_kurtzii†",      
-                                                "C_conicum",
-                                                "S_alpina",
-                                                "A_pinguis",         
-                                                "P_quadrata",
-                                                "W_denudata",
-                                                "T_hypophylla",      
-                                                "D_hirsuta",
-                                                "M_cyathodoides†",
-                                                "R_hemisphaerica",
-                                                "A_tenella",
-                                                "C_tenerum",
-                                                "M_elegans†",      
-                                                "M_polymorpha",
-                                                "R_parisii",
-                                                "M_sphaerocarpus",  
-                                                "S_texanus",
-                                                "N_mirabilis",
-                                                "B_huolinhensis†",    
-                                                "B_pusilla",
-                                                "M_sharonae†")
+
+
+
+
+
+
+#########
 svglite("f5.svg", width = 11, height = 6)
 f5 <- ggtree(croppedtd_tib,
              ladderize=TRUE,
