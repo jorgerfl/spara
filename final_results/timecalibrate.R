@@ -16,7 +16,7 @@ library(svglite)
 library(phangorn)
 library(tibble)
 
-setwd("/Users/jorgeflores/Desktop/mydata/spara/final_results")
+#setwd("/Users/jorgeflores/Desktop/mydata/spara/final_results")
 
 #00. FUNCTIONS ####
 vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, reference_phylo, reference_tibble, A){
@@ -98,6 +98,7 @@ if (inherits(optimal_tree, "multiPhylo"))
   FAD <- read.csv("FAD.csv", header=T, row.names=1)
   macheado <- match(reference_tree$tip.label, rownames(FAD)) 
   FAD <- FAD[macheado,]
+  for(x in 1:nrow(FAD)) {if(FAD$FAD[x] < 6) FAD$FAD[x] <- 0}
   rangeCont <- as.matrix(FAD)
 
 #Plot reference
@@ -239,7 +240,7 @@ f3 <- ggtree(main_tree, layout = "rectangular",
              right=TRUE,
              size=1,
              color="#333333")+
-  geom_range(range = 'range', colour='red', size=1.75, alpha=0.25)+
+  geom_range(range = 'range', colour='red', size=1.75, alpha=0.12)+
   geom_tiplab(size=3, offset = 3)+
   coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
