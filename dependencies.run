@@ -1,0 +1,104 @@
+macro = ;
+loop 0 nchar 
+	if (!isact[#1]) xgr >0 #1 ; end stop
+xlinks - . ;
+xlinks 
+	158 :0
+	< 167 0 >
+
+	158 :1
+	< 164 - >
+	158 :2
+	< 164 - >
+	< 159 0 >
+	;
+
+xlinks
+	158 :1 | 158 :2 <+1 162 2 > <+1 163 1 >
+	; /* This has been penalized by 1 */
+
+xlinks 
+	158 :~2
+	{+1 (166 0) | (166 1)}
+	; /* This has been penalized by 1 */
+
+xlinks
+	170 :0 [+1 172 0 >1]
+	171 :1 < 172 1 >
+
+	176 :1 < 170 1 >
+	;
+
+xlinks 
+	185 :1 { (192 1) | (192 2) }
+	;
+
+
+xlinks 
+	206 :1 < +1 204 0 >
+	203 :2 < +1 206 1 >
+	;	/* The second condition has been penalized*/
+
+
+xlinks
+	208 :0 <+1 209 1 >
+	;
+	
+xlinks
+	216 :0 <202 0>
+	;
+
+xlinks
+	217 :0 <+1 236 0 >
+	217 :1 { (236 1) | (236 2) }
+	;	/* first condition was penalized */
+
+
+xlinks
+	210 :0 | 210 :1 <+1 237 0 >
+	210 :2 | 210 :3 < 237 1 >
+	;	/* first condition penalized */
+
+
+xlinks
+	249 :1 & 252 :1 < 237 0 >
+	249 :1 & 250 :1 < 237 0 >
+	249 :0 & 250 :0 < 237 1 >
+	;
+
+xlinks
+	233 :0 <236 0>
+	233 :2 {(236 1) | (236 2)}
+	;
+xlinks
+	235 :1 <+1 239 0>
+	;
+xlinks
+	233 :2 <235 0>
+	;
+xlinks
+	250 :0 < 260 0 >
+	250 :1 <+1 260 1 >
+	;
+xlinks
+	259 :0 < 261 0 >
+	;
+
+
+xgroup 
+	=1 (first_complex)	158 159 162 163 164 166 167
+	=2 (second_complex)	170 171 172 176
+	=3 (third_complex)	185 192
+	=4 (fourth_complex)	202 216
+	=5 (fifth_complex)	203 204 206
+	=6 (sixth_complex)	217 233 235 236 239
+	=7 (seventh_complex)	210 237 249 250 252 260
+	=8 (eigth_complex)	259 261
+	;
+
+xli [;
+vli - ;
+vli/;
+xgr;
+macro - ;
+p/;

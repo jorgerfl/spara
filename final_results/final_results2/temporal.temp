@@ -1,0 +1,113 @@
+#NEXUS
+[R-package APE, Mon Mar 31 18:47:29 2025]
+
+BEGIN TAXA;
+	DIMENSIONS NTAX = 50;
+	TAXLABELS
+		Deltatheridium_pretrituberculare
+		Deltatheroides_cretacicus
+		Holoclemensia_texana
+		Kokopellia_juddi
+		Asiatherium_reshetovi
+		Pediomys_spp.
+		Eodelphis_browni
+		Didelphodon_vorax
+		Alphadon_spp.
+		Herpetotherium_fugax
+		Dromiciops_gliroides
+		Sminthopsis_crassicaudata
+		Dasyurus_spp.
+		Thylacinus_cynocephalus
+		Monodelphis_spp.
+		Didelphis_albiventris
+		Metachirus_nudicaudatus
+		Mimoperadectes_spp.
+		Pucadelphys_andinus
+		Andinodelphys_cochabambensis
+		Mayulestes_ferox
+		Allqokirus_australis
+		Patene_simpsoni
+		Hondadelphys_fieldsi
+		Stylocynus_paranaensis
+		Sallacyon_hoffstetteri
+		MNHN_SAL_271
+		Sipalocyon_gracilis
+		Acyon_myctoderos
+		Cladosictis_patagonica
+		Pampacynus
+		Lycopsis_padillai
+		Lycopsis_viverensis
+		Lycopsis_longirostrus
+		Lycopsis_torresi
+		Prothylacynus_patagonicus
+		Pharsophorus_lacerans
+		Borhyaena_tuberata
+		Australohyaena_antiquua
+		Arctodictis_munizi
+		Arctodictis_sinclairi
+		Callistoe_vincei
+		Arminiheringia
+		Eomakhaira_molossus
+		Paraborhyaena_boliviana
+		Proborhyaena_gigantea
+		IGM_251108
+		Thylacosmilus_atrox
+		Patagosmilus_goini
+		Anachlysictis_gracilis
+	;
+END;
+BEGIN TREES;
+	TRANSLATE
+		1	Deltatheridium_pretrituberculare,
+		2	Deltatheroides_cretacicus,
+		3	Holoclemensia_texana,
+		4	Kokopellia_juddi,
+		5	Asiatherium_reshetovi,
+		6	Pediomys_spp.,
+		7	Eodelphis_browni,
+		8	Didelphodon_vorax,
+		9	Alphadon_spp.,
+		10	Herpetotherium_fugax,
+		11	Dromiciops_gliroides,
+		12	Sminthopsis_crassicaudata,
+		13	Dasyurus_spp.,
+		14	Thylacinus_cynocephalus,
+		15	Monodelphis_spp.,
+		16	Didelphis_albiventris,
+		17	Metachirus_nudicaudatus,
+		18	Mimoperadectes_spp.,
+		19	Pucadelphys_andinus,
+		20	Andinodelphys_cochabambensis,
+		21	Mayulestes_ferox,
+		22	Allqokirus_australis,
+		23	Patene_simpsoni,
+		24	Hondadelphys_fieldsi,
+		25	Stylocynus_paranaensis,
+		26	Sallacyon_hoffstetteri,
+		27	MNHN_SAL_271,
+		28	Sipalocyon_gracilis,
+		29	Acyon_myctoderos,
+		30	Cladosictis_patagonica,
+		31	Pampacynus,
+		32	Lycopsis_padillai,
+		33	Lycopsis_viverensis,
+		34	Lycopsis_longirostrus,
+		35	Lycopsis_torresi,
+		36	Prothylacynus_patagonicus,
+		37	Pharsophorus_lacerans,
+		38	Borhyaena_tuberata,
+		39	Australohyaena_antiquua,
+		40	Arctodictis_munizi,
+		41	Arctodictis_sinclairi,
+		42	Callistoe_vincei,
+		43	Arminiheringia,
+		44	Eomakhaira_molossus,
+		45	Paraborhyaena_boliviana,
+		46	Proborhyaena_gigantea,
+		47	IGM_251108,
+		48	Thylacosmilus_atrox,
+		49	Patagosmilus_goini,
+		50	Anachlysictis_gracilis
+	;
+	TREE * UNTITLED = [&R] (((((((((((((((((((((((((45:3.076880721,46:3.510512067)1:7.029969218,44:4.686577919)1:9.66669731,43:4.980119391)1:5.509348128,42:0.5292287367)1:0.5292287367,(((49:8.271771143,50:9.260809484)1:8.142518353,48:24.95699501)1:10.89645972,47:28.2748279)1:11.9399287)1:0.5292287367,(((((40:6.793176787,41:3.134967866)1:5.679286399,39:2.544318533)1:2.544318533,38:14.84672437)1:7.069243928,37:11.97906935)1:6.799108318,36:29.32808185)1:7.65691062)1:0.5292287367,(34:23.28587661,35:18.59055888)1:18.59055888)1:0.5292287367,33:45.27082266)1:0.5292287367,32:39.73896144)1:1.408541657,31:4.689439728)1:1.258136412,(((27:3.518896951,28:14.59855386)1:3.518896951,(29:9.460852488,30:5.376820578)1:12.41461448)1:11.27034486,26:18.31251175)1:11.80974366)1:1.258136412,(24:23.51736131,25:28.10778434)1:23.51736131)1:3.047107012,23:10.40725092)1:3.577373682,22:0.6013534378)1:1.423677744,21:2.005631938)1:5.383742026,(19:3.717808097,20:3.728231751)1:3.678127749)1:3.374246535,18:24.29168936)1:3.374246535,(((((13:7.617261784,14:7.617261784)1:7.617261784,12:15.23452357)1:7.617261784,11:22.85178535)1:23.84149464,10:16.22423286)1:16.22423286,((16:10.15634904,17:10.15634904)1:10.15634904,15:20.31269809)1:42.60481476)1:16.22423286)1:6.932089453,9:3.557842919)1:4.220212385,((7:2.755857091,8:11.57440561)1:4.578354772,6:10.30292677)1:5.245302997)1:3.942290209,5:16.0618554)1:9.921642153,4:7.25126283)1:9.719704484,3:3.333333333)1:3.333333333,2:39.55720945)1:3.333333333,1:42.8607447)1;
+END;

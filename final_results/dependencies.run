@@ -37,7 +37,7 @@ xlinks
 xlinks 
 	206 :1 < +1 204 0 >
 	203 :2 < +1 206 1 >
-	;	/* The second condition has been penalized.
+	;	/* The second condition has been penalized*/
 
 
 xlinks

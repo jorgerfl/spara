@@ -1,0 +1,211 @@
+tgr noauto;
+taxname=;
+macro = ;
+hold 100/1000;
+collapse - ;
+
+agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromiciops_gliroides ;
+force + [{0}] ;
+const = ; 
+
+
+var :
+parl	/* are you running parallel? */
+Kvalue	/* concavity explored */
+groupme	/* tree group */
+tarsup	/* target tree in resampling */
+ot		/* number of optimal trees */
+fitoptdiff	/* adjusted homoplasy difference between optimal and suboptimal trees */
+leoptdiff	/* length difference between optimal and suboptimal trees */
+;
+
+set parl pmode ;
+timeout 00:45:00 ;
+quote PARL is 'parl';
+
+/* Tree searches for Baboth et a. */
+
+
+k0 ;
+
+
+/* Searches under equal weighting and no dependencies */
+xli ] ;
+pi - ;
+	if ('parl')
+		xm : replic 8 hit 16 drift 15 norat norss noxss nocss nofuse;
+		ptnt begin ewNODEP_parallel 8= xm;;return;
+		ptnt wait [2400];
+		ptnt get . ;
+		sort ; best ; bb ; 
+
+		else
+		
+		xm = replic 100 hit 10 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
+		bb ;
+		end
+	tsave * ewnodep.tre ; save ; tsa/ ;
+	
+	/*	support values*/
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample  replic 100 boot freq nogc from 'tarsup';
+			ttag &ewnodep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample  replic 100 boot freq nogc from 0;
+			ttag &ewnodep_support.svg ;
+			ttag - ;
+
+		end
+
+/* Searches under equal weighting and dependencies */
+xli [ ;
+pi - ;
+	if ('parl')
+		xm : replic 8 hit 16 drift 15 norat norss noxss nocss nofuse ;
+		ptnt begin ewDEP_parallel 8= xm;;return;
+		ptnt wait [1200];
+		ptnt get . ;
+		sort ; best ; bb ;
+
+		else
+		
+		xm = replic 100 hit 10 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
+		bb ;
+		end
+	tsave * ewdep.tre ; save ; tsa/ ;
+
+	/*	support values*/	
+	xli ] ; /* complexes are broken during resampling anyway, so I am temporarily deactivating them */ 	
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample  replic 100 boot freq nogc from 'tarsup';
+			ttag &ewdep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			xli ] ; resample  replic 100 boot freq nogc from 0;
+			ttag &ewdep_support.svg ;
+			ttag - ;
+
+		end
+	xli [ ;
+
+
+/* Searches under extended implied weighting and no dependencies */
+set groupme 1;
+pi = ;
+xpi = ;
+
+xli] ;
+
+loop 5+5 25
+	set Kvalue #1 ;
+	pi = 'Kvalue' ;
+	xpi (*0.5 ;
+	
+	if ('parl')
+		xm : replic 8 hit 16 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
+		ptnt begin xpiNODEP_parallel 8= xm;;return;
+		ptnt wait [2400];
+		ptnt get . ;
+		sort ; best ; bb ;
+
+		else
+		
+		xm = replic 100 hit 10 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
+		bb ;
+		end
+	tgr - . ;
+	tsave * 'Kvalue'nodep.tre ; save ; tsa/ ;
+
+
+
+	/*	support values*/
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample  replic 100 boot freq nogc from 'tarsup';
+			ttag &'Kvalue'nodep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample  replic 100 boot freq nogc from 0;
+			ttag &'Kvalue'nodep_support.svg ;
+			ttag - ;
+
+		end
+
+
+	stop
+
+
+
+/* Searches under extended implied weighting and dependencies */
+xli [ ;
+loop 5+5 25
+	set Kvalue #1 ;
+	pi = 'Kvalue' ;
+	xpi (*0.5 ;
+	xpi ({1}{2}{3}{4}{5}{6}{7}{8} /'Kvalue';
+	if ('parl')
+		xm : replic 8 hit 16 drift 15 norat norss noxss nocss nofuse;
+		ptnt begin xpiDEP_parallel 8= xm;;return;
+		ptnt wait [2400];
+		ptnt get . ;
+		sort ; best ; bb ;
+
+		else
+		
+		xm = replic 100 hit 10 drift 15 norat rss noxss nocss fuse 3 chklevel 1 level 5;
+		bb ;
+		end
+	tgr - . ;
+	tsave * 'Kvalue'dep.tre ; save ; tsa/ ;
+			/* finding suboptimal under IW for time calibration */
+				quote SEARCHING SUBOPTIMALS IN 'Kvalue';
+				set ot ntrees; hold +100; subopt 1x0.5 ; bb=fillonly; sort ;
+					loop =st 'ot' ntrees
+						set leoptdiff	length[#st]-length[0] ;
+						set fitoptdiff	score[#st]-score[0] ;
+							if ('fitoptdiff' < 0.5 && !'leoptdiff')
+								quote For concavity 'Kvalue', Tree #st has 'fitoptdiff' and 'leoptdiff';
+								tgroup >1 #st;
+								end
+						stop
+				subo 0x0 ;
+				tsave * suboptimalDEP_'Kvalue'.tre ; save {1} ; tsave /;
+				tch 0.'ot';
+
+	/* support values */ 
+	xli ] ; /* complexes are broken during resampling anyway, so I am temporarily deactivating them */ 	
+	if(ntrees >= 1)
+			ne * ;
+			set tarsup ntrees ;
+			ttag = ;
+			resample  replic 100 boot freq nogc from 'tarsup';
+			ttag &'Kvalue'dep_support.svg ;
+			ttag - ;
+		else
+			ttag = ;
+			resample  replic 100 boot freq nogc from 0;
+			ttag &'Kvalue'dep_support.svg ;
+			ttag - ;
+
+		end
+	xli [ ;
+
+
+
+	stop
+ 
+macro - ;
+tgr auto;
+p/;

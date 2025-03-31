@@ -240,14 +240,14 @@ f3 <- ggtree(main_tree, layout = "rectangular",
              right=TRUE,
              size=1,
              color="#333333")+
-  geom_range(range = 'range', colour='red', size=1.75, alpha=0.12)+
-  geom_tiplab(size=3, offset = 3)+
+  geom_range(range = 'range', colour='red', size=1.75, alpha=0.3)+
+  geom_tiplab(size=4.5, offset = 3)+
   coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
             skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
             pos = list("top", "top", "top"),
             alpha = 1, height = unit(0.75, "line"),
-            rot = 0, size = 1.75, neg = TRUE) +
+            rot = 0, size = 2.5, neg = TRUE) +
   scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
 

@@ -4,6 +4,17 @@ macro = ;
 hold 100/1000;
 collapse - ;
 
+xgroup =0
+158 159 162 163 164 166 167
+170 171 172 176
+185 192
+202 216
+203 204 206
+217 233 235 236 239
+210 237 249 250 252 260
+259 261
+;
+
 
 agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromiciops_gliroides ;
 force + [{0}] ;
@@ -27,7 +38,8 @@ quote PARL is 'parl';
 /* Tree searches for Baboth et a. */
 
 
-k0;
+k0 ;
+
 
 /* Searches under equal weighting and no dependencies */
 xli ] ;
@@ -96,11 +108,14 @@ pi - ;
 set groupme 1;
 pi = ;
 xpi = ;
-xli ] ;
+
+
+
 loop 5+5 25
 	set Kvalue #1 ;
 	pi = 'Kvalue' ;
 	xpi (*0.5 ;
+	xpi ({0} /'Kvalue' ; 
 	if ('parl')
 		xm : replic 8 hit 16 drift 15 norat norss noxss nocss fuse 5 pcoord 1;
 		ptnt begin xpiNODEP_parallel 8= xm;;return;

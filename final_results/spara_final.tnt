@@ -1,6 +1,3 @@
-taxname +500;
-xlinks = 10;
-pi=;
 xread 'Baboth et al. Note: This version of the matrix was employed for tree searches and excludes Prokennalestes, Maelestes, Asioryctes, and specimen UF_27881. The full version is complete_spara.tnt' 
 390 50 
 &[num] 
@@ -570,3 +567,6 @@ comments 22
 ;
 
 
+taxname +500;
+xlinks = 10;
+pi=;
