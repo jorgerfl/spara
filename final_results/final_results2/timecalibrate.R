@@ -250,6 +250,25 @@ main_tree$median_ages <- main_tibble$median_age
 main_tree$range <- main_tibble$range
 main_tree <- as.treedata(main_tree)
 
+
+f3 <- ggtree(main_tree, layout = "rectangular", 
+             ladderize=TRUE,
+             right=TRUE,
+             size=1,
+             color="#333333")+
+  geom_range(range = 'range', colour='red', size=1.75, alpha=0.22)+
+  #geom_nodelab()+
+  geom_tiplab(size=4.5, offset = 3)+
+  coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
+            dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
+            skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
+            pos = list("top", "top", "top"),
+            alpha = 1, height = unit(0.75, "line"),
+            size = "auto", fittext_args = list(size=22),
+            rot = 0, neg = TRUE) +
+  scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
+                     expand = expansion(mult = 0))+theme_tree2();revts(f3)
+
 #add labels for TNT
 main_tree@data$label <- main_tree@data$median_ages
 for (L in 1:length(main_tree@data$label)) {
@@ -257,23 +276,6 @@ for (L in 1:length(main_tree@data$label)) {
 }
 write.beast(main_tree, file = "testme.nex", translate = F)
 
-f3 <- ggtree(main_tree, layout = "rectangular", 
-             ladderize=TRUE,
-             right=TRUE,
-             size=1,
-             color="#333333")+
-  geom_range(range = 'range', colour='darkgrey', size=1.75, alpha=0.3)+
-  geom_nodelab()+
-  geom_tiplab(size=4.5, offset = 3)+
-  coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
-            dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
-            skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
-            pos = list("top", "top", "top"),
-            alpha = 1, height = unit(0.75, "line"),
-            size = "auto", fittext_args = list(size=15),
-            rot = 0, neg = TRUE) +
-  scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
-                     expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
 aposttree <- main_tree
 
