@@ -372,3 +372,8 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
 
 #f3 + annotation_custom(ggplotGrob(LTT), xmin = 1, xmax = 10,
  #                      ymin = 0, ymax = 10)
+
+#4. STEP - Body Mass ####
+
+bmtnt <- read.tree("refbm.nex")
+
