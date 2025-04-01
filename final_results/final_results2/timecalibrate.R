@@ -25,7 +25,7 @@ library(zoo)
 
 
 
-setwd("~/gTNT/mydata/spara/final_results/final_results2")
+#setwd("~/gTNT/mydata/spara/final_results/final_results2")
 
 #00. FUNCTIONS ####
 vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, reference_phylo, reference_tibble, A){
@@ -78,7 +78,7 @@ vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, refe
 
 #0. STEP - INITIALIZING SOME VARIABLES FOR TIME SCALING ####
 vartimer = 10
-sampletime = 100
+sampletime = 1000
 
 #1. STEP - PREPARING DATA ####
 #Open calibrated non-parametric bootstrap replicates from Sterli et al.'s TNT script
@@ -114,7 +114,7 @@ if (inherits(optimal_tree, "multiPhylo"))
   
   FAD <- FAD[macheado,]
 
-  for(x in 1:nrow(FAD)) {if(FAD$FAD[x] < 6) FAD$FAD[x] <- 0}
+  for(x in 1:nrow(FAD)) {if(FAD$FAD[x] < 4) FAD$FAD[x] <- 0}
   rangeCont <- as.matrix(FAD)
 
 #Plot reference
@@ -250,104 +250,89 @@ main_tree$median_ages <- main_tibble$median_age
 main_tree$range <- main_tibble$range
 main_tree <- as.treedata(main_tree)
 
+#add labels for TNT
+main_tree@data$label <- main_tree@data$median_ages
+for (L in 1:length(main_tree@data$label)) {
+  main_tree@data$label[L] <- paste("HTU", L, sep = "")
+}
+write.beast(main_tree, file = "testme.nex", translate = F)
 
 f3 <- ggtree(main_tree, layout = "rectangular", 
              ladderize=TRUE,
              right=TRUE,
              size=1,
              color="#333333")+
-  geom_range(range = 'range', colour='red', size=1.75, alpha=0.3)+
+  geom_range(range = 'range', colour='darkgrey', size=1.75, alpha=0.3)+
+  geom_nodelab()+
   geom_tiplab(size=4.5, offset = 3)+
   coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
             skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
             pos = list("top", "top", "top"),
             alpha = 1, height = unit(0.75, "line"),
-            rot = 0, size = 2.5, neg = TRUE) +
+            size = "auto", fittext_args = list(size=15),
+            rot = 0, neg = TRUE) +
   scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
+aposttree <- main_tree
 
 
+#3. STEP - NOW THE LTT PLOTS - ####
 
-# Extract LTT data
-lttapost <- ltt.plot.coords(main_tree@phylo)
+# Now extracting the number of lineages through time from the dated phylogenies #
+lttmcmctree <- ltt.plot.coords(aposttree@phylo)
+lttapost <- ltt.plot.coords(aposttree@phylo)
 
-# Ensure time is positive
-lttapost[, 1] <- lttapost[, 1] * (-1)
-colnames(lttapost) <- c("apost_time", "apost_ltt")
-lttapost <- lttapost[lttapost[,1] <= 120, ]
-lttapost <- as.data.frame(lttapost)
+# Set the time to a positive scale #
+lttmcmctree[,1] <- lttmcmctree[,1] * (-1)  
+lttapost[,1] <- lttapost[,1] * (-1)
 
-# Assuming your dataframe is called combined_paleodata_ltt
-ggplot(combined_paleodata_ltt, aes(x = apost_time, y = apost_ltt)) +
-  geom_line(color = "blue", linewidth = 1) +  # Line for apost_ltt
-  geom_point(color = "blue") +  # Points for apost_ltt
-  labs(
-    x = "Apost Time",
-    y = "Apost LTT",
-    title = "Apost LTT vs Apost Time"
-  ) +
-  theme_minimal()+scale_x_reverse()
+# Remove rows where the first column (time) is > 390 or < 12 Ma
+lttmcmctree <- lttmcmctree[lttmcmctree[,1] <= 390 & lttmcmctree[,1] >= 5, ]
+lttapost <- lttapost[lttapost[,1] <= 390 & lttapost[,1] >= 5, ]
 
-# Read paleoclimate data
+# Find the maximum number of rows
+max_rows <- max(nrow(lttmcmctree), nrow(lttapost))
+
+# Extend both matrices with NA to match row lengths
+lttmcmctree_extended <- rbind(lttmcmctree, matrix(NA, nrow = max_rows - nrow(lttmcmctree), ncol = ncol(lttmcmctree)))
+lttapost_extended <- rbind(lttapost, matrix(NA, nrow = max_rows - nrow(lttapost), ncol = ncol(lttapost)))
+
+# Rename columns of each matrix to avoid conflicts
+colnames(lttmcmctree_extended)[1] <- "mcmctree_time"
+colnames(lttmcmctree_extended)[2] <- "mcmctree_ltt"
+colnames(lttapost_extended)[1] <- "apost_time"
+colnames(lttapost_extended)[2] <- "apost_ltt"
+
+# Merge the matrices column-wise
+merged_ltt <- cbind(lttmcmctree_extended, lttapost_extended)
+
+# Read paleoclimate data from Judd et al. (2024): 10.1126/science.adk3705
 paleodata <- read.csv("PhanDA_GMSTandCO2_percentiles.csv", header = TRUE, sep = ",")
 paleodata <- paleodata[, (names(paleodata) %in% c("AverageAge", "GMST_05", "GMST_50", "GMST_95"))]
 colnames(paleodata)[1] <- "clim_time"
-paleodata <- paleodata[paleodata[,1] <= 120, ]
-paleodata <- paleodata %>% arrange(desc(clim_time))
-
-# Plotting GMST_50 with a ribbon for GMST_05 and GMST_95
-ggplot(combined_paleodata_ltt, aes(x = clim_time)) +
-  geom_ribbon(aes(ymin = GMST_05, ymax = GMST_95), fill = "lightblue", alpha = 0.5) +  # Ribbon for GMST_05 and GMST_95
-  geom_line(aes(y = GMST_50), color = "blue", linewidth = 1) +  # Line for GMST_50
-  geom_point(aes(y = GMST_50), color = "blue") +  # Points for GMST_50
-  labs(
-    x = "Clim Time",
-    y = "GMST",
-    title = "GMST 50 with Confidence Interval"
-  ) +
-  theme_minimal()+scale_x_reverse()
-
-# Ensure time variables as numbers
-lttapost$apost_time <- as.numeric(lttapost$apost_time)
-paleodata$clim_time <- as.numeric(paleodata$clim_time)
-
-# Calculate how many NA rows to add
-na_rows_to_add <- nrow(lttapost) - nrow(paleodata)
-
-# Create a DataFrame of NA rows with the same structure
-na_rows <- data.frame(clim_time = rep(NA, na_rows_to_add), 
-                      GMST_05 = rep(NA, na_rows_to_add),
-                      GMST_50 = rep(NA, na_rows_to_add),
-                      GMST_95 = rep(NA, na_rows_to_add))
-
-na_rows$clim_time <- as.numeric(na_rows$clim_time) 
-
-# Combine the original dataframe with the NA rows
-paleodata <- rbind(paleodata, na_rows)
 
 # Combining with merged_ltt
-combined_paleodata_ltt <- merge(lttapost, paleodata, all = TRUE)
+combined_paleodata_ltt <- merge(merged_ltt, paleodata, all = TRUE)
 
-
-# Reshape data for plotting
+# Reshape data for being plotted
 paleoltt_long_data <- combined_paleodata_ltt %>%
   pivot_longer(
-    cols = c(apost_ltt, GMST_50),
+    cols = c(mcmctree_ltt, apost_ltt, GMST_50),
     names_to = "variable",
     values_to = "value"
   ) %>%
-  mutate(time = apost_time)
+  mutate(time = case_when(
+    variable == "mcmctree_ltt" ~ mcmctree_time,
+    variable == "apost_ltt" ~ apost_time,
+    variable == "GMST_50" ~ clim_time
+  ))
 
 # Create a separate dataset for geom_ribbon
 paleo_ribbon_data <- combined_paleodata_ltt %>%
-  select(apost_time, GMST_05, GMST_50, GMST_95) %>%
+  select(clim_time, GMST_05, GMST_50, GMST_95) %>%
   drop_na()
-colnames(paleo_ribbon_data)[1]  <- "clim_time"
-#rename(clim_time = apost_time)
-
-
 
 # Define a function to rescale GMST values relative to LTT values
 gmst_rescale <- function(x) {(x - min(paleoltt_long_data$value, na.rm = TRUE)) / 
@@ -366,18 +351,22 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
                                 "mcmctree_ltt" = "darkgreen",  # Green for MCMC LTT
                                 "apost_ltt" = "#00008B")) +  # Blue for Apost LTT
   labs(x = "Geological Time (Ma)",
-       y = "Lineages Through Time",
-       color = "Variable") +
-  #scale_y_continuous(
-  #  sec.axis = sec_axis(~ gmst_rescale(.), name = "Global Mean Surface Temperature (°C)")
-  #) +
-  xlim(12, 300) +  
-  coord_geo(xlim = c(300, 12), 
-            size = 1.5, 
-            height = unit(0.8, "line")) + scale_x_reverse(); LTT
+       y = "Lineages Through Time") +
+  scale_y_continuous(
+    sec.axis = sec_axis(~ gmst_rescale(.), name = "Global Mean Surface Temperature (°C)")
+  ) + theme(legend.position = "none")+
+  xlim(5, 300) +  
+  coord_geo(xlim = c(121, 5), 
+            size = "auto", fittext_args = list(size=15),
+            dat = list("eras", "periods", "epoch"),
+            pos = list("b", "b", "b"), abbrv = list(F, F, F),
+            height = unit(0.8, "line")) + 
+  scale_x_reverse(); LTT
 
 
 
 # - NOW PLOT EVERYTHING TOGETHER - #
-CF_LTT <- CFtt + LTT + plot_layout(nrow = 2)
-ggsave(filename = "CF-LTT.svg", device = "svg", plot = CF_LTT, height = 25, width = 20, units = "cm")
+#ggsave(filename = "CF-LTT.svg", device = "svg", plot = CF_LTT, height = 25, width = 20, units = "cm")
+
+#f3 + annotation_custom(ggplotGrob(LTT), xmin = 1, xmax = 10,
+ #                      ymin = 0, ymax = 10)
