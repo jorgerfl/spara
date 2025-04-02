@@ -384,4 +384,3 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
   scale_x_reverse(); LTT
 
 
-#4. STEP - Body Mass ####
