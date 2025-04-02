@@ -248,12 +248,13 @@ write.nexus(consedges, file = "temporal.temp")
 main_tree <- as_tibble(TNTOrder(read.nexus("temporal.temp")))
 main_tree$median_ages <- main_tibble$median_age
 main_tree$range <- main_tibble$range
-for (i in 1:length(main_tree$label)) { # I 
+for (i in 1:length(main_tree$label)) { 
   if(main_tree$label[i] == "1") {
     main_tree$label[i] <- paste("HTU_", i, sep = "")
   }
 }
 
+#This lines are for including body mass reconstructions from TNT
 bm <- read.table("~/Desktop/mydata/spara/final_results/final_results2/bm.csv", quote="\"", comment.char="")
 for (j in 1:nrow(bm)) {
   if(grepl("HTU_", bm$V1[j])){
@@ -265,11 +266,13 @@ bm$median_body_mass[j] <- median(c(bm$V2[j],bm$V3[j]))
 }
 main_treerepl <- as.treedata(main_tree)
 bmtnt <- as_tibble(TNTOrder(main_treerepl@phylo))
-bm_reorder <- bm[match(bmtnt$label, bm$V1), ]
+bm_reorder <- bm[match(bmtnt$label, bm$V1), ] #body mass dataset from TNT is reorder based on the tibble
 main_tree$body_mass <- as.numeric(bm_reorder$median_body_mass)
 for (j in 51:70) {
   main_tree$body_mass[j] <- NA
-}
+} #End of lines for including body mass reconstructions from TNT
+
+
 main_tree <- as.treedata(main_tree)
 
 f3 <- ggtree(main_tree, layout = "rectangular", 
