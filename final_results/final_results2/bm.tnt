@@ -4,100 +4,148 @@ cls; clb;
 nstates cont;
 taxna=;
 xread 'Body mass from Babot et al.'
-1 50
+2 50
 &[continuous]
-Deltatheridium_pretrituberculare	?	
-Deltatheroides_cretacicus			?	
-Holoclemensia_texana				?	
-Kokopellia_juddi					?	
-Eodelphis_browni					?	
-Didelphodon_vorax					?	
-Pediomys_spp.						?	
-Alphadon_spp.						?	
-Asiatherium_reshetovi				?			
-Herpetotherium_fugax				?			
-Mimoperadectes_spp.					?
-Didelphis_albiventris				?			
-Metachirus_nudicaudatus				?			
-Monodelphis_spp.					?				
-Dromiciops_gliroides				?			
-Dasyurus_spp.						?					
-Sminthopsis_crassicaudata			?		
-Thylacinus_cynocephalus				?			
-Pucadelphys_andinus					?				
-Andinodelphys_cochabambensis		?	
-Mayulestes_ferox					0.29
-Allqokirus_australis				?	
-Patene_simpsoni						1.35			
-Hondadelphys_fieldsi				3.7	
-Stylocynus_paranaensis				31.05
-Sallacyon_hoffstetteri				2.06
-MNHN_SAL_271						?			
-Sipalocyon_gracilis					2.11		
-Acyon_myctoderos					13-17.5
-Cladosictis_patagonica				6.6
-Lycopsis_longirostrus				29.77 
-Lycopsis_padillai					22 
-Lycopsis_torresi					25.96
-Lycopsis_viverensis					14.5			
-Prothylacynus_patagonicus			31.8
-Pharsophorus_lacerans				27
-Borhyaena_tuberata					36.4			
-Arctodictis_munizi					43.86
-Arctodictis_sinclairi				40	
-Australohyaena_antiquua				67
-Callistoe_vincei 					23
-Paraborhyaena_boliviana				31.5
-Patagosmilus_goini					16
-Thylacosmilus_atrox					117.4
-Proborhyaena_gigantea				200
-Eomakhaira_molossus					9.9
-IGM_251108							5.74
-Anachlysictis_gracilis				17
-Pampacynus							8.5					
-Arminiheringia_auceta				31.5
+Deltatheridium_pretrituberculare	?	?	
+Deltatheroides_cretacicus			?	?
+Holoclemensia_texana				?	?
+Kokopellia_juddi					?	?
+Eodelphis_browni					?	?
+Didelphodon_vorax					?	?
+Pediomys_spp.						?	?
+Alphadon_spp.						?	?
+Asiatherium_reshetovi				?	?		
+Herpetotherium_fugax				?	?		
+Mimoperadectes_spp.					?	?
+Didelphis_albiventris				?	?		
+Metachirus_nudicaudatus				?	?		
+Monodelphis_spp.					?	?			
+Dromiciops_gliroides				?	?		
+Dasyurus_spp.						?	?				
+Sminthopsis_crassicaudata			?	?	
+Thylacinus_cynocephalus				?	?		
+Pucadelphys_andinus					?	?			
+Andinodelphys_cochabambensis		?	?
+Mayulestes_ferox					0.29 0.29
+Allqokirus_australis				?	?
+Patene_simpsoni						1.35	1.35			
+Hondadelphys_fieldsi				3.7	3.7	
+Stylocynus_paranaensis				31.05	31.05
+Sallacyon_hoffstetteri				2.06	2.06
+MNHN_SAL_271						?	?		
+Sipalocyon_gracilis					2.11 2.11		
+Acyon_myctoderos					13 17.5
+Cladosictis_patagonica				6.6 6.6
+Lycopsis_longirostrus				29.77 29.77 
+Lycopsis_padillai					22 22 
+Lycopsis_torresi					25.96 25.96
+Lycopsis_viverensis					14.5 14.5			
+Prothylacynus_patagonicus			31.8 31.8
+Pharsophorus_lacerans				27 27
+Borhyaena_tuberata					36.4 36.4			
+Arctodictis_munizi					43.86 43.86
+Arctodictis_sinclairi				40 40	
+Australohyaena_antiquua				67 67
+Callistoe_vincei 					23 23
+Paraborhyaena_boliviana				31.5 31.5
+Patagosmilus_goini					16 16
+Thylacosmilus_atrox					117.4 117.4
+Proborhyaena_gigantea				200 200
+Eomakhaira_molossus					9.9 9.9
+IGM_251108							5.74 5.74
+Anachlysictis_gracilis				17 17
+Pampacynus							8.5 8.5					
+Arminiheringia_auceta				31.5 31.5
+;
+
+
+agroup =0
+MNHN_SAL_271
+Allqokirus_australis 
+Deltatheridium_pretrituberculare
+Deltatheroides_cretacicus
+Holoclemensia_texana
+Kokopellia_juddi
+Eodelphis_browni					
+Didelphodon_vorax					
+Pediomys 
+Alphadon
+Asiatherium_reshetovi				
+Herpetotherium_fugax				
+Mimoperadectes
+Didelphis_albiventris				
+Metachirus_nudicaudatus				
+Monodelphis
+Dromiciops_gliroides				
+Dasyurus
+Sminthopsis_crassicaudata			
+Thylacinus_cynocephalus				
+Pucadelphys_andinus					
+Andinodelphys_cochabambensis		
 ;
 
 
 tread 'tree(s) from TNT, for data in spara_final2.tnt'
 (Deltatheridium_pretrituberculare (Deltatheroides_cretacicus (Holoclemensia_texana (Kokopellia_juddi (Asiatherium_reshetovi ((Pediomys_spp. (Eodelphis_browni Didelphodon_vorax ))(Alphadon_spp. (((Herpetotherium_fugax (Dromiciops_gliroides (Sminthopsis_crassicaudata (Dasyurus_spp. Thylacinus_cynocephalus ))))(Monodelphis_spp. (Didelphis_albiventris Metachirus_nudicaudatus )))(Mimoperadectes_spp. ((Pucadelphys_andinus Andinodelphys_cochabambensis )(Mayulestes_ferox (Allqokirus_australis (Patene_simpsoni ((Hondadelphys_fieldsi Stylocynus_paranaensis )((Sallacyon_hoffstetteri ((MNHN_SAL_271 Sipalocyon_gracilis )(Acyon_myctoderos Cladosictis_patagonica )))(Pampacynus (Lycopsis_padillai (Lycopsis_viverensis ((Lycopsis_longirostrus Lycopsis_torresi )((Prothylacynus_patagonicus (Pharsophorus_lacerans (Borhyaena_tuberata (Australohyaena_antiquua (Arctodictis_munizi Arctodictis_sinclairi )))))((Callistoe_vincei (Arminiheringia (Eomakhaira_molossus (Paraborhyaena_boliviana Proborhyaena_gigantea ))))(IGM_251108 (Thylacosmilus_atrox (Patagosmilus_goini Anachlysictis_gracilis ))))))))))))))))))))))));
 
-nstates stand 1 0 ;
+nstates [;
+
+log bm.csv; 
+xread !(0) ./. ;
+log/;
+p/;
+
+naked - ;
+
 
 macro = ; 
-var : nodin[(nnodes[0]+1)] nodfin[(nnodes[0]+1)] div ;
-set div 10 ;
+var : nodin[(nnodes[0]+1)] nodfin[(nnodes[0]+1)] div transformed index ;
+set div 1 ;
 
+nstates [ ;
+
+	ttag - ;
+	ttag * 0 ;
+	ttag = ;
 
 iterrecs 0 0 /'div' nodin 
-	loop =x 0 nnodes[0]
-		set nodfin[#x] += 'nodin[#x]' ;
-		stop
-	endrecs
 
-	loop =y 0 nnodes[0]
-		set nodfin[#y] 'nodfin[#y]'/'div' ;
-		stop
-/*
 
-	loop =z 0 nnodes[0]
-		if(!'nodfin[#z]') set nodfin[#z] contscale['nodfin[#z]' 0] ; set div #z ; end
-		stop
 
-	loop =a 0 nnodes[0]
+		loop 0 ntax
+				if(isinagroup[0 #1])
+					ttag <#1 ;
+					ttag +#1[&bm=NA, label=#1]:1;			
+					
+					else
+					ttag <#1 ;
+					set nodin[#1] contscale[0 'nodin[#1]'];
+					ttag +#1[&bm='/.2nodin[#1]', label=#1]:'/.2nodin[#1]';
+
+					end
+			stop
 		
-		stop
+		set index anc[0 20] ;
+		loop root nnodes[0]
+			
 
-*/
 
-ttag - ;
-ttag * 0 ;
-ttag = ;
-loop 0 nnodes[0]
-	ttag <#1 ;
-	ttag +#1 'nodfin[#1]' ;
-	stop
-	export > refbm.nex ;  
-	ttag;
+			if(#1 != 'index') 
+				if(gcomp[0 'index' 0 #1] != 1)
+					ttag <#1 ;
+					ttag +#1 #1[&bm=NA, label=#1]:1;			
+					
+					else
+						if(gcomp[0 'index' 0 #1] == 1)
+							ttag <#1 ;
+							set nodin[#1] contscale[0 'nodin[#1]'];
+							ttag +#1 #1[&bm='/.2nodin[#1]', label=#1]:'/.2nodin[#1]';
+							end
+					end
+			end
 
+			stop
+endrecs
+		export < refbm.tre ;  
+		ttag;
 p/;

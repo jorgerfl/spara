@@ -1,100 +1,99 @@
-Deltatheridium_pretrituberculare    ?   
-Deltatheroides_cretacicus    ?   
-Holoclemensia_texana    ?   
-Kokopellia_juddi    ?   
-Eodelphis_browni    ?   
-Didelphodon_vorax    ?   
-Pediomys_spp.       ?   
-Alphadon_spp.       ?   
-Asiatherium_reshetovi    ?   
-Herpetotherium_fugax    ?   
-Mimoperadectes_spp.    ?   
-Didelphis_albiventris    ?   
-Metachirus_nudicaudatus    ?   
-Monodelphis_spp.    ?   
-Dromiciops_gliroides    ?   
-Dasyurus_spp.       ?   
-Sminthopsis_crassicaudata    ?   
-Thylacinus_cynocephalus    ?   
-Pucadelphys_andinus    ?   
-Andinodelphys_cochabambensis    ?   
-Mayulestes_ferox  0.29000 
-Allqokirus_australis    ?   
-Patene_simpsoni   1.35000 
-Hondadelphys_fieldsi  3.70043 
-Stylocynus_paranaensis  31.05148 
-Sallacyon_hoffstetteri  2.05974 
-MNHN_SAL_271        ?   
-Sipalocyon_gracilis  2.10890 
-Acyon_myctoderos  13.00077-17.49886 
-Cladosictis_patagonica  6.60084 
-Lycopsis_longirostrus  29.77027 
-Lycopsis_padillai  22.00001 
-Lycopsis_torresi  25.96042 
-Lycopsis_viverensis  14.50013 
-Prothylacynus_patagonicus  31.80117 
-Pharsophorus_lacerans  26.99891 
-Borhyaena_tuberata  36.40064 
-Arctodictis_munizi  43.86058 
-Arctodictis_sinclairi  39.99849 
-Australohyaena_antiquua  66.99928 
-Callistoe_vincei  22.99856 
-Paraborhyaena_boliviana  31.50006 
-Patagosmilus_goini  15.99950 
-Thylacosmilus_atrox  117.39994 
-Proborhyaena_gigantea  200.00000 
-Eomakhaira_molossus  9.90066 
-IGM_251108        5.74055 
-Anachlysictis_gracilis  17.00112 
-Pampacynus        8.49962 
-Arminiheringia_auceta  31.50006 
-HTU_50            0.29000-1.35000 
-HTU_51            0.29000-1.35000 
-HTU_52            0.29000-1.35000 
-HTU_53            0.29000-1.35000 
-HTU_54            0.29000-1.35000 
-HTU_55            0.29000-1.35000 
-HTU_56            0.29000-1.35000 
-HTU_57            0.29000-1.35000 
-HTU_58            0.29000-1.35000 
-HTU_59            0.29000-1.35000 
-HTU_60            0.29000-1.35000 
-HTU_61            0.29000-1.35000 
-HTU_62            0.29000-1.35000 
-HTU_63            0.29000-1.35000 
-HTU_64            0.29000-1.35000 
-HTU_65            0.29000-1.35000 
-HTU_66            0.29000-1.35000 
-HTU_67            0.29000-1.35000 
-HTU_68            0.29000-1.35000 
-HTU_69            0.29000-1.35000 
-HTU_70            0.29000-1.35000 
-HTU_71            0.29000-1.35000 
-HTU_72            1.35000 
-HTU_73            3.70043 
-HTU_74            2.10890-3.70043 
-HTU_75            2.10890-3.70043 
-HTU_76            2.10890-3.70043 
-HTU_77            2.10890-3.70043 
-HTU_78            2.10890-3.70043 
-HTU_79            6.60084 
-HTU_80            25.96042 
-HTU_81            22.99856-25.96042 
-HTU_82            14.50013-22.00001 
-HTU_83            14.50013-22.00001 
-HTU_84            8.49962 
-HTU_85            26.99891-31.80117 
-HTU_86            22.99856-25.96042 
-HTU_87            26.99891-31.80117 
-HTU_88            36.40064 
-HTU_89            39.99849-43.86058 
-HTU_90            39.99849-43.86058 
-HTU_91            22.99856-25.96042 
-HTU_92            22.99856-25.96042 
-HTU_93            31.50006 
-HTU_94            22.99856-31.50006 
-HTU_95            22.99856-31.50006 
-HTU_96            17.00112 
-HTU_97            17.00112-25.96042 
-HTU_98            17.00112-25.96042 
- 
+Deltatheridium_pretrituberculare    NA     NA   
+Deltatheroides_cretacicus    NA     NA   
+Holoclemensia_texana    NA     NA   
+Kokopellia_juddi    NA     NA   
+Eodelphis_browni    NA     NA   
+Didelphodon_vorax    NA     NA   
+Pediomys_spp.       NA     NA   
+Alphadon_spp.       NA     NA   
+Asiatherium_reshetovi    NA     NA   
+Herpetotherium_fugax    NA     NA   
+Mimoperadectes_spp.    NA     NA   
+Didelphis_albiventris    NA     NA   
+Metachirus_nudicaudatus    NA     NA   
+Monodelphis_spp.    NA     NA   
+Dromiciops_gliroides    NA     NA   
+Dasyurus_spp.       NA     NA   
+Sminthopsis_crassicaudata    NA     NA   
+Thylacinus_cynocephalus    NA     NA   
+Pucadelphys_andinus    NA     NA   
+Andinodelphys_cochabambensis    NA     NA   
+Mayulestes_ferox  0.29000 0.29000 
+Allqokirus_australis    NA     NA   
+Patene_simpsoni   1.35000 1.35000 
+Hondadelphys_fieldsi  3.70043 3.70043 
+Stylocynus_paranaensis  31.05148 31.05148 
+Sallacyon_hoffstetteri  2.05974 2.05974 
+MNHN_SAL_271        NA     NA   
+Sipalocyon_gracilis  2.10890 2.10890 
+Acyon_myctoderos  13.00077 17.49886 
+Cladosictis_patagonica  6.60084 6.60084 
+Lycopsis_longirostrus  29.77027 29.77027 
+Lycopsis_padillai  22.00001 22.00001 
+Lycopsis_torresi  25.96042 25.96042 
+Lycopsis_viverensis  14.50013 14.50013 
+Prothylacynus_patagonicus  31.80117 31.80117 
+Pharsophorus_lacerans  26.99891 26.99891 
+Borhyaena_tuberata  36.40064 36.40064 
+Arctodictis_munizi  43.86058 43.86058 
+Arctodictis_sinclairi  39.99849 39.99849 
+Australohyaena_antiquua  66.99928 66.99928 
+Callistoe_vincei  22.99856 22.99856 
+Paraborhyaena_boliviana  31.50006 31.50006 
+Patagosmilus_goini  15.99950 15.99950 
+Thylacosmilus_atrox  117.39994 117.39994 
+Proborhyaena_gigantea  200.00000 200.00000 
+Eomakhaira_molossus  9.90066 9.90066 
+IGM_251108        5.74055 5.74055 
+Anachlysictis_gracilis  17.00112 17.00112 
+Pampacynus        8.49962 8.49962 
+Arminiheringia_auceta  31.50006 31.50006 
+HTU_50            0.29000 1.35000 
+HTU_51            0.29000 1.35000 
+HTU_52            0.29000 1.35000 
+HTU_53            0.29000 1.35000 
+HTU_54            0.29000 1.35000 
+HTU_55            0.29000 1.35000 
+HTU_56            0.29000 1.35000 
+HTU_57            0.29000 1.35000 
+HTU_58            0.29000 1.35000 
+HTU_59            0.29000 1.35000 
+HTU_60            0.29000 1.35000 
+HTU_61            0.29000 1.35000 
+HTU_62            0.29000 1.35000 
+HTU_63            0.29000 1.35000 
+HTU_64            0.29000 1.35000 
+HTU_65            0.29000 1.35000 
+HTU_66            0.29000 1.35000 
+HTU_67            0.29000 1.35000 
+HTU_68            0.29000 1.35000 
+HTU_69            0.29000 1.35000 
+HTU_70            0.29000 1.35000 
+HTU_71            0.29000 1.35000 
+HTU_72            1.35000 1.35000 
+HTU_73            3.70043 3.70043 
+HTU_74            2.10890 3.70043 
+HTU_75            2.10890 3.70043 
+HTU_76            2.10890 3.70043 
+HTU_77            2.10890 3.70043 
+HTU_78            2.10890 3.70043 
+HTU_79            6.60084 6.60084 
+HTU_80            25.96042 25.96042 
+HTU_81            22.99856 25.96042 
+HTU_82            14.50013 22.00001 
+HTU_83            14.50013 22.00001 
+HTU_84            8.49962 8.49962 
+HTU_85            26.99891 31.80117 
+HTU_86            22.99856 25.96042 
+HTU_87            26.99891 31.80117 
+HTU_88            36.40064 36.40064 
+HTU_89            39.99849 43.86058 
+HTU_90            39.99849 43.86058 
+HTU_91            22.99856 25.96042 
+HTU_92            22.99856 25.96042 
+HTU_93            31.50006 31.50006 
+HTU_94            22.99856 31.50006 
+HTU_95            22.99856 31.50006 
+HTU_96            17.00112 17.00112 
+HTU_97            17.00112 25.96042 
+HTU_98            17.00112 25.96042 

@@ -1,0 +1,111 @@
+#NEXUS
+[R-package treeio, Wed Apr  2 00:09:30 2025]
+
+BEGIN TAXA;
+	DIMENSIONS NTAX = 50;
+	TAXLABELS
+		Deltatheridium_pretrituberculareNA
+		Deltatheroides_cretacicusNA
+		Holoclemensia_texanaNA
+		Kokopellia_juddiNA
+		Asiatherium_reshetoviNA
+		Pediomys_spp.NA
+		Eodelphis_browniNA
+		Didelphodon_voraxNA
+		Alphadon_spp.NA
+		Herpetotherium_fugaxNA
+		Dromiciops_gliroidesNA
+		Sminthopsis_crassicaudataNA
+		Dasyurus_spp.NA
+		Thylacinus_cynocephalusNA
+		Monodelphis_spp.NA
+		Didelphis_albiventrisNA
+		Metachirus_nudicaudatusNA
+		Mimoperadectes_spp.NA
+		Pucadelphys_andinusNA
+		Andinodelphys_cochabambensisNA
+		Mayulestes_ferox0.29
+		Allqokirus_australisNA
+		Patene_simpsoni1.35
+		Hondadelphys_fieldsi3.70
+		Stylocynus_paranaensis31.05
+		Sallacyon_hoffstetteri2.06
+		MNHN_SAL_271NA
+		Sipalocyon_gracilis2.11
+		Acyon_myctoderos13.00
+		Cladosictis_patagonica6.60
+		Pampacynus8.50
+		Lycopsis_padillai22.00
+		Lycopsis_viverensis14.50
+		Lycopsis_longirostrus29.77
+		Lycopsis_torresi25.96
+		Prothylacynus_patagonicus31.80
+		Pharsophorus_lacerans27.00
+		Borhyaena_tuberata36.40
+		Australohyaena_antiquua67.00
+		Arctodictis_munizi43.86
+		Arctodictis_sinclairi40.00
+		Callistoe_vincei23.00
+		Arminiheringia_auceta31.50
+		Eomakhaira_molossus9.90
+		Paraborhyaena_boliviana31.50
+		Proborhyaena_gigantea200.00
+		IGM_2511085.74
+		Thylacosmilus_atrox117.40
+		Patagosmilus_goini16.00
+		Anachlysictis_gracilis17.00
+	;
+END;
+BEGIN TREES;
+	TRANSLATE
+		1	Deltatheridium_pretrituberculareNA,
+		2	Deltatheroides_cretacicusNA,
+		3	Holoclemensia_texanaNA,
+		4	Kokopellia_juddiNA,
+		5	Asiatherium_reshetoviNA,
+		6	Pediomys_spp.NA,
+		7	Eodelphis_browniNA,
+		8	Didelphodon_voraxNA,
+		9	Alphadon_spp.NA,
+		10	Herpetotherium_fugaxNA,
+		11	Dromiciops_gliroidesNA,
+		12	Sminthopsis_crassicaudataNA,
+		13	Dasyurus_spp.NA,
+		14	Thylacinus_cynocephalusNA,
+		15	Monodelphis_spp.NA,
+		16	Didelphis_albiventrisNA,
+		17	Metachirus_nudicaudatusNA,
+		18	Mimoperadectes_spp.NA,
+		19	Pucadelphys_andinusNA,
+		20	Andinodelphys_cochabambensisNA,
+		21	Mayulestes_ferox0.29,
+		22	Allqokirus_australisNA,
+		23	Patene_simpsoni1.35,
+		24	Hondadelphys_fieldsi3.70,
+		25	Stylocynus_paranaensis31.05,
+		26	Sallacyon_hoffstetteri2.06,
+		27	MNHN_SAL_271NA,
+		28	Sipalocyon_gracilis2.11,
+		29	Acyon_myctoderos13.00,
+		30	Cladosictis_patagonica6.60,
+		31	Pampacynus8.50,
+		32	Lycopsis_padillai22.00,
+		33	Lycopsis_viverensis14.50,
+		34	Lycopsis_longirostrus29.77,
+		35	Lycopsis_torresi25.96,
+		36	Prothylacynus_patagonicus31.80,
+		37	Pharsophorus_lacerans27.00,
+		38	Borhyaena_tuberata36.40,
+		39	Australohyaena_antiquua67.00,
+		40	Arctodictis_munizi43.86,
+		41	Arctodictis_sinclairi40.00,
+		42	Callistoe_vincei23.00,
+		43	Arminiheringia_auceta31.50,
+		44	Eomakhaira_molossus9.90,
+		45	Paraborhyaena_boliviana31.50,
+		46	Proborhyaena_gigantea200.00,
+		47	IGM_2511085.74,
+		48	Thylacosmilus_atrox117.40,
+		49	Patagosmilus_goini16.00,
+		50	Anachlysictis_gracilis17.00
+	;

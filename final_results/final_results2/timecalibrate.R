@@ -245,19 +245,42 @@ main_tibble$range <- range_string
 
 main_tibble <- as_tibble(main_tibble)
 write.nexus(consedges, file = "temporal.temp")
-main_tree <- as_tibble(read.nexus("temporal.temp"))
+main_tree <- as_tibble(TNTOrder(read.nexus("temporal.temp")))
 main_tree$median_ages <- main_tibble$median_age
 main_tree$range <- main_tibble$range
-main_tree <- as.treedata(main_tree)
+for (i in 1:length(main_tree$label)) { # I 
+  if(main_tree$label[i] == "1") {
+    main_tree$label[i] <- paste("HTU_", i, sep = "")
+  }
+}
 
+bm <- read.table("~/Desktop/mydata/spara/final_results/final_results2/bm.csv", quote="\"", comment.char="")
+for (j in 1:nrow(bm)) {
+  if(grepl("HTU_", bm$V1[j])){
+    bm$V1[j] <- paste("HTU_", j, sep = "")
+ } 
+}
+for (j in 1:nrow(bm)) {
+bm$median_body_mass[j] <- median(c(bm$V2[j],bm$V3[j]))
+}
+main_treerepl <- as.treedata(main_tree)
+bmtnt <- as_tibble(TNTOrder(main_treerepl@phylo))
+bm_reorder <- bm[match(bmtnt$label, bm$V1), ]
+main_tree$body_mass <- as.numeric(bm_reorder$median_body_mass)
+for (j in 51:70) {
+  main_tree$body_mass[j] <- NA
+}
+main_tree <- as.treedata(main_tree)
 
 f3 <- ggtree(main_tree, layout = "rectangular", 
              ladderize=TRUE,
              right=TRUE,
-             size=1,
-             color="#333333")+
-  geom_range(range = 'range', colour='red', size=1.75, alpha=0.22)+
-  #geom_nodelab()+
+             size=0.75,
+             #color="darkgrey",
+             aes(color=body_mass))+
+  geom_range(range = 'range', colour='red', size=1, alpha=0.22)+
+  #geom_text(aes(x=branch, label=node))+
+  scale_color_continuous(low='blue', high='red')+
   geom_tiplab(size=4.5, offset = 3)+
   coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T), 
@@ -268,13 +291,6 @@ f3 <- ggtree(main_tree, layout = "rectangular",
             rot = 0, neg = TRUE) +
   scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
-
-#add labels for TNT
-main_tree@data$label <- main_tree@data$median_ages
-for (L in 1:length(main_tree@data$label)) {
-  main_tree@data$label[L] <- paste("HTU", L, sep = "")
-}
-write.beast(main_tree, file = "testme.nex", translate = F)
 
 
 aposttree <- main_tree
@@ -366,14 +382,4 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
   scale_x_reverse(); LTT
 
 
-
-# - NOW PLOT EVERYTHING TOGETHER - #
-#ggsave(filename = "CF-LTT.svg", device = "svg", plot = CF_LTT, height = 25, width = 20, units = "cm")
-
-#f3 + annotation_custom(ggplotGrob(LTT), xmin = 1, xmax = 10,
- #                      ymin = 0, ymax = 10)
-
 #4. STEP - Body Mass ####
-
-bmtnt <- read.tree("refbm.nex")
-
