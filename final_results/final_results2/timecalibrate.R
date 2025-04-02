@@ -292,7 +292,6 @@ f3 <- ggtree(main_tree, layout = "rectangular",
   scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
-
 aposttree <- main_tree
 
 
