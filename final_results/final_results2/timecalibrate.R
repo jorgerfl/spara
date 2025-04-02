@@ -375,12 +375,45 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
   scale_y_continuous(
     sec.axis = sec_axis(~ gmst_rescale(.), name = "Global Mean Surface Temperature (°C)")
   ) + theme(legend.position = "none")+
-  xlim(5, 300) +  
-  coord_geo(xlim = c(121, 5), 
+  xlim(5, 125) +  
+  coord_geo(xlim = c(125, 5), 
             size = "auto", fittext_args = list(size=15),
             dat = list("eras", "periods", "epoch"),
             pos = list("b", "b", "b"), abbrv = list(F, F, F),
             height = unit(0.8, "line")) + 
+  scale_x_continuous(breaks = seq(125, 0, by = -25))+
   scale_x_reverse(); LTT
 
 
+# Alternative plot
+Alt_LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
+  geom_line(linewidth = 1) + 
+  geom_ribbon(data = paleo_ribbon_data, aes(x = clim_time, ymin = GMST_05, ymax = GMST_95), 
+              fill = "#ffb09c", alpha = 0.45, inherit.aes = FALSE) +  # Adjust ribbon color
+  scale_color_manual(values = c("GMST_50" = "#ee2400",  # Red for GMST_50
+                                "GMST_05" = "#ffb09c",  # Light red for GMST_05
+                                "GMST_95" = "#ffb09c",  # Light red for GMST_95
+                                "mcmctree_ltt" = "darkgreen",  # Green for MCMC LTT
+                                "apost_ltt" = "#00008B")) +  # Blue for Apost LTT
+  labs(x = "Geological Time (Ma)",
+       y = "Lineages Through Time") +
+  scale_y_continuous(
+    sec.axis = sec_axis(~ gmst_rescale(.), name = "Global Mean Surface Temperature (°C)")
+  ) + 
+  scale_x_reverse(limits = c(125, 5), breaks = seq(125, 5, by = -25)) + # Set limits and breaks
+  theme_minimal() +
+  #coord_cartesian(xlim = c(125, 5)) +
+  #scale_x_continuous(breaks = seq(125, 0, by = -25)) +
+  theme(legend.position = "none");Alt_LTT
+
+
+#PLOT ####
+PLTT <- revts(f3) + LTT + plot_layout(nrow = 2, heights = c(3,1))
+PLTT
+
+ALTME <- revts(f3) + inset_element(Alt_LTT, -1, -1.5, 2, 10, on_top = T)
+ALTME
+
+path <- "/Users/jorgeflores/Desktop/mydata/spara/final_results/final_results2/"
+imgdir <- system.file(path)
+maso <- revts(f3) + geom_image(x=-1, y=5.5, image=paste0(imgdir, "Rplot.png"), size=.2)
