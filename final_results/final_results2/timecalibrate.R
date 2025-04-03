@@ -416,4 +416,4 @@ ALTME
 
 path <- "/Users/jorgeflores/Desktop/mydata/spara/final_results/final_results2/"
 imgdir <- system.file(path)
-maso <- revts(f3) + geom_image(x=-1, y=5.5, image=paste0(imgdir, "Rplot.png"), size=.2)
+maso <- revts(f3) + geom_image(x=-10, y=5.5, image=paste0(imgdir, "Rplot.png"), size=.2)
