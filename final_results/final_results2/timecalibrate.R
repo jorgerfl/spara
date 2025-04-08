@@ -295,6 +295,27 @@ f3 <- ggtree(main_tree, layout = "rectangular",
   scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
+trial <- ggplot(main_tree, ladderize=TRUE) +
+  geom_rect(xmin = -100, xmax = -66, ymin = -Inf, ymax = Inf, fill="lightgrey", alpha=0.02)+  
+  theme_tree2() +
+  coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
+            dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T),
+            skip = c("Pliocene", "Pleistocene", "Holocene","Quaternary"),
+            pos = list("top", "top", "top"),
+            alpha = 1, height = unit(0.75, "line"),
+            size = "auto", fittext_args = list(size=22),
+            rot = 0, neg = TRUE)+
+  geom_tree(layout = "rectangular", 
+            ladderize=TRUE,
+            right=TRUE,
+            size=0.75,
+            #color="darkgrey",
+            aes(color=body_mass))+scale_color_continuous(low='blue', high='red')+
+  geom_tiplab(size=4, offset = 3, fontface = "italic")+
+  geom_range(range = 'range', colour='red', size=1, alpha=0.22)+
+  scale_x_continuous(breaks=seq(-125,0,25), labels=abs(seq(-125,0,25)),
+                     expand = expansion(mult = 0)); revts(trial)
+
 aposttree <- main_tree
 
 
@@ -387,6 +408,7 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
 
 # Alternative plot
 Alt_LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
+  #geom_rect(xmin = -65, xmax = -25, ymin = -Inf, ymax = Inf, fill="lightgrey", alpha=0.02)+  
   geom_line(linewidth = 1) + 
   geom_ribbon(data = paleo_ribbon_data, aes(x = clim_time, ymin = GMST_05, ymax = GMST_95), 
               fill = "#ffb09c", alpha = 0.45, inherit.aes = FALSE) +  # Adjust ribbon color
@@ -408,7 +430,7 @@ Alt_LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)
 
 
 #PLOT ####
-PLTT <- revts(f3) + LTT + plot_layout(nrow = 2, heights = c(3,1))
+PLTT <- revts(trial) + LTT + plot_layout(nrow = 2, heights = c(3,1))
 PLTT
 
 ALTME <- revts(f3) + inset_element(Alt_LTT, -1, -1.5, 2, 10, on_top = T)
