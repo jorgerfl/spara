@@ -296,7 +296,7 @@ f3 <- ggtree(main_tree, layout = "rectangular",
                      expand = expansion(mult = 0))+theme_tree2();revts(f3)
 
 trial <- ggplot(main_tree, ladderize=TRUE) +
-  geom_rect(xmin = -100, xmax = -66, ymin = -Inf, ymax = Inf, fill="lightgrey", alpha=0.02)+  
+  geom_rect(xmin = -66, xmax = -25, ymin = -Inf, ymax = Inf, fill="lightgrey", alpha=0.02)+  
   theme_tree2() +
   coord_geo(xlim=c(-125,Ntip(main_tree)+1), ylim=c(.5,Ntip(main_tree)), expand=T,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T),
@@ -408,7 +408,7 @@ LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
 
 # Alternative plot
 Alt_LTT <- ggplot(paleoltt_long_data, aes(x = time, y = value, color = variable)) +
-  #geom_rect(xmin = -65, xmax = -25, ymin = -Inf, ymax = Inf, fill="lightgrey", alpha=0.02)+  
+  geom_rect(xmin = 25, xmax = 65, ymin = -Inf, ymax = Inf, fill="lightgrey")+  
   geom_line(linewidth = 1) + 
   geom_ribbon(data = paleo_ribbon_data, aes(x = clim_time, ymin = GMST_05, ymax = GMST_95), 
               fill = "#ffb09c", alpha = 0.45, inherit.aes = FALSE) +  # Adjust ribbon color
