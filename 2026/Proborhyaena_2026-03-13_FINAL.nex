@@ -1,0 +1,1544 @@
+#NEXUS
+[written Fri Mar 13 09:40:21 ART 2026 by Mesquite  version 4.02 (build 1109) at catasuarezg-HP-Laptop-14-ck0xxx/127.0.1.1]
+
+BEGIN TAXA;
+	TITLE Taxa;
+	DIMENSIONS NTAX=54;
+	TAXLABELS
+		Prokennalestes_spp. Asioryctes_nemegtensis Maelestes_gobiensis Holoclemensia_texana Deltatheroides_cretacicus Deltatheridium_pretrituberculare Kokopellia_juddi Eodelphis_browni Didelphodon_vorax Pediomys_spp. Alphadon_spp. Asiatherium_reshetovi Herpetotherium_fugax Mimoperadectes_spp. Didelphis_albiventris Metachirus_nudicaudatus Monodelphis_spp. Dromiciops_gliroides Dasyurus_spp. Sminthopsis_crassicaudata Thylacinus_cynocephalus Pucadelphys_andinus Andinodelphys_cochabambensis Mayulestes_ferox Allqokirus_australis Patene_simpsoni Hondadelphys_fieldsi Stylocynus_paranensis UF_27881 Sallacyon_hoffstetteri MNHN_SAL_271 Sipalocyon_gracilis Acyon_myctoderos Cladosictis_patagonica Lycopsis_longirostrus Lycopsis_padillai Lycopsis_torresi Lycopsis_viverensis Prothylacynus_patagonicus Pharsophorus_lacerans Borhyaena_tuberata Arctodictis_munizi Arctodictis_sinclairi Australohyaena_antiquua Callistoe_vincei Paraborhyaena_boliviana Patagosmilus_goini Thylacosmilus_atrox Proborhyaena_gigantea Eomakhaira_molossus Thylacosmiliformes_gen._et_sp._nov. Anachlysictis_gracilis Pampacynus_pascuali Arminiheringia_auceta 
+	;
+
+END;
+
+
+BEGIN CHARACTERS;
+	TITLE  Character_Matrix;
+	DIMENSIONS  NCHAR=370;
+	FORMAT DATATYPE = STANDARD RESPECTCASE GAP = - MISSING = ? SYMBOLS = "  0 1 2 3 4 5 6 7 8 9 A B C D E F G H J K M N P Q R S T U V W X Y Z a b c d e f g h j k m n p";
+	CHARSTATELABELS 
+		1 Length_of_the_skull /  'Short (less than twice the width at level of zygomatic arch)' 'Long (greater than twice the width at level of zygomatic arch)',
+		2 Length_of_rostrum /  'Less than 1/3 total length of skull' 'Between 1/3 and 1/2 total length of skull' 'More than 1/2 total length of skull',
+		3 Width_of_braincase_vs._maximum_postorbital_width /  Braincase_wider_than_maximum_postorbital_width Braincase_narrower_than_maximum_postorbital_width,
+		4 Dimensions_of_braincase /  As_wide_as_long_or_slightly_wider_than_long Much_longer_than_wide,
+		5 Level_of_palate_relative_to_basicranium /  Palate_lower_than_basicranium Palate_and_basicranium_at_the_same_level,
+		6 Paracanine_fossa /  Formed_by_premaxilla_and_maxilla Formed_by_premaxilla_only,
+		7 Dimensions_of_paracanina_fossa /  Longer_than_high Higher_than_long,
+		8 Precanine_notch /  Absent Present,
+		9 Lateral_palatal_process_of_premaxilla /  Anterior_to_or_just_reaches_anterior_border_of_canine_alveolus Posterior_to_anterior_border_of_canine_alveolus,
+		10 Posterior_border_of_incisive_foramen /  Anterior_to_or_just_reaches_anterior_border_of_canine_alveolus Posterior_to_anterior_border_of_canine_alveolus,
+		11 Position_of_medial_palatal_process_of_premaxilla /  Horizontal 'With posterior end more dorsal, forming an incisive fossa',
+		12 Tubercle_or_internarial_process_on_anterodorsomedial_surface_of_premaxilla /  Absent Present,
+		13 'Posteriormost point of premaxilla-nasal contact' /  Anterior_or_at_the_level_of_the_canine Posterior_to_the_canine Posterior_to_P2,
+		14 Nasals_overhang_nasal_aperture /  Present Absent,
+		15 'Shape of naso-frontal suture' /  'Open W-shape or posteriorly convex' 'Acute W or V-shaped',
+		16 Postorbital_processes /  Absent_or_small_bulge Present_and_distinct,
+		17 'Fronto-maxillary or naso-lacrimal contact' /  'Naso-lacrimal contact' 'Fronto-maxillary contact',
+		18 'Angle of maxillo-jugal contact' /  More_than_140° Between_95°_and_140°,
+		19 Postorbital_process_of_jugal /  Absent Present,
+		20 Location_of_infraorbital_foramen /  Anterior_or_dorsal_to_anterior_root_of_P3 Dorsal_to_midpoint_or_posterior_root_of_P3 Dorsal_to_M1 Posterior_to_M1,
+		21 'Flaring of maxillary "cheeks" behind infraorbital foramen' /  Present Absent,
+		22 Fossa_for_levator_labii_muscle /  Mainly_on_jugal Mainly_on_maxilla,
+		23 'Palatal length/width ratio' /  Lesser_than_or_equal_to_1.5 Greater_than_1.5,
+		24 Shape_of_palate /  'Rectangular (molar rows nearly parallel)' 'Triangular (wider posteriorly)',
+		25 Number_of_palatal_pits /  Absent 'One (between M3-M4)' 'Two (between M2-M3 and M3-M4)' 'Three (one between consecutive molars)',
+		26 Maxillopalatine_fenestrae /  Absent Present,
+		27 Major_palatine_foramen /  'One pair opening in maxilla, palatine, or maxillo-palatine suture' Many_small_foramina_on_the_surface_of_the_maxilla,
+		28 Minor_palatine_foramen /  Complete 'Incomplete (notch) or absent',
+		29 Posterior_extent_of_palatines_at_midline /  Extend_to_the_level_of_the_ultimate_molar Extend_beyond_the_level_of_the_ultimate_molar,
+		30 Shape_of_posterior_end_of_palate /  'Concave posteriorly (single-arched)' 'Concave posteriorly (double-arched)' Straight_posteriorly,
+		31 Postpalatine_torus /  'Present and well-developed' Absent_or_slightly_thickened_around_choanae,
+		32 Palatine_contributes_to_infraorbital_canal /  Present Absent,
+		33 Foramen_or_groove_in_the_posterior_border_of_palate /  Absent 'Present and small (less than half the diameter of the minor palatine foramen or notch)' 'Present and large (half or more the diameter of the minor palatine foramen or notch)',
+		34 Position_of_sphenopalatine_foramen_relative_to_molars /  'Anterior or dorsal to penultimate upper molar (metatherian M3/ eutherian M2)' 'Posterior to or dorsal to ultimate molar  (metatherian M3/ eutherian M4)',
+		35 Development_of_pterygoids /  'Well-developed and expanded on medial side, with midline contact' 'Well-developed and expanded on medial side, but not midline contact' 'Reduced, not expanded on medial side',
+		36 Posterior_process_of_pterygoids_extending_as_far_as_the_dorsal_edge_of_carotid_foramen /  Absent Present,
+		37 'Anterior extent of lacrimal (width vs. dorsoventral heigh of facial process)' /  'Restricted to orbit (width less than half height)' 'Extending onto rostrum (width more than half height)',
+		38 Shape_of_facial_process_of_lacrimal /  Rounded Triangular_with_anterodorsal_projection,
+		39 Posterior_extent_of_lacrimal /  'Anterior to the level of the postorbital process /bar' 'Extends posteriorly, reaching the level of the postorbital process /bar',
+		40 Lacrimal_tubercle /  Present Absent,
+		41 Position_of_lacrimal_foramina /  Within_orbit Exposed_on_face,
+		42 Number_of_lacrimal_foramina /  Two One,
+		43 Glenoid_process_of_jugal /  With_articular_facet Without_articular_facet,
+		44 Orbital_crest /  Absent Present,
+		45 Interparietal /  Present 'Absent (or fused with parietal)',
+		46 'Shape of fronto-parietal suture' /  Formed_by_posterior_wedge_of_frontals Straight Formed_by_anterior_wedge_of_parietals,
+		47 'Parietal-alisphenoid or fronto-squamosal contact' /  'Parietal-alisphenoid' 'Fronto-squamosal',
+		48 Width_of_glenoid_cavity /  Less_than_twice_anteroposterior_length More_than_twice_anteroposterior_length,
+		49 Distinct_preglenoid_process_of_squamosal /  Absent Present,
+		50 Proportions_of_postglenoid_process /  'Wider than high (height half or less the width)' Wide_and_low Height_subequal_to_or_greater_than_width,
+		51 'Location of postglenoid foramen (mediolateral position)' /  Posterior_to_postglenoid_process At_the_level_or_medial_to_the_medial_margin_of_the_postglenoid_process,
+		52 'Location of postglenoid foramen (anteroposterior position)' /  At_the_level_of_the_posterior_face_of_the_postglenoid_process On_the_roof_of_the_external_acustic_meatus,
+		53 Suprameatal_foramen /  Above_suprameatal_crest Below_suprameatal_crest,
+		54 External_acustic_meatus_proportions /  Mediolateral_width_shorter_than_or_equal_to_the_ateroposterior_length Mediolateral_width_longer_than_anteroposterior_length,
+		55 Paracondylar_process_of_exoccipital /  Low_tubercle_or_absent Long_process_with_diameter_at_apex_smaller_than_proximodistal_length,
+		56 'Paracondylar process of exoccipital and post-tympanic process of squamosal' /  Paracondylar_process_larger Both_processes_similar_in_length,
+		57 'Orientation of the post-tympanic and/or paracondylar processes' /  Ventrally_projecting Anteroventrally_projecting,
+		58 Alisphenoid_glenoid_process /  Absent Present,
+		59 Optic_foramen_and_sphenorbital_fissure /  Separate Joined,
+		60 Transverse_foramen /  Absent Present,
+		61 Tympanic_process_of_alisphenoid /  Absent Present,
+		62 Hypotympanic_sinus /  Absent 'Formed by squamosal, alisphenoid and petrosal' Formed_by_alisphenoid_alone_or_alisphenoid_and_petrosal,
+		63 Medial_process_of_the_squamosal /  Absent Present,
+		64 Epitympanic_sinus /  Absent Present,
+		65 Extra_sinuses_from_the_tympanic_cavity /  Absent Present,
+		66 Bony_lacunae_associated_to_the_postglenoid_venous_system /  Absent Present,
+		67 Tensor_tympani_fossa /  Smooth_and_shallow_area Distinct_circular_pit_or_elongated_fossa Long_and_narrow_groove_bordering_anterior_edge_of_promontorium,
+		68 Eustachian_foramen /  'Incomplete (notch) or indistinct' Present,
+		69 Composition_of_primary_foramen_ovale /  Between_petrosal_and_alisphenoid On_alisphenoid,
+		70 Secondary_foramen_ovale_completely_enclosed_in_alisphenoid /  Absent Present,
+		71 Foramen_for_the_greater_petrosal_nerve /  Distinct_notch_or_foramen Without_distinct_notch_or_foramen,
+		72 Position_of_carotid_foramen /  'Anterior to the basisphenoid-basoccipital synchondrosis' 'At the level of the basisphenoid-basoccipital synchondrosis',
+		73 Hypoglossal_foramina /  Two_or_more One,
+		74 'Groove (= basijugular sulcus) between hypoglossal/condyloid foramina and inferior petrosal sinus/jugular foramina' /  Shallow_or_absent 'Well-defined with prominent lateral borders',
+		75 Size_of_jugular_foramen_relative_to_fenestra_vestibuli /  Subequal Larger,
+		76 Jugular_fossa /  Absent Present,
+		77 Jugular_foramen_and_foramen_for_inferior_petrosal_sinus /  Separate Confluent,
+		78 Median_keel_in_basioccipital /  Absent Present,
+		79 'Median rod or crest on the sphenoid complex (sphenoid crest)' /  Absent Present,
+		80 Dorsal_margin_of_the_foramen_magnum /  Formed_only_by_exoccipitals Formed_by_both_exoccipitals_and_supraoccipital,
+		81 Ascending_canal /  Present Absent,
+		82 Mastoid_foramen_or_other_emissary_foramina_in_the_occiput /  Present Absent,
+		83 Connection_between_occipital_condylar_articular_facets_in_ventral_view /  Absent Present,
+		84 Inclination_of_the_major_axis_of_the_occipital_condyle_in_posterior_view /  'Inclined (less than 55°)' 'Vertical to subvertical (between 90° and 55°)',
+		85 Supraoccipital_in_posterior_view /  Concave Convex_or_flat,
+		86 Sagittal_crest_development /  Prominently_developed Weakly_developed Absent,
+		87 Sagittal_crest_extension /  Extending_to_frontals Not_extending_to_frontals,
+		88 Position_of_nuchal_crest /  At_or_posterior_to_the_level_of_the_occipital_condyles Anterior_to_the_occipital_condyles,
+		89 Morphology_of_the_stapes /  'Columelliform (not perforated by stapedial foramen)' 'Bicrurate (perforated by stapedial foramen)',
+		90 Ectotympanic_shape /  'Ring-shaped' Expanded,
+		91 Position_of_petrosal /  At_the_level_of_the_ventral_margin_of_the_braincase Dorsal_to_the_ventral_level_of_the_braincase Deeply_inside_the_middle_ear_cavity,
+		92 'Orientation of pars cochlearis of petrosal (plane defined by the apex of the promontorium-fenestra vestibuli-fenestra cochleae)' /  Subhorizontal_or_slightly_oblique Subvertical_or_vertical,
+		93 Mastoid_portion_of_the_petrosal /  Contributes_to_the_occiput Excluded_from_the_occiput,
+		94 'Petrosal-squamosal fusion' /  Absent Present,
+		95 Cavum_epiptericum /  Floored_by_petrosal_and_alisphenoid Floored_primarily_or_exclusively_by_alisphenoid,
+		96 Internal_acoustic_meatus /  Deep_with_thick_prefacial_commissure Shallow_with_thin_prefacial_commissure,
+		97 Subarcuate_fossa /  'Depth larger than its aperture (i.e., spherical depression)' 'Depth smaller than its aperture (i.e., conical depression) or flat',
+		98 Medial_expansion_of_the_crista_petrosa_that_forms_a_thin_and_straight_lamina_covering_the_anterolateral_part_of_the_subarcuate_fossa /  Absent Present,
+		99 Sulcus_for_carotid_artery_on_anterior_end_of_promontorium /  Shallow_or_absent Deep,
+		100 Anteromedial_flange /  Present Absent,
+		101 Prootic_canal /  Present Absent,
+		102 Prootic_canal_morphology /  Large Reduced,
+		103 Rostral_tympanic_process_of_petrosal /  Absent_or_low_ridge_or_small_tubercle Distinct_crest_or_erected_process,
+		104 Extent_of_rostral_tympanic_process_of_petrosal /  Restricted_to_posterior_half_of_promontorium Reaching_the_anterior_pole_of_promontorium,
+		105 Caudal_tympanic_process_completely_floors_postpromontorial_tympanic_sinus /  Absent Present,
+		106 Petrosal_plate /  Absent Present,
+		107 Paroccipital_process_of_petrosal /  Distinct_process Indistinct_or_absent,
+		108 Position_of_hiatus_fallopii /  'On dorsal (cerebellar) face of petrosal' Intermediate 'On ventral (tympanic) face of petrosal',
+		109 Stylomastoid_foramen /  Absent Present,
+		110 Floor_of_cavum_supracochleare /  Absent Present,
+		111 Stapedial_ratio /  'Rounded (less than 1.8)' 'Elliptical (more than 1.8)',
+		112 Contribution_of_squamosal_to_epitympanic_recess /  Small_contribution Large_contribution,
+		113 Fossa_incudis /  Continuous_with_epitympanic_recess Separated_from_the_epitympanic_recess,
+		114 Tympanic_petrosal_crest /  Present Absent,
+		115 Tuberculum_tympani /  Indistinct_to_weakly_developed Large,
+		116 Stapedial_fossa /  Twice_the_size_of_fenestra_vestibuli Small_and_shallow,
+		117 Foramina_for_temporal_rami /  On_petrosal On_parietal_or_squamosal Absent,
+		118 'Post-temporal canal or notch' /  Present Absent,
+		119 'Shape of dentary (depth below penultimate and ultimate lower molars embrasure/total length of dentary)' /  'Shallow (less than 0.15)' 'Intermediate (between 0.15 and 0.2)' 'Deep (greater than 0.2)',
+		120 Shape_of_dentary_in_occlusal_view /  Stright_or_slightly_curved ' Sigmoid (laterally concave at the canine-premolar series and laterally convex at the molar series)',
+		121 Ventral_margin_of_dentary_posterior_to_ultimate_molar_in_lateral_view /  Straight Curved,
+		122 Shape_of_anterior_portion_of_dentary /  'Tapering forward, with ventral border continuous or bending upwards in an angle < 40º' 'Increasing in height forward, with ventral border bending upwards in an angle > or = 40º',
+		123 Mandibular_symphysis /  'Dentaries articulated at symphysis (unfused)' Dentaries_patially_fused_or_fused_at_symphysis,
+		124 Symphyseal_flange /  Absent 'Poorly-developed (slightly projected below the level of the ventral margin of the horizontal ramus)' 'Well-developed (height of dentary below m2 / height at the level of the flange < 0.65)',
+		125 Number_of_mental_foramina /  One_to_two Three_or_more,
+		126 Anteriormost_mental_foramen_location /  Approximately_at_the_same_level_as_the_other_mental_foramina Clearly_ventral_to_the_level_of_the_other_mental_foramina,
+		127 Retromolar_space /  Absent Present,
+		128 Masseteric_foramen_or_foramina /  Absent Present,
+		129 Masseteric_fossa_restricted_dorsally_by_condyloid_crest /  Present Absent,
+		130 Coronoid_process_extremely_reduced /  Absent Present,
+		131 Posterior_shelf_of_masseteric_fossa /  Absent Present,
+		132 Medially_inflected_angular_process /  Absent Present,
+		133 Shape_of_angular_process /  'Shelf-like (ASL/AL > 0.81)' 'Intermediate (0.72 < ASL/AL < 0.81)' 'Rod-like (ASL/AL < 0.72)',
+		134 Angle_between_anterior_coronoid_crest_and_tooth_row /  Between_95°_and_105° Between_106°_and_125° Greater_than_125°,
+		135 Position_of_mandibular_foramen /  'Posterior to mid-point of coronoid process' 'At mid-point of coronoid process' 'Anterior to mid-point of coronoid process',
+		136 Morphology_of_mandibular_condyle /  Subspherical Cylindrical,
+		137 Position_of_mandibular_condyle_relative_to_tooth_row /  Approximately_at_the_same_level_or_slightly_below Above,
+		138 Number_of_upper_incisors /  Five Four Three_or_fewer,
+		139 'Height of first upper incisor (serially homologous I1)' /  Taller_than_other_incisors Subequal_to_or_smaller_than_remaining_incisors,
+		140 Roots_of_I1_in_anterior_view /  Parallel Diverging_dorsally,
+		141 'Diastema between I1-2' /  Present Absent,
+		142 Size_of_I3_versus_I2 /  I3_smaller I3_subequal_to_I2 I3_larger,
+		143 Size_of_I4_versus_I3 /  I4_subequal_to_I3 I4_larger,
+		144 Size_of_I5_versus_I4 /  I5_subequal_to_I4 I5_smaller_than_I4,
+		145 'Shape of upper incisors (I2-5)' /  'Peg-shaped' Spatulate,
+		146 Shape_of_upper_incisor_arcade /  Parabolic Slightly_anteriorly_convex Transverse Transversely_compressed_with_imbricated_incisors,
+		147 Number_of_lower_incisors /  Four_incisors Three_or_less,
+		148 'Staggered lower incisor (serially homologous i3)' /  Absent Present,
+		149 Procumbent_lower_incisors /  Procumbent Not_procumbent,
+		150 Size_of_upper_canine /  'Less than three times the length of the ultimate upper premolar (metatherian P3/ eutherian P4)' 'Hyperdeveloped, more than three times the length of the ultimate upper premolar (metatherian P3/ eutherian P4)',
+		151 'Ratio between mesio-distal length of the upper canine/lower canine (taken at the alveolar level)' /  'Ratio < 1.5' Ratio_between_1.5_and_1.7 'Ratio > 1.7',
+		152 Lateral_compression_of_lower_canine /  'Without compression or slightly compressed (length/width < 1.60)' 'Very compressed (length/width > or = 1.60)',
+		153 Number_of_roots_on_upper_canine /  Two One,
+		154 Roots_of_canines /  Closed_in_adults Open_in_upper_canines_only Open_in_upper_and_lower_canines,
+		155 Surface_of_the_roots_of_canines /  Smooth With_grooves_and_ridges,
+		156 Shape_of_the_labial_face_of_the_upper_canine /  Continuous 'Divided in two flat surfaces (antero-labial and postero-labial)',
+		157 Lower_canine_implantation /  'Oblique, inclined forward' 'Sub-vertical to vertical  (root inclination > 60° respect to the horizontal plane)',
+		158 Number_of_premolars /  Four_or_more Three Two_or_less,
+		159 'Orientation of P/p1 relative to tooth row' /  'Parallel to tooth row (less than 19°)' 'Obliquely oriented to tooth row (20° or more)' Transversely_oriented_to_tooth_row,
+		160 'Orientation of P/p2 relative to tooth row' /  Parallel_to_tooth_row Oblique,
+		161 'Diastema between C-P1' /  'Absent (alveolar margins in contact)' 'Small (less than one tooth root in length)' 'Long (greater than one tooth root in length)',
+		162 'Diastema between P1-2' /  'Absent to short (less than the length of the anterior root of P2)' Present,
+		163 'Diastema between c-p1' /  'Absent (alveolar margins in contact)' 'Small (less than one tooth root in length)' 'Long (greater than one tooth root in length)',
+		164 'Diastema between p1-2' /  'Absent to short (less than a root length)' 'Present (longer than one root length)',
+		165 Shape_of_premolars /  'Uninflated (transverselly compressed)' 'Inflated (bulbous)',
+		166 Position_of_main_cusp_of_P1 /  In_line_with_anterior_root Posterior_to_anterior_root,
+		167 Position_of_main_cusp_of_p1 /  Anteroposteriorly_aligned_with_or_anterior_to_anterior_root Posterior_to_anterior_root,
+		168 'Distal cingular morphology on the ultimate upper premolar (metatherian P3/ eutherian P4)' /  Not_expanded_cingulae Expanded,
+		169 'Distal cingular cusp on the ultimate upper premolar (metatherian P3/ eutherian P4)' /  Absent_to_small 'Well-developed',
+		170 Size_of_p2 /  'Smaller than ultimate lower premolar (metatherian p3/ eutherian p4)' 'Larger than ultimate lower premolar (metatherian p3/ eutherian p4)',
+		171 Change_in_height_of_lower_premolars /  Increase_gradually_in_height 'Abrupt change in height between p1 and p2-3' 'Abrupt change in height between p1-2 and p3',
+		172 Roots_of_lower_premolars /  'Flat (as wide as the crown)' Bulbous_in_only_one_premolar Bulbous_in_all_premolars,
+		173 Precingulid_or_cingulid_cusp_on_p2 /  Absent Present,
+		174 'Symmetry of main cusp on ultimate lower premolar (metatherian p3/ eutherian p4)' /  Anterior_edge_of_cusp_more_convex_than_posterior_edge Both_edges_similar_in_curvature,
+		175 'Ultimate upper premolar (metatherian P3/ eutherian P4) molariform and strongly smaller than M1' /  Absent Present,
+		176 'Distinct protocone with basin in ultimate upper premolar (metatherian P3/ eutherian P4)' /  Absent Present,
+		177 'Timing of eruption between ultimate premolar (metatherian P/p3 / eutherian P/p4) vs. penultimate and ultimate molars (metatherian M/m3?4 / eutherian M/m2?3)' /  Ultimate_premolar_erupts_before_penultimate_molar Ultimate_premolar_and_penultimate_molar_erupt_almost_simultaneously Ultimate_premolar_erupts_almost_simultaneously_with_or_after_ultimate_molar,
+		178 'Timing of eruption between penultimate and ultimate upper molars (metatherian M3?4/ eutherian M2?3) vs. ultimate lower molar (metatherian m4/ eutherian m3)' /  Penultimate_upper_molar_and_ultimate_lower_molar_erupt_simultaneously Ultimate_upper_and_lower_molars_erupt_simultaneously,
+		179 'Morphology of ultimate deciduous lower premolar (metatherian dp3/ eutherian dp4)' /  With_trigonid_and_talonid With_a_main_cusp_and_smaller_accessory_cusps,
+		180 'Change in molar size (from first upper molar to ultimate upper molar / from first lower molar to ultimate lower molar)' /  Moderate_posterior_increase_in_size Marked_posterior_increase_in_size,
+		181 Shape_of_upper_molar_row /  Straight Bowed,
+		182 'Width of ultimate vs. penultimate upper molars (metatherian M4 vs. M3 / eutherian M3 vs. M2)' /  Ultimate_narrower_than_penultimate Ultimate_subequal_to_wider_than_penultimate,
+		183 'Size of metacone relative to paracone (based on M2 when possible)' /  Metacone_slightly_smaller_than_paracone Paracone_and_metacone_equal_to_subequal Metacone_larger_than_paracone,
+		184 'Position of the metacone relative to paracone (based on M2 when possible)' /  Approximately_at_the_same_level Lingual,
+		185 'Shape of paracone and metacone (based on M2 when possible)' /  Conical Subtriangular_with_flat_labial_face,
+		186 Distance_between_paracone_and_metacone /  Separated Adjoined,
+		187 Centrocrista /  Straight 'V-shaped',
+		188 'Metacone on ultimate upper molar (metatherian M4/ eutherian M3)' /  Distinct_cusp Strongly_reduced Absent,
+		189 'Number of roots in ultimate upper molar (metatherian M4/ eutherian M3)' /  Three Two_or_less,
+		190 'Protocone (based on intermediate upper molars)' /  Vestigial_or_absent 'Small (narrower than bases of paracone and metacone) and without basin' 'Small (narrower than bases of paracone and metacone) with basin' 'Expanded mesiodistally (as wide as or wider than the bases of paracone and metacone)',
+		191 Height_of_protocone /  'Less than 60% of para/metacone height' 'Between 60 to 80% para/metacone height' 'Greater than or equal to 80% of para/metacone height',
+		192 Paraconule_and_metaconule /  Present Absent,
+		193 'Wing-like cristae associated with para- and metaconules' /  Absent Present,
+		194 'Relative position of para- and metaconule (based on M2 when possible)' /  'At or lingual to the midpoint between protocone and para/metacone' Closer_to_paracone_or_metacone,
+		195 'Orientation of the preparacrista (based on M2 when possible)' /  Nearly_perpendicular_to_the_long_axis_of_tooth Oriented_anterolabially_to_the_long_axis_of_tooth Absent,
+		196 'Lengths of preparacristae of penultimate and ultimate upper molars (metatherian M3?4/ eutherian M2?3)' /  Preparacrista_of_utimate_molar_shorter_than_that_of_penultimate_molar Preparacrista_on_ultimate_molar_subequal_to_longer_than_that_of_penultimate_molar,
+		197 'Postmetacrista (based on penultimate upper molar when possible: metatherian M3/ eutherian M2)' /  'Strongly developed (longer than preparacrista)' 'Weakly developed (subequal to shorter than preparacrista)',
+		198 'Orientation of postmetacrista (based on intermediate upper molars)' /  'Nearly parallel (less than 10°) to the transverse axis of the molar' 'Oblique (more than 10°) to the transverse axis of the molar',
+		199 Carnassial_notch_in_postmetacrista /  Absent Present,
+		200 'Anterolabial cingulum (based on penultimate upper molar when possible: metatherian M3/ eutherian M2)' /  Expanded Short Vestigial_or_absent,
+		201 Postcingulum /  Absent_or_weakly_developed Present,
+		202 'Stylar area (based on intermediate upper molars)' /  'Uniform in widht (50% or more the total transverse width)' 'Uniform in width (less than 50% the total transverse width)' Slightly_reduced_labial_to_paracone Strongly_reduced_labial_to_paracone Strongly_reduced_or_absent,
+		203 Deep_ectoflexus_on_upper_molars /  'On penultimate (metatherian M3/ eutherian M2) and preceding molars' 'On penultimate molar only (metatherian M3/ eutherian M2)' Srongly_reduced_or_absent,
+		204 'Stylar cusp A (based on intermediate upper molars)' /  Smaller_than_StB Subequal_to_larger_than_StB,
+		205 Stylar_cusp_B /  Large Forming_an_ectocingulum Small_to_absent,
+		206 Stylar_cusp_C /  Absent Present,
+		207 Stylar_cusp_D /  Absent Present_and_smaller_than_StB Present_and_larger_than_StB,
+		208 Stylar_cusp_E /  Present_and_distinct Indistinct_or_absent,
+		209 'Ultimate lower molar size (metatherian m4/ eutherian m3)' /  Subequal_or_smaller_than_penultimate_molar Larger_than_penultimate_molar,
+		210 'Posterior lobe of the crown lower than anterior lobe (based on m2 when possible)' /  Absent Present_and_slightly_developed Present_and_strongly_developed,
+		211 ' Roots of lower molars (based on penultimate molar when possible: metatherian m3/ eutherian m2)' /  Anterior_root_much_larger_than_posterior_root Anterior_root_subequal_to_smaller_than_posterior_root,
+		212 'Talonid of ultimate vs. penultimate lower molars (metatherian m4 vs. m3/ eutherian m3 vs. m2)' /  'Talonid of ultimate molar reduced, narrower than penultimate molar' Talonid_of_ultimate_molar_similar_in_width_to_penultimate_molar,
+		213 Alignment_of_main_cusps_of_m1 /  Reverse_acute_triangle Single_longitudinal_row,
+		214 Trigonid_configuration_posterior_to_m1 /  'Open, with paraconid anterolingual' 'Acute, with paraconid more posteriorly placed' Anteroposteriorly_compressed,
+		215 'Relative position of paraconid and metaconid in penultimate and antepenultimate molar: metatherian m2?3/ eutherian m2 (considered based on the apices of both cusps)' /  Paraconid_and_metaconid_aligned Metaconid_at_extreme_lingual_margin_of_the_tooth,
+		216 'Orientation of postprotocristid/metacristid' /  Transverse_to_lower_jaw Parallel_or_oblique_to_lower_jaw,
+		217 'Relative lengths of paracristid and metacristid (based on penultimate lower molar when possible: metatherian m3/ eutherian m2)' /  Paracristid_longer Paracristid_and_metacristid_subequal Metacristid_longer,
+		218 'Morphology of talonid (based on m2 when possible)' /  Small_basinless_heel Multicuspidate_and_basined,
+		219 'Trigonid versus talonid length (based on penultimate lower molar when possible: metatherian m3/ eutherian m2)' /  Trigonid_shorter_than_talonid Trigonid_subequal_to_talonid Trigonid_longer_than_talonid,
+		220 'Dimensions of trigonid (based on penultimate lower molar when possible: metatherian m3/ eutherian m2)' /  Longer_than_wide Subequal Wider_than_long,
+		221 'Width of talonid vs.  trigonid (based on first to penultimate lower molar: metatherian m1?3/ eutherian m1?2)' /  Narrower_than_trigonid Subequal_to_wider_than_trigonid,
+		222 Metaconid_on_m1 /  Present Absent,
+		223 'Metaconid on lower molars (excluding m1)' /  'Present on metatherian m2?4/ eutherian m2?3' 'Present on metatherian m2 or m3/ eutherian m2' Absent,
+		224 'Paraconid height relative to metaconid on lower molars (excluding m1)' /  Taller Subequal Lower,
+		225 Height_of_protoconid /  Tallest_cusp_of_trigonid Subequal_to_metaconid_or_paraconid,
+		226 Mesiolingual_border_of_paraconid /  Rounded Forming_a_keel Forming_a_keel_anteriorly_projected,
+		227 Anterolabial_cingulid /  'Well-developed (extending from protoconid to paraconid bases)' 'Reduced (extended only on the base of paraconid)' Absent,
+		228 Paraconid_of_m1 /  Distinct Low_and_confluent_with_cingulum,
+		229 'Length versus width of talonid (based on m2 when possible)' /  Longer_than_wide Subequal Wider_than_long,
+		230 'Presence of hypoconid (based on intermediate lower molars)' /  Present Absent,
+		231 'Location of hypoconid (based on intermediate lower molars)' /  Appoximately_at_the_middle_of_the_labial_margin_of_the_talonid At_the_posterolabial_corner_of_the_tooth,
+		232 Presence_of_entoconid /  Present Vestigial_or_absent,
+		233 'Shape of entoconid (based on intermediate lower molars)' /  Conical Labiolingually_compressed,
+		234 Height_of_entoconid /  Shorter_than_hypoconid Subequal_to_taller_than_hypoconid,
+		235 Location_of_entoconid /  At_the_posterolingual_corner_of_the_tooth Between_the_metaconid_and_posterior_tooth_margin,
+		236 Position_of_hypoconulid /  In_posteromedial_position Lingually_placed_and_twinned_with_entoconid,
+		237 'Hypoconulid of ultimate lower molar (metatherian m4/ eutherian m3)' /  Taller_than_other_talonid_cusps Subequal_to_other_talonid_cusps Vestigial_to_absent,
+		238 'Pre-entocristid' /  Present Absent,
+		239 'Direction of pre-entocristid' /  To_the_base_of_trigonid Lingual_to_trigonid,
+		240 Cristid_obliqua /  Lingual_to_carnassial_notch To_carnassial_notch Labial_to_carnassial_notch 'Incomplete (with distal metacristid)',
+		241 Posthypocristid /  Oblique_to_long_axis_of_tooth Transverse_to_long_axis_of_tooth,
+		242 Lower_molar_hypoflexid /  'Deep (40-50% of talonid width)' Shallow_or_absent,
+		243 Carnassial_notch_in_cristid_obliqua /  Absent Present,
+		244 'Labial postcingulid (based on first to penultimate lower molars:  metatherian m1?3/ eutherian m1?2)' /  Absent Present,
+		245 Atlas_intervertebral_foramen /  Absent Present,
+		246 Atlas_transverse_foramen /  Absent Present,
+		247 Ventral_foramen_on_transverse_process_of_axis /  Absent Present,
+		248 Posterior_extent_of_transverse_processes_of_atlas /  Anterior_or_just_reaches_caudal_facets_for_axis Extend_caudally_just_beyond_level_of_caudal_facets_for_axis Extend_caudally_far_beyond_caudal_facets_for_axis_and_processes_much_longer_than_wide,
+		249 Anterior_extent_of_transverse_processes_of_atlas /  Does_not_reach_level_of_atlantal_foramen_or_groove Extends_anterior_beyond_atlantal_foramen_or_groove,
+		250 Shape_of_cranial_facets /  Only_concave Dorsal_edge_curved,
+		251 Atlas_and_intercentrum /  Unfused Fused,
+		252 Axis_transverse_foramen /  'Absent, represented by a notch' 'Present, enclosed',
+		253 Axis_posterior_spinous_process_extension /  Extends_beyond_the_level_of_the_postzygapophyses Extends_to_the_level_of_the_postzygapophyses,
+		254 Ventral_sagittal_crest_of_axis /  Roughly_straight Distinctly_concave_because_of_the_development_of_a_prominent_ventral_process_posteriorly,
+		255 'C3-C4 ventral sagittal process' /  Absent Present,
+		256 C5_transverse_process_heads_overlap_transversally /  present absent,
+		257 C5_and_T1_body_length /  C5_subequal_or_longer_than_T1 C5_shorter_than_T1,
+		258 C6_spinous_process /  Protuberance Lamina,
+		259 C7_transverse_foramen /  Absent Represented_by_a_notch Complete_foramen,
+		260 Shape_of_anterior_face_of_C7_centrum /  Circular_to_ovoid Rectangular_to_trapezoidal,
+		261 Position_of_tallest_spinous_process_of_thoracic_vertebrae /  On_T1 On_T2 On_T3,
+		262 Anticlinal_vertebra /  On_lumbar On_thoracic No_anticlinal_vertebra,
+		263 Foramen_on_dorsal_arch_of_last_lumbar_vertebra /  Present Absent,
+		264 Metapophyses_in_third_lumbar_vertebra_anterior_to_last /  Absent_or_weak Present,
+		265 Ventral_median_keel_on_lumbar_vertebra /  Absent Present,
+		266 Auricular_process_of_sacrum /  Developed_on_two_sacral_vertebrae Developed_on_one_sacral_vertebra,
+		267 Size_of_sacral_spinous_process /  Shorter_than_last_lumbar Taller_than_last_lumbar,
+		268 Length_of_the_tail /  Shorter_than_twice_the_length_of_the_precaudal_vertebral_column Greater_than_twice_the_length_of_the_precaudal_vertebral_column,
+		269 Angle_between_scapular_spine_and_dorsal_border_of_scapula /  'Acute or almost straight (between 80° and 95°)' 'Obtuse (between 100° and 110°)',
+		270 Coracoid_process /  'Large (extends beyond medial border of glenoid cavity)' 'Small (just reaches medial border of glenoid cavity)',
+		271 Ventral_extension_of_acromion_process /  Extends_ventrally_below_glenoid_cavity Does_not_extend_ventrally_below_glenoid_cavity,
+		272 Anterior_extension_of_acromion_process /  Posterior_to_anterior_edge_of_glenoid_cavity Anterior_to_or_just_lateral_to_anterior_edge_of_glenoid_cavity,
+		273 Width_of_infraspinous_fossa /  'Less than 1/4 its length' 'More than 1/4 its length',
+		274 Width_of_the_acromion_process_at_the_level_of_the_neck /  Wider_than_infraspinous_fossa Subequal Narrower_than_infraspinous_fossa,
+		275 'Infraspinous/supraspinous fossa width at the level of the neck' /  Supraspinous_fossa_subequal_or_wider Supraspinous_fossa_narrower,
+		276 Scapular_notch /  More_than_130° Between_90°_and_130°,
+		277 Clavicle /  Present Absent,
+		278 Medial_process_for_teres_major /  Absent Present,
+		279 Tricipital_line_of_humerus /  Absent Ridge_or_crest Massive_crest_continuous_with_deltopectoral_crest,
+		280 Capitulum_for_radius_on_humerus /  Spherical Cylindrical,
+		281 Entepicondylar_foramen /  Present Absent,
+		282 Olecranon_fossa_or_foramen /  Large_fossa Foramen,
+		283 'Laminar supinator crest/ectepicondylar crest' /  Large Intermediate Absent,
+		284 Greater_tuberosity_height_relative_to_humeral_head_height /  Greater_tuberosity_subequal_or_lower_in_height_to_humeral_head Greater_tuberosity_is_higher,
+		285 Development_of_greater_tuberosity_in_proximal_view /  'Small (less than half the anteroposterior length of head)' 'Large (greater than or equal to half the anteroposterior length of head)',
+		286 Extension_of_the_deltoid_crest /  Restricted_to_proximal_half_of_humerus Reaches_distal_half_of_humerus,
+		287 End_of_deltoid_crest /  Merging_with_diaphysis Forming_a_distinct_angle_or_process,
+		288 Relative_heights_of_trochlea_and_capitulum_in_anterior_view /  Longer_proximal_extension_of_capitulum Subequal Longer_proximal_extension_of_trochlea,
+		289 Humerus_medial_epicondyle_size /  Large Small,
+		290 Humerus_distal_end_size /  Large Small,
+		291 Lateral_extension_of_capitulum /  Rounded Straight,
+		292 Depth_of_intercondylar_notch_in_posterior_view /  Wide_and_relatively_shallow_concave Narrower_and_concave_posteriorly,
+		293 Curvature_of_the_posterior_border_of_the_humeral_shaft /  Curved Straight,
+		294 Medial_development_of_the_ulnar_anconeal_process /  Does_not_protrude_beyond_medial_border_of_olecranon_process Medially_protruding,
+		295 Medial_curvature_of_the_ulna /  Present Absent,
+		296 Posterior_border_of_the_ulna /  Convex Straight_or_concave,
+		297 Shape_of_articular_facet_for_humerus /  Anteroposteriorly_compressed Circular,
+		298 Distal_shaft_of_radius /  'Oval (wider than long)' 'Rounded (almost as wide as long)',
+		299 Prepollex /  Absent Present,
+		300 Distolateral_process_of_scaphoid /  Absent 'Present, does not separate lunate from magnum' 'Present, separates lunate from magnum',
+		301 'Number of plantar tubercles (distal heads) on trapezium' /  Two One,
+		302 Angle_between_transverse_axis_of_proximal_and_distal_epiphyses_of_metacarpal_I /  Absent Present,
+		303 Orientation_of_ilium_relative_to_ischium /  Prominent_dorsally Aligned_with_ischium,
+		304 Tuberosity_for_rectus_femoris_muscle /  Absent Protuberance Depression,
+		305 Length_of_iliac_neck /  Longer_than_15%_total_pelvis_length Between_6_and_15%_total_pelvis_length Less_than_6%_total_pelvis_length,
+		306 Greater_sciatic_notch /  Greater_than_120° Between_90°_and_115°,
+		307 Iliac_and_gluteous_fossa /  No_fossa Two_fossa_subequal_in_size Gluteous_fossa_larger,
+		308 Epipubic_bones /  Present Absent,
+		309 Proximal_size_of_epipubic_bones /  Short Long,
+		310 Torsion_between_proximal_and_distal_epiphyses_of_femur /  Present Absent,
+		311 Relative_heights_of_greater_trochanter_and_femoral_head /  Greater_trochanter_lower_or_equal_in_height_to_femoral_head Greater_trochanter_higher_than_femoral_head,
+		312 Lesser_trochanter_of_femur /  Present Vestigial_or_absent,
+		313 Femoral_condyles /  Lateral_condyle_wider_than_medial_condyle Subequal Medial_condyle_wider_than_lateral_condyle,
+		314 Ossified_patella /  Absent Present,
+		315 Parafibula /  Present Absent,
+		316 'Femoro-fibular articulation' /  Present Absent,
+		317 Tibia_length_relative_to_femur_length /  Tibia_subequal_to_or_longer_than_femur Tibia_shorter_than_femur,
+		318 Proximal_dimensions_of_tibia /  Larger_mediolaterally_than_anteroposteriorly Subequal Larger_anteroposteriorly_than_mediolaterally,
+		319 Tibia_shape /  Sigmoid Straight,
+		320 Torsion_between_proximal_and_distal_epiphyses_of_tibia /  Present Absent,
+		321 Type_of_distal_articulation_of_tibia /  Spiral Sagittal,
+		322 Posterior_shelf_of_tibia /  Present_but_does_not_extend_posteriorly_beyond_the_medial_astragalotibial_facet Present_and_extends_posteriorly_beyond_the_medial_astragalotibial_facet,
+		323 'Orientation of the lateral edge of the astragalus-tibia articular facet' /  Parallel_to_epiphyseal_suture_of_tibia Oblique_to_epiphyseal_suture_of_tibia,
+		324 Anteroposterior_length_of_medial_malleolus_relative_to_distal_epiphysis /  Subequal Medial_malleolus_much_shorter,
+		325 Distal_malleolus_of_tibia /  Indistinct_or_absent Distinct,
+		326 Angle_between_medial_and_lateral_astragalotibial_facets /  90° Intermediate 180°,
+		327 Astragalonavicular_facet_extends_onto_ventromedial_side_of_head /  Absent Present,
+		328 Width_and_height_of_navicular_facet_in_distal_view /  Transversely_wider Dorsoventrally_wider,
+		329 Visibility_of_medial_plantar_tuberosity_in_dorsal_view /  Not_visible Visible,
+		330 Angle_between_lateral_tibial_and_fibular_facets /  No_angle With_angle,
+		331 Medial_extent_of_sustentacular_facet /  Does_not_reach_the_medial_edge_of_neck Reaches_the_medial_edge_of_neck,
+		332 Astragalar_canal /  Present Absent,
+		333 Width_of_astragalar_neck /  Neck_wider_than_head Neck_narrower_or_as_wide_as_head,
+		334 Major_orientation_of_posterior_astragalocalcaneal_facet /  'Anteromedial-posterolateral' 'Posteromedial-anterolateral',
+		335 Malleolar_shelf_of_astragalus /  Absent Present,
+		336 'Astragalo-distal tuber' /  Absent Present,
+		337 'Astragalo-cuboid facet on astragalar head' /  Absent Present,
+		338 Connection_between_astragalonavicular_facet_and_sustentacular_facet /  Present Absent,
+		339 Longest_dimension_of_sustentacular_facet /  'Anteromedial-posterolateral' Sagittally_longer Transversely_longer,
+		340 Orientation_of_the_calcaneoastragalar_facet /  Medial Intermediate Dorsal,
+		341 Calcaneal_peroneal_tubercle /  Protuberance 'Crest-like' Poorly_developed_or_absent,
+		342 Position_of_peroneal_tubercle /  'Anterior, non-protruding' At_a_distance_from_the_anterior_end_of_the_calcaneus,
+		343 Calcaneal_peroneal_groove_for_the_peroneous_longus /  Indistinct_or_weakly_developed 'Distinct, deep separation',
+		344 Position_of_sustentaculum /  Reaches_anterior_end_of_calcaneus Subterminal,
+		345 Outline_of_sustentacular_process /  Triangular_or_rounded Rectangular,
+		346 Mesiolateral_orientation_of_sustentacular_facet /  Medial Dorsal,
+		347 Anteroposterior_orientation_of_sustentacular_facet /  Dorsal 45°_dorsoanteriorly,
+		348 Sustentacular_facet_morphology /  Slightly_concave_or_flat Posteriorly_convex,
+		349 Secondary_distal_calcaneoastragalar_facet /  Absent Present,
+		350 Sustentacular_and_posterior_calcaneoastragalar_facets /  Separate Merged,
+		351 Calcaneal_facet_for_fibula /  Present Absent,
+		352 Orientation_of_calcaneal_facet_for_fibula /  Dorsal Lateral,
+		353 Length_of_the_tuber_calci /  Longer_than_the_body Shorter_than_the_body,
+		354 Medial_curvature_of_the_tuber_calci /  Present Absent,
+		355 Ventral_curvature_of_the_tuber_calci /  Present Absent,
+		356 Proximal_calcaneocuboid_facet /  Absent Present,
+		357 Angle_between_proximal_and_distal_areas_of_calcaneocuboid_facet /  No_angle Oblique_calcaneocuboid_facet,
+		358 Spatial_relationship_between_navicular_and_entocuneiform /  Entocuneiform_anterior_to_navicular Entocuneiform_extends_proximally_medial_to_the_distal_area_of_the_navicular,
+		359 Angle_between_navicular_and_distal_metatarsal_facets_of_ectocuneiform /  Oblique Parallel_to_the_distal_facet,
+		360 Prehallux /  Absent Present,
+		361 Mt_I_length_relative_to_Mt_III /  Greater_than_or_equal_to_than_50%_the_length_of_Mt_III Less_than_50%_the_length_of_Mt_III_or_Mt_I_absent,
+		362 Metatarsal_V_proximal_process /  Does_not_extend_ventral_to_cuboid Extends_ventral_to_cuboid,
+		363 Proximal_ends_of_metatarsal_II_and_III /  Subequal_in_length Mt_II_extends_more_proximally_than_Mt_III,
+		364 Ridge_on_proximal_articular_facet_of_metatarsal_I /  Absent Present,
+		365 Mt_III_thickness_relative_to_that_of_Mt_IV /  Mt_III_thicker_or_subequal_to_Mt_IV Mt_III_thinner,
+		366 Mt_III_thickness_relative_to_that_of_Mt_I /  Mt_I_thicker_than_Mt_III Mt_III_thicker_than_Mt_I,
+		367 'Median keel on palmar/plantar surface of metapodials' /  Sharp Blunt,
+		368 Foot_ungual_phalanx_of_digit_IV_in_proximal_view /  Larger_dorsoventrally_than_mediolaterally Larger_mediolaterally_than_dorsoventrally,
+		369 Groove_on_dorsal_surface_of_tip_of_ungual_phalanges /  Absent Present,
+		370 Dorsal_border_of_ungual_phalanges /  'Forming a crest-like border' Rounded ; 
+	MATRIX
+	Prokennalestes_spp.                  ???????????????????11???????????????????????????????????????????0?00??????0?????0???????????0?010000000-000000010100(0 1)000100000110000-21?0?????????0010--0????00001??0??1???01?01???001?00000031000011(0 1)10000001(0 1)(0 1)0010011021020002000?0000000000000001??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Asioryctes_nemegtensis               000000?0?0?????0100?11??00010???0101?0-01?11??00021?1001000000000?0010?0100?10110?0??110?10000-??0001-0-00?2011111?01100100000100000-100101012000000000?0?0?000?????01?1???0??01???0?1?00000032001111110011100100010021021020002000?00000000000000000000?0000000?-0??????????????????????????????????????010?0???????????????0??1???111??1101?00????0110??0????????0?1??0?0?00????
+	Maelestes_gobiensis                  0100?0?0?0?????0?100101001000010000??0-?00?1?0???210100?000000000?001010100?11110?0?1????1000?-10000010-000101110100100-1000?0110000-1?01????????01?00??1?00000010000??10??00001???001?0010003?0??111101121120010010021021020002100?10100100000100000000?0??????????????????????????????0??1?0????????????????????????????????????????????????????????????????????????????????????
+	Holoclemensia_texana                 ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????10??????????0?1000000?210000110?00?212110?010011021020002100000000000?0000000??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Deltatheroides_cretacicus            ?????0??00?????????(1 2)0?002??????????????????????????????????????????????????????????????????????????????????????????????01?????0?10??????????????????????1????10000??0????0????0????1000001000210000001100000002?0?1??00?01??0??00??0?????0?0???3?-?0??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Deltatheridium_pretrituberculare     000000000000110000000?0(0 1)20000010?1??0001(0 1)0?0?0????0?0????00?00??0?0????0??0?0???1????1???????0000000010-000?000?0??020001100000010010110111???0-001100001000010000000100000000001??10000010012100000011000000000001000000111000001000001-00000030000?????????????????????????????????????????????????000??????????????????????????????????????????00????00-??000?00???????????????
+	Kokopellia_juddi                     ??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????0010000011?0?1?1???????????00000?01?0?0110??000????0?000?????0??10000??320100?101000{0 1}00001001001102102100101000000110000010001??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Eodelphis_browni                     ???????????????????11????10???????????????0????01100(0 1)??-00???{1 2}?0?????????????????????????????1??????????????????????{1 2}000100000111011(0 1)02?1????????11100?01?0?011000001?010001??00???0?111000003201101001002000001101102001112(0 1)000110010001001100(0 1)0101?????????????????????????????????????????????????????????????????????????????????2??1?1001?0110?????00100000??????????????????
+	Didelphodon_vorax                    00000010011111???0021?100100120?1?????????0?0?011100-0??00??11000?0??1????00011?10???00???00011000000100?00101011??120101000(0 1)010101??01111?0110-011?1000100001110000110110(0 1)11000??000121000003201101011002000010101102001112100011001000100110020101??????????????????????????????????????????????????????????????????????????????????000???0?????0???1?0010000000000?????????????
+	Pediomys_spp.                        ???????????????????(1 2)0???01001?????????????????????????????????????????????0?0???1????????????010000001000001?1001?00{1 2}000100?0?1(0 1)101??01??????????????0?01???010021?00?000020000????0?111(0 1)00003201111000013112(0 1)20001001(0 1)011(0 1)21002010010101001(0 1)0021101??????????????????????????????????????????????????????????????????????????????????00????0?????????0?0????0????101?????????????
+	Alphadon_spp.                        ????????????????????1???010???????????????????????????????????????????????????????????????????????????????????????????001000001(0 1)1011(0 1)11?1????????????0?01?0?0100??000?010000000????0?110(0 1)00003201(0 1)011(0 1)0001000110001001(0 1)011121002010010(0 1)0(0 1)001100(0 1)1001??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Asiatherium_reshetovi                0?000?????????10?00100??0?00120?????10-?11?????001???001?0?11{1 2}?00????1?????????????????0?????????0?0??11000???0???????001?0???1{0 1}1001?1201????????????0??1?0??10010?0010100000000???00100000003201011110012112010101001101112100101001010010100020001???????????????????1??????0?????0??0000??00??00000?00?00???00000??0000000?0?????0?????????????????????????0???????????????????
+	Herpetotherium_fugax                 1100000001??(0 1)?(0 1)1100(1 2)101001001??0??(1 2)?110001?010001111?00-01?112000?0?00100010?01111?112-0??00001100000110101001000011?1001000001010111211100??2??00000000100001001111010000100000???001211010031(0 1)(0 1)0010100011001(0 1 2)11010010011(1 2)1100201002010(0 1)10110021101?????????????????????????????00??0110000?0110(0 1)0011??1??????10?????000??000??1101?01000010100?0??100010-0000011101???1?????????
+	Mimoperadectes_spp.                  ?????????0????11?0?0101?1???1???????000110?1120??????0????1102000?0?0??0?????11?1????01???0000110000011100020100010?100????????????????????????????1?0??1000?100000000???0?0???????0012(0 1)(0 1)0(0 1)0032(0 1)1101110002000(0 1)1(0 1)(0 1)01001(0 1)0112100020100201010011002(0 1)001??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Didelphis_albiventris                11100000(0 1)100(0 1)011101010100100120(0 1)1120000110010(0 1)000210101001111200002001(0 1)0(0 1)01000101(0 1)0(0 1)00001000001100000110001(1 2)0100001120001000001010111(0 1)011001020010010000100001000121010001-0(0 1)0002000012110100321--010101021001(0 1)000100100011110020(1 2)0010101111100210001(0 1)11(0 1)111100101(1 2)0(0 1)2100010010?11000(0 1)(1 2)100000(0 1)1(0 1)(0 1)011000001110110001011000010000001111210000101000(0 1)0011010110001-11(0 1)1110100011010(0 1)1
+	Metachirus_nudicaudatus              110000000100(0 1)01010111010010012011120?0011001001002101?100111?200002?0100000?01001?01?110100000110000011000?10100001?200010000010101110011001021010010000100001000110010001-0(0 1)00????0012110100321--010101031001110010010001111002010010101111100210001(0 1)10?111?001012?12111000001?100101100?(0 1)00110101101001111000000201110001000001111111011010?000(0 1)0111010110001-111111010001101001
+	Monodelphis_spp.                     010000001(0 1)00(0 1)01110111010010012011020000110010(0 1)000201100001111200002000(0 1)0001000111(0 1)000(0 1)1010000011000001100011010000112(0 1)0010000010101120(0 1)1100102001001000010000100000001000(0 1)1(0 1)(0 1)00020000121101(0 1)0311--01010102{0 1}001(0 1)00010010001(1 2)11002010020101011100210001(0 1)100(0 1)110001000012100(0 1)00010?00100(0 1)100(0 1)0001010001000011110110001011(0 1)0001000000111111000010100000000010110001-110101010001001001
+	Dromiciops_gliroides                 0000000000000010111210002100120111(1 2)0100110000110020100-0-11(0 1)12011001001000001101110112-11000001101001-1111111110001121001000001010112221100111011000000010000100100001000000000020?0001110011321--1011000301200100100110(0 1)101100201111010010110021100(0 1)01000-1?00110(1 2)?0(0 1)101011110110100120001000001000100010021?020010100000?000010111121000010100010221000100011-111011000000101001
+	Dasyurus_spp.                        000010(0 1)0001011(0 1)111121001(0 1)10(0 1)12002(0 1)201001(0 1)001010002001010011112010?0100110010000111(0 1)101000100001101001-111111110000112(0 1)00100000101011201111(0 1)1110-1111(0 1)0001000020?000001?----0-000-0?00021101(0 1)0320000101010200(0 2)021(0 1)010010101211002010-20101101100201(0 1)(0 1)110(0 1)011100010(0 1)(0 1)0(0 1)1000110110010110(0 1)011011001(1 2)1111010110021011002010000(0 1)00000101111211100001001001200101111101(0 1)11010101110010000
+	Sminthopsis_crassicaudata            000010100110211011121011110(0 1)1100112000-11100011002010010011112011??1011000100(0 1)11110111100100001101001-111111110010?1210010000010101121211101010-1011000010000100000001010(0 1)10100020?000211011032(0 1)100101000200(0 2)0211110010001121002010020100101000211011000001101011010211001000101120000200110000011000010000??01000201010200001000100121111010100100020110111111-110000101?1?010000
+	Thylacinus_cynocephalus              1210110011(0 1)0211110131011(0 1)101111000110001(0 1)011011001101010001112010?1011(0 1)1001000001(0 1)0100000100001001001-11001201100011210010000010101112110111121-1111100010000100110101110000000000?1002011010201--1101010310202110101--10120-12-02112001-00121--0111101101010111012001011?00010010010020002110021111010111?211020121-0(0 1)0100102110?1?1111110101000122200100-1110001001000111-0-0100
+	Pucadelphys_andinus                  010000000000001(0 1)1000011000001{1 2}0011011(0 1)000000010002001001011000100010000000100111100101(0 1)0?00000010010010-00000101000111001000001010110(0 1)(0 1)11001120100010000100001(0 1)00(0 1)0000010010100021?00121101003201001110002110110101001101112(0 1)00211001010010100020001000001000000002?1001110000000010001(0 1)000001(0 1)(0 1)0010000010???1(0 1)100200000001001110(0 1)01100010010011101000101010000010101???1???0?(0 1)110
+	Andinodelphys_cochabambensis         11000000000100111000011000001100110100?01001000002(0 1)010010111011000100000001?01111?0?0110??0000010010010-00000101000111001000001010110111100102010001000?10000100010000010010?000???001211010032010011100021001101010010011120002110010100001000200(0 1)1000001000000002??0001101000(0 1)0010011(0 1)0?00011(0 1)00100(0 1)00(0 1)000?1110020000000100111??01100010010?1110?1001010100001101010?0101?01?110
+	Mayulestes_ferox                     0100001100001110000101102000101020011100100110010110100101100110001000000010011110000100??000001001001000000010000011110?0000010101??????00102010001100010000110000000010?10?000???00121010102101001110002000010101001101111000102000010(0 1)011000200(0 1)100?00100010???2??0011???10010011?111000001100010010000???1011021-11000?000000000100000100?11101100101010000101001???????0?0???
+	Allqokirus_australis                 0100?01100?00?1000000111?0001000201?0?-110????0002101?0101100110001?0000??1???111????110????0?0100100100000001?000012110?00000101011000110???2010001100110000110000000010010000021?0012101000210100101000210001010100110011100010200000?100110010011??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Patene_simpsoni                      ??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????101?000?101011?0??1????????????0???????1?0???00??100?0?100???0012001010210101101?0011001011010010101200001020000001111?001010(0 1)??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Hondadelphys_fieldsi                 01?1?1?????????1?1?10???1?1?1???????110001??0?000110000110?011?01???01?01010010?10?000?0??01101100?1??000?1001?????121001000101010110?????????????11?0001?0?010011000?110?0000002??001211000031011110100031021011110?00101101?00021?1010110110020100101??11???1????0?????????1??????????????????????????00???????????1?11?????????????????????????????????????????????????????????
+	Stylocynus_paranensis                ???????????????????11??????????????????????????????????????????????????????????????????????????????????????????????????0?00010????????????????????11?0?01???0100?0000?1??010110????0??21000??3????1?01?10{3 4}??2101101010010120100002111000101110020100??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	UF_27881                             ?0???1?????00?0000?(0 1)0?1130101{0 1}?020??110001???????????????????????????????????????????????????????????????????????????????????????????????????????????0??1????10010??0?????????0????000?0?????????-??????0?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Sallacyon_hoffstetteri               ??101?????????01011?01?100?011?120???10001???000?11000??10?0?110011?01??0??0????1????00???0110?1001?010-00?10101?01?21?0???????????????????????????????????????0???????????????????100?00101020011?101010?0-100100???--10120-?2-021?10101011100-0101??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	MNHN_SAL_271                         ???1????????????????????????????????????????0?0???1?00011??11110011?01000110000?1????0???00110110010010000?20101?01111?0????????1????????????????????????????????????????????????????????????????????1????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Sipalocyon_gracilis                  010111(0 1)01100110(0 1)001(0 1)0111(1 3)0101110201001?0010(0 1)00000110000110111110011001001110000?11100000100110110010010-001201010011210010001010101100011110111-11111000100001(0 1)0(1 2)1(1 2)(0 1)011100001100???10020010(1 2)020011110101041-100110101--10120-12-021110001011100-01001011010??11????0??011????11???0???1?0010???2???0???00?0??0?1???1-???11?1?????1001011001011110020011011000000101010?0??0001?000
+	Acyon_myctoderos                     1111111111??110000111?11(1 2)01?111?????010001?????00100000110?011??????01??111??0???01?0000?0??10??0??0??????1?????????21001000101010111111011?111-?211100010000100212(0 1)01110000(0 1)10?2011002001020200(0 1)11101010410(1 2)00110101--10120-12-0211100(0 1)10111(0 1)0-010010???1(0 1)??1?????1??????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Cladosictis_patagonica               1111111(0 1)111011(0 1)1001(0 1)0111(1 2)0101110201001000101020001100001101(0 1)111001?001101110?(0 1)101(0 1)100000?001101?0?101-0000??0??1001?21(0 1)01000(0 1)0101011(0 1)(0 1)110110111-121110001000(0 1)100112(0 1)011100001100??11002001021200111101010410(1 2)00110101--10120-12-0211100(0 1)10111(0 1)0-010(0 1)101?01110110?12??101(0 1)00?011?1?11101100(0 1)??102(0 1)?101010000??1111121-1001??11?1111?010?100?1111???2010001100000000001?10??0?0??000
+	Lycopsis_longirostrus                111111?????????10?1011???01?1???2??????001??1??00100000110?101?000?001101011?1??101?0000??11101?10111-0-??1(0 1)0?0??1?12100100010101011(0 1)1110?????????11?0001010010011?001110000100021?100200102020011110101041-100110101--10120-12-021120001010200-011010??????01???????1??????0?10????1?10001011021?11000100?1001?1121-0001???0?101?0?10??1???????0??1?????110??1?10????1???????1?01
+	Lycopsis_padillai                    ?????????????????-??1???2???????????????00?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????1012001?10200111101?10?2-1001??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Lycopsis_torresi                     ????????????????????0???2?????????????????????????????????????????????????????????????????????????????????????????????001000??10???1(0 1)1???????????????0?0?01?0100????0?110000?00????1?12001010200111101??031-100110??1--10120-12-021120001010200-?1?0??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Lycopsis_viverensis                  ???????????????????01?11?0101??????????????????????????????????????????????????????????????????????????????????????????0??00?01??????????????????????0?0??0?0100?00001110???1?0????100200102?200111101?1032-1001??101--10120-12-021120001010200-0110??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Prothylacynus_patagonicus            0010011011?1110001010111(1 2)010(0 1)11020101?0001011211011000010011010000?001101011011011100000??1110??10111-0000100?0?000121100010(0 1)010101101110110121-02111000101001100000011100101(0 1)002111002001011101--2101010310000112101--10120-12-0(0 1 2)111001---0201-0100101100110110???1?101000?01??1?111110000(0 1)01100000110000???1112121-11111011011110010110000111110?????????????????01010??????1000
+	Pharsophorus_lacerans                ?0???111111?110101?1????201?????????0100010?10110???0????0??????0?1??????????????????00?????????????????????????????2??00000101010???????1?0111-?21110?01?10011000000??110?0?0?0???1???0????????????????????????121010010120010002112001---020(0 1)201(0 1)1?????????????????????????????????????????????????????????????????????????????????011?000111??0????????????????????????????????
+	Borhyaena_tuberata                   001001111111010001110111(1 2)0100110011010-00101121100100101001001(0 1)0101000110011?110111000001?1?1011101101000010010?11?1211?10(0 1)010101011111102---11-021110??1010(0 1)11000001(0 1)1110010100??11002001021001--110101042-100111001001002001(0 1)002(0 1)121-1---02(0 1)1----1001100010110?120????1???011?1?011?(0 1)?101011021?11?11100?1?1111121-1112????0??11001??????????1??22???0110000100000??????????0?11
+	Arctodictis_munizi                   0010011111?1010001120?0110101????10?1000010?121100100101001001?????000110011?110?1100000??1?10??????????????0????1??2120011010101011111102---?1-?21110001?101121000011111002110????1002001?21001--1?01?1042-100112101001002001100?1121-1---0201----1??????????????????????????????????0????01???????????????????????????????????1???1?????????????????????????????????????????????
+	Arctodictis_sinclairi                00100111111111000112010110111110010010000101121100100101001001001?1000110011?01011?000001?1?101110011-0-0010010?11012120011010101011111102---11-02111000101011210000111110011000???1012001?21001--?101?1042-10011210100100200110021121-1---0201----10011000???10012021111?00011?1101101010101112111001110001?1112121-????101?01011001011001011111022100011000000000010000000010011
+	Australohyaena_antiquua              001??1111111110001?101012010111001??00-001?11??11010010?00100100????0010?0?1?1?010??0000??1?10??1?0???00????01??????2120001010101011121102---11-02111000101011100000111110021100???1002001?10001--1101?10{3 4}2-10011210100100200100021121-1---0201----1??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Callistoe_vincei                     111?1111111121110111{0 1}1112010111?01101100(0 1)(0 1)0111110010110110100111??1000101111110011100000??21101???001-00001?01?010?12120101010101011?1210110120-0311100012101110000000?10002?100???1002001021?0???1101??042-10011210?00100200?10011120-000-021-1-1110012?001?111??2??1?11???01?01201111?000?1102111?00?10001?0??????????1101??1?1100101?101?111110???010???????????1?00?0?0?011?0?
+	Paraborhyaena_boliviana              ?110?1111??0??000???11112?????????????0???????0????0010110???111001??0??01111??011?000?1?121101?10??1-??00?0???1?01?1120??1?0?1???11?????1?01??-?31110001210011100001????0?2??0????100??????????????????????????1?0?????0020??2-0?2?2???????????---???????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Patagosmilus_goini                   01?????0??????0101?11?0-3010011000??0?10011?0111?11?0????0??????????10?000?1?0?0?0100000????????????????????????????2??1?1?{1 2}??1?10??01??0????????????1??1{1 2}?1?2-0----0-?--0-???1-???1102001021201--010112042-1001?2001--10120-12-021020001101?00-0101??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Thylacosmilus_atrox                  011011?0110011-1-111110-(1 2)010111?01??1?100111001000100101101001?110??10000111?1001(0 1)100011??2?10??10011-0-001???00???1111101021110111110(1 2)10?????--?-1?1121110112-0----1-?--0-2011-???1102001021001--0101120420200111001--10020-12-022?21-1--1021-----11012011101110120?(0 1)011?0??????????0001010111111110???00???1?????1?0001?0112011100101100001111110011101110000011001?0???????01??
+	Proborhyaena_gigantea                0010111111??21010?1111012010111?21?01000010?11?1011?010110100{1 2}??????????00?0100?10000000?1211???1???????????????????112011101010101??1??0???????????1000?2101111??001?1??022?1?????1??2001???00???0?01?2041-10{0 1}111001001002001100(0 1)2?2??1---02???---1??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Eomakhaira_molossus                  ?{0 1}????????????0????{1 2}1?11{1 2}0?0020?01?????????????????????????????????????????????????????????????????????????????????????0?000001??????????????????????0001{0 2}1001100000?01??0?1??0????101?????2000??????1?20?{0 1}?????1?00?--10020??{1 2}?0???2??????????????1??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Thylacosmiliformes_gen._et_sp._nov.  ??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????11?101111??????0????????????1???111?10110000210?1??010???????1????????????????????????????111?1--10120-12-020010001111?00-0101??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Anachlysictis_gracilis               11001??0?10?0?010111111-30100010011?1?1001110010011001?1?0??0{1 2}??????10?000?1?00??0100000?????0??????????????????????2?1101021110101101(0 1)101????1-?01??1211?1012-0----0----0-0001-???1112001?21201--?101?2041-100112001--10120-12-021020001101200-0101??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Pampacynus_pascuali                  ???????????????00?10???130101110?0??000001?????????????????????????????????????????????????????????????????????????????01?????101011212?????????????????????????????0??10????1?0???101200101?200?0010101?31-?001?0011--10-20-12-021?2001---011--0111??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	Arminiheringia_auceta                ?????11111??21?0011?01112010111??0??010000????????????????????????????????????????????????????????????????????????????20?010(0 1)01?00???2????????????1??00???1002100(0 1)?01???0??2??00???1002001021?0????101???42-10011100?--10-20????001?20-1---021?????1??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+
+;
+
+END;
+BEGIN ASSUMPTIONS;
+	TYPESET * UNTITLED   =  unord:  1 3- 12 14- 19 21- 24 26- 32 34 36- 49 51- 85 87- 90 92- 118 120- 123 125- 132 135- 137 139- 141 143- 145 147- 150 152- 157 160 162 164- 171 173- 176 178- 182 184- 187 189-192\3 193- 199 201-204\3 205- 209 211- 213 215- 216 218-221\3 222-228\3 230- 236 238- 247 249- 273 275- 278 280- 282 284- 287 289- 299 301- 304 306- 312 314- 317 319- 325 327- 339 341- 370, ord:  2 13 20 25 33 35 50 86 91 119 124 133- 134 138 142 146 151 158- 159 161 163 172 177 183 188 190- 191 200 202- 203 210 214-217\3 219- 220 223- 224 226- 227 229 237 248 274 279 283 288 300 305 313 318 326 340;
+
+END;
+
+BEGIN NOTES;
+
+	SU  T = 49 C = 1 N = color I = 5;
+
+	SU  T = 49 C = 2 N = color I = 5;
+
+	SU  T = 49 C = 3 N = color I = 5;
+
+	SU  T = 49 C = 4 N = color I = 5;
+
+	SU  T = 49 C = 5 N = color I = 5;
+
+	SU  T = 49 C = 6 N = color I = 5;
+
+	SU  T = 49 C = 7 N = color I = 5;
+
+	SU  T = 49 C = 8 N = color I = 5;
+
+	SU  T = 49 C = 9 N = color I = 5;
+
+	SU  T = 49 C = 10 N = color I = 5;
+
+	SU  T = 49 C = 11 N = color I = 5;
+
+	SU  T = 49 C = 12 N = color I = 5;
+
+	SU  T = 49 C = 13 N = color I = 5;
+
+	SU  T = 49 C = 14 N = color I = 5;
+
+	SU  T = 49 C = 15 N = color I = 5;
+
+	SU  T = 49 C = 16 N = color I = 5;
+
+	SU  T = 49 C = 17 N = color I = 5;
+
+	SU  T = 49 C = 18 N = color I = 5;
+
+	SU  T = 49 C = 19 N = color I = 5;
+
+	SU  T = 49 C = 20 N = color I = 5;
+
+	SU  T = 49 C = 21 N = color I = 5;
+
+	SU  T = 49 C = 22 N = color I = 5;
+
+	SU  T = 49 C = 23 N = color I = 5;
+
+	SU  T = 49 C = 24 N = color I = 5;
+
+	SU  T = 49 C = 25 N = color I = 5;
+
+	SU  T = 49 C = 26 N = color I = 5;
+
+	SU  T = 49 C = 27 N = color I = 5;
+
+	SU  T = 49 C = 28 N = color I = 5;
+
+	SU  T = 49 C = 29 N = color I = 5;
+
+	SU  T = 49 C = 30 N = color I = 5;
+
+	SU  T = 49 C = 31 N = color I = 5;
+
+	SU  T = 49 C = 32 N = color I = 5;
+
+	SU  T = 49 C = 33 N = color I = 5;
+
+	SU  T = 49 C = 34 N = color I = 5;
+
+	SU  T = 49 C = 35 N = color I = 5;
+
+	SU  T = 49 C = 36 N = color I = 5;
+
+	SU  T = 49 C = 37 N = color I = 5;
+
+	SU  T = 49 C = 38 N = color I = 5;
+
+	SU  T = 49 C = 39 N = color I = 5;
+
+	SU  T = 49 C = 40 N = color I = 5;
+
+	SU  T = 49 C = 41 N = color I = 5;
+
+	SU  T = 49 C = 42 N = color I = 5;
+
+	SU  T = 49 C = 43 N = color I = 5;
+
+	SU  T = 49 C = 44 N = color I = 5;
+
+	SU  T = 49 C = 45 N = color I = 5;
+
+	SU  T = 49 C = 46 N = color I = 5;
+
+	SU  T = 49 C = 47 N = color I = 5;
+
+	SU  T = 49 C = 48 N = color I = 5;
+
+	SU  T = 49 C = 49 N = color I = 5;
+
+	SU  T = 49 C = 50 N = color I = 5;
+
+	SU  T = 49 C = 51 N = color I = 5;
+
+	SU  T = 49 C = 52 N = color I = 5;
+
+	SU  T = 49 C = 53 N = color I = 5;
+
+	SU  T = 49 C = 54 N = color I = 5;
+
+	SU  T = 49 C = 55 N = color I = 5;
+
+	SU  T = 49 C = 56 N = color I = 5;
+
+	SU  T = 49 C = 57 N = color I = 5;
+
+	SU  T = 49 C = 58 N = color I = 5;
+
+	SU  T = 49 C = 59 N = color I = 5;
+
+	SU  T = 49 C = 60 N = color I = 5;
+
+	SU  T = 49 C = 61 N = color I = 5;
+
+	SU  T = 49 C = 62 N = color I = 5;
+
+	SU  T = 49 C = 63 N = color I = 5;
+
+	SU  T = 49 C = 64 N = color I = 5;
+
+	SU  T = 49 C = 65 N = color I = 5;
+
+	SU  T = 49 C = 66 N = color I = 5;
+
+	SU  T = 49 C = 67 N = color I = 5;
+
+	SU  T = 49 C = 68 N = color I = 5;
+
+	SU  T = 49 C = 69 N = color I = 5;
+
+	SU  T = 49 C = 70 N = color I = 5;
+
+	SU  T = 49 C = 71 N = color I = 5;
+
+	SU  T = 49 C = 72 N = color I = 5;
+
+	SU  T = 49 C = 73 N = color I = 5;
+
+	SU  T = 49 C = 74 N = color I = 5;
+
+	SU  T = 49 C = 75 N = color I = 5;
+
+	SU  T = 49 C = 76 N = color I = 5;
+
+	SU  T = 49 C = 77 N = color I = 5;
+
+	SU  T = 49 C = 78 N = color I = 5;
+
+	SU  T = 49 C = 79 N = color I = 5;
+
+	SU  T = 49 C = 80 N = color I = 5;
+
+	SU  T = 49 C = 81 N = color I = 5;
+
+	SU  T = 49 C = 82 N = color I = 5;
+
+	SU  T = 49 C = 83 N = color I = 5;
+
+	SU  T = 49 C = 84 N = color I = 5;
+
+	SU  T = 49 C = 85 N = color I = 5;
+
+	SU  T = 49 C = 86 N = color I = 5;
+
+	SU  T = 49 C = 87 N = color I = 5;
+
+	SU  T = 49 C = 88 N = color I = 5;
+
+	SU  T = 49 C = 89 N = color I = 5;
+
+	SU  T = 49 C = 90 N = color I = 5;
+
+	SU  T = 49 C = 91 N = color I = 5;
+
+	SU  T = 49 C = 92 N = color I = 5;
+
+	SU  T = 49 C = 93 N = color I = 5;
+
+	SU  T = 49 C = 94 N = color I = 5;
+
+	SU  T = 49 C = 95 N = color I = 5;
+
+	SU  T = 49 C = 96 N = color I = 5;
+
+	SU  T = 49 C = 97 N = color I = 5;
+
+	SU  T = 49 C = 98 N = color I = 5;
+
+	SU  T = 49 C = 99 N = color I = 5;
+
+	SU  T = 49 C = 100 N = color I = 5;
+
+	SU  T = 49 C = 101 N = color I = 5;
+
+	SU  T = 49 C = 102 N = color I = 5;
+
+	SU  T = 49 C = 103 N = color I = 5;
+
+	SU  T = 49 C = 104 N = color I = 5;
+
+	SU  T = 49 C = 105 N = color I = 5;
+
+	SU  T = 49 C = 106 N = color I = 5;
+
+	SU  T = 49 C = 107 N = color I = 5;
+
+	SU  T = 49 C = 108 N = color I = 5;
+
+	SU  T = 49 C = 109 N = color I = 5;
+
+	SU  T = 49 C = 110 N = color I = 5;
+
+	SU  T = 49 C = 111 N = color I = 5;
+
+	SU  T = 49 C = 112 N = color I = 5;
+
+	SU  T = 49 C = 113 N = color I = 5;
+
+	SU  T = 49 C = 114 N = color I = 5;
+
+	SU  T = 49 C = 115 N = color I = 5;
+
+	SU  T = 49 C = 116 N = color I = 5;
+
+	SU  T = 49 C = 117 N = color I = 5;
+
+	SU  T = 49 C = 118 N = color I = 5;
+
+	SU  T = 49 C = 119 N = color I = 5;
+
+	SU  T = 49 C = 120 N = color I = 5;
+
+	SU  T = 49 C = 121 N = color I = 5;
+
+	SU  T = 49 C = 122 N = color I = 5;
+
+	SU  T = 49 C = 123 N = color I = 5;
+
+	SU  T = 49 C = 124 N = color I = 5;
+
+	SU  T = 49 C = 125 N = color I = 5;
+
+	SU  T = 49 C = 126 N = color I = 5;
+
+	SU  T = 49 C = 127 N = color I = 5;
+
+	SU  T = 49 C = 128 N = color I = 5;
+
+	SU  T = 49 C = 129 N = color I = 5;
+
+	SU  T = 49 C = 130 N = color I = 5;
+
+	SU  T = 49 C = 131 N = color I = 5;
+
+	SU  T = 49 C = 132 N = color I = 5;
+
+	SU  T = 49 C = 133 N = color I = 5;
+
+	SU  T = 49 C = 134 N = color I = 5;
+
+	SU  T = 49 C = 135 N = color I = 5;
+
+	SU  T = 49 C = 136 N = color I = 5;
+
+	SU  T = 49 C = 137 N = color I = 5;
+
+	SU  T = 49 C = 138 N = color I = 5;
+
+	SU  T = 49 C = 139 N = color I = 5;
+
+	SU  T = 49 C = 140 N = color I = 5;
+
+	SU  T = 49 C = 141 N = color I = 5;
+
+	SU  T = 49 C = 142 N = color I = 5;
+
+	SU  T = 49 C = 143 N = color I = 5;
+
+	SU  T = 49 C = 144 N = color I = 5;
+
+	SU  T = 49 C = 145 N = color I = 5;
+
+	SU  T = 49 C = 146 N = color I = 5;
+
+	SU  T = 49 C = 147 N = color I = 5;
+
+	SU  T = 49 C = 148 N = color I = 5;
+
+	SU  T = 49 C = 149 N = color I = 5;
+
+	SU  T = 49 C = 150 N = color I = 5;
+
+	SU  T = 49 C = 151 N = color I = 5;
+
+	SU  T = 49 C = 152 N = color I = 5;
+
+	SU  T = 49 C = 153 N = color I = 5;
+
+	SU  T = 49 C = 154 N = color I = 5;
+
+	SU  T = 49 C = 155 N = color I = 5;
+
+	SU  T = 49 C = 156 N = color I = 5;
+
+	SU  T = 49 C = 157 N = color I = 5;
+
+	SU  T = 49 C = 158 N = color I = 5;
+
+	SU  T = 49 C = 159 N = color I = 5;
+
+	SU  T = 49 C = 160 N = color I = 5;
+
+	TEXT   TAXON = 29 CHARACTER = 161 TEXT = 'A very small amount of intervening bone is in-between the roots of these teeth^n^n';
+	SU  T = 49 C = 161 N = color I = 5;
+
+	TEXT   TAXON = 28 CHARACTER = 162 TEXT = 'Based on MACN-PV 13203';
+	SU  T = 49 C = 162 N = color I = 5;
+
+	SU  T = 49 C = 163 N = color I = 5;
+
+	TEXT   TAXON = 32 CHARACTER = 164 TEXT = 'Absent in MACN-A 538 but present and large in MACN-A 691^n^n';
+	SU  T = 49 C = 164 N = color I = 5;
+
+	SU  T = 49 C = 165 N = color I = 5;
+
+	SU  T = 49 C = 166 N = color I = 5;
+
+	SU  T = 49 C = 167 N = color I = 5;
+
+	SU  T = 49 C = 168 N = color I = 5;
+
+	SU  T = 49 C = 169 N = color I = 5;
+
+	SU  T = 49 C = 170 N = color I = 5;
+
+	SU  T = 49 C = 171 N = color I = 5;
+
+	SU  T = 49 C = 172 N = color I = 5;
+
+	SU  T = 49 C = 173 N = color I = 5;
+
+	SU  T = 49 C = 174 N = color I = 5;
+
+	SU  T = 49 C = 175 N = color I = 5;
+
+	SU  T = 49 C = 176 N = color I = 5;
+
+	SU  T = 49 C = 177 N = color I = 5;
+
+	SU  T = 49 C = 178 N = color I = 5;
+
+	SU  T = 49 C = 179 N = color I = 5;
+
+	SU  T = 49 C = 180 N = color I = 5;
+
+	SU  T = 49 C = 181 N = color I = 5;
+
+	SU  T = 49 C = 182 N = color I = 5;
+
+	SU  T = 49 C = 183 N = color I = 5;
+
+	SU  T = 49 C = 184 N = color I = 5;
+
+	SU  T = 49 C = 185 N = color I = 5;
+
+	SU  T = 49 C = 186 N = color I = 5;
+
+	SU  T = 49 C = 187 N = color I = 5;
+
+	SU  T = 49 C = 188 N = color I = 5;
+
+	SU  T = 49 C = 189 N = color I = 5;
+
+	SU  T = 49 C = 190 N = color I = 5;
+
+	SU  T = 49 C = 191 N = color I = 5;
+
+	SU  T = 49 C = 192 N = color I = 5;
+
+	SU  T = 49 C = 193 N = color I = 5;
+
+	SU  T = 49 C = 194 N = color I = 5;
+
+	SU  T = 49 C = 195 N = color I = 5;
+
+	SU  T = 49 C = 196 N = color I = 5;
+
+	SU  T = 49 C = 197 N = color I = 5;
+
+	SU  T = 49 C = 198 N = color I = 5;
+
+	SU  T = 49 C = 199 N = color I = 5;
+
+	SU  T = 49 C = 200 N = color I = 5;
+
+	SU  T = 49 C = 201 N = color I = 5;
+
+	SU  T = 49 C = 202 N = color I = 5;
+
+	SU  T = 49 C = 203 N = color I = 5;
+
+	SU  T = 49 C = 204 N = color I = 5;
+
+	SU  T = 49 C = 205 N = color I = 5;
+
+	SU  T = 49 C = 206 N = color I = 5;
+
+	SU  T = 49 C = 207 N = color I = 5;
+
+	SU  T = 49 C = 208 N = color I = 5;
+
+	SU  T = 49 C = 209 N = color I = 5;
+
+	SU  T = 49 C = 210 N = color I = 5;
+
+	SU  T = 49 C = 211 N = color I = 5;
+
+	SU  T = 49 C = 212 N = color I = 5;
+
+	SU  T = 49 C = 213 N = color I = 5;
+
+	SU  T = 49 C = 214 N = color I = 5;
+
+	SU  T = 49 C = 215 N = color I = 5;
+
+	SU  T = 49 C = 216 N = color I = 5;
+
+	SU  T = 49 C = 217 N = color I = 5;
+
+	SU  T = 49 C = 218 N = color I = 5;
+
+	SU  T = 49 C = 219 N = color I = 5;
+
+	SU  T = 49 C = 220 N = color I = 5;
+
+	SU  T = 49 C = 221 N = color I = 5;
+
+	SU  T = 49 C = 222 N = color I = 5;
+
+	SU  T = 49 C = 223 N = color I = 5;
+
+	SU  T = 49 C = 224 N = color I = 5;
+
+	SU  T = 49 C = 225 N = color I = 5;
+
+	SU  T = 49 C = 226 N = color I = 5;
+
+	SU  T = 49 C = 227 N = color I = 5;
+
+	SU  T = 49 C = 228 N = color I = 5;
+
+	SU  T = 49 C = 229 N = color I = 5;
+
+	SU  T = 49 C = 230 N = color I = 5;
+
+	SU  T = 49 C = 231 N = color I = 5;
+
+	SU  T = 49 C = 232 N = color I = 5;
+
+	SU  T = 49 C = 233 N = color I = 5;
+
+	SU  T = 49 C = 234 N = color I = 5;
+
+	SU  T = 49 C = 235 N = color I = 5;
+
+	SU  T = 49 C = 236 N = color I = 5;
+
+	SU  T = 49 C = 237 N = color I = 5;
+
+	SU  T = 49 C = 238 N = color I = 5;
+
+	SU  T = 49 C = 239 N = color I = 5;
+
+	SU  T = 49 C = 240 N = color I = 5;
+
+	SU  T = 49 C = 241 N = color I = 5;
+
+	SU  T = 49 C = 242 N = color I = 5;
+
+	SU  T = 49 C = 243 N = color I = 5;
+
+	SU  T = 49 C = 244 N = color I = 5;
+
+	SU  T = 49 C = 245 N = color I = 5;
+
+	SU  T = 49 C = 246 N = color I = 5;
+
+	SU  T = 49 C = 247 N = color I = 5;
+
+	SU  T = 49 C = 248 N = color I = 5;
+
+	SU  T = 49 C = 249 N = color I = 5;
+
+	SU  T = 49 C = 250 N = color I = 5;
+
+	SU  T = 49 C = 251 N = color I = 5;
+
+	SU  T = 49 C = 252 N = color I = 5;
+
+	SU  T = 49 C = 253 N = color I = 5;
+
+	SU  T = 49 C = 254 N = color I = 5;
+
+	SU  T = 49 C = 255 N = color I = 5;
+
+	SU  T = 49 C = 256 N = color I = 5;
+
+	SU  T = 49 C = 257 N = color I = 5;
+
+	SU  T = 49 C = 258 N = color I = 5;
+
+	SU  T = 49 C = 259 N = color I = 5;
+
+	SU  T = 49 C = 260 N = color I = 5;
+
+	SU  T = 49 C = 261 N = color I = 5;
+
+	SU  T = 49 C = 262 N = color I = 5;
+
+	SU  T = 49 C = 263 N = color I = 5;
+
+	SU  T = 49 C = 264 N = color I = 5;
+
+	SU  T = 49 C = 265 N = color I = 5;
+
+	SU  T = 49 C = 266 N = color I = 5;
+
+	SU  T = 49 C = 267 N = color I = 5;
+
+	SU  T = 49 C = 268 N = color I = 5;
+
+	SU  T = 49 C = 269 N = color I = 5;
+
+	SU  T = 49 C = 270 N = color I = 5;
+
+	SU  T = 49 C = 271 N = color I = 5;
+
+	SU  T = 49 C = 272 N = color I = 5;
+
+	SU  T = 49 C = 273 N = color I = 5;
+
+	SU  T = 49 C = 274 N = color I = 5;
+
+	SU  T = 49 C = 275 N = color I = 5;
+
+	SU  T = 49 C = 276 N = color I = 5;
+
+	SU  T = 49 C = 277 N = color I = 5;
+
+	SU  T = 49 C = 278 N = color I = 5;
+
+	SU  T = 49 C = 279 N = color I = 5;
+
+	SU  T = 49 C = 280 N = color I = 5;
+
+	SU  T = 49 C = 281 N = color I = 5;
+
+	SU  T = 49 C = 282 N = color I = 5;
+
+	SU  T = 49 C = 283 N = color I = 5;
+
+	SU  T = 49 C = 284 N = color I = 5;
+
+	SU  T = 49 C = 285 N = color I = 5;
+
+	SU  T = 49 C = 286 N = color I = 5;
+
+	SU  T = 49 C = 287 N = color I = 5;
+
+	SU  T = 49 C = 288 N = color I = 5;
+
+	SU  T = 49 C = 289 N = color I = 5;
+
+	SU  T = 49 C = 290 N = color I = 5;
+
+	SU  T = 49 C = 291 N = color I = 5;
+
+	SU  T = 49 C = 292 N = color I = 5;
+
+	SU  T = 49 C = 293 N = color I = 5;
+
+	SU  T = 49 C = 294 N = color I = 5;
+
+	SU  T = 49 C = 295 N = color I = 5;
+
+	SU  T = 49 C = 296 N = color I = 5;
+
+	SU  T = 49 C = 297 N = color I = 5;
+
+	SU  T = 49 C = 298 N = color I = 5;
+
+	SU  T = 49 C = 299 N = color I = 5;
+
+	SU  T = 49 C = 300 N = color I = 5;
+
+	SU  T = 49 C = 301 N = color I = 5;
+
+	SU  T = 49 C = 302 N = color I = 5;
+
+	SU  T = 49 C = 303 N = color I = 5;
+
+	SU  T = 49 C = 304 N = color I = 5;
+
+	SU  T = 49 C = 305 N = color I = 5;
+
+	SU  T = 49 C = 306 N = color I = 5;
+
+	SU  T = 49 C = 307 N = color I = 5;
+
+	SU  T = 49 C = 308 N = color I = 5;
+
+	SU  T = 49 C = 309 N = color I = 5;
+
+	SU  T = 49 C = 310 N = color I = 5;
+
+	SU  T = 49 C = 311 N = color I = 5;
+
+	SU  T = 49 C = 312 N = color I = 5;
+
+	SU  T = 49 C = 313 N = color I = 5;
+
+	SU  T = 49 C = 314 N = color I = 5;
+
+	SU  T = 49 C = 315 N = color I = 5;
+
+	SU  T = 49 C = 316 N = color I = 5;
+
+	SU  T = 49 C = 317 N = color I = 5;
+
+	SU  T = 49 C = 318 N = color I = 5;
+
+	SU  T = 49 C = 319 N = color I = 5;
+
+	SU  T = 49 C = 320 N = color I = 5;
+
+	SU  T = 49 C = 321 N = color I = 5;
+
+	SU  T = 49 C = 322 N = color I = 5;
+
+	SU  T = 49 C = 323 N = color I = 5;
+
+	SU  T = 49 C = 324 N = color I = 5;
+
+	SU  T = 49 C = 325 N = color I = 5;
+
+	SU  T = 49 C = 326 N = color I = 5;
+
+	SU  T = 49 C = 327 N = color I = 5;
+
+	SU  T = 49 C = 328 N = color I = 5;
+
+	SU  T = 49 C = 329 N = color I = 5;
+
+	SU  T = 49 C = 330 N = color I = 5;
+
+	SU  T = 49 C = 331 N = color I = 5;
+
+	SU  T = 49 C = 332 N = color I = 5;
+
+	SU  T = 49 C = 333 N = color I = 5;
+
+	SU  T = 49 C = 334 N = color I = 5;
+
+	SU  T = 49 C = 335 N = color I = 5;
+
+	SU  T = 49 C = 336 N = color I = 5;
+
+	SU  T = 49 C = 337 N = color I = 5;
+
+	SU  T = 49 C = 338 N = color I = 5;
+
+	SU  T = 49 C = 339 N = color I = 5;
+
+	SU  T = 49 C = 340 N = color I = 5;
+
+	SU  T = 49 C = 341 N = color I = 5;
+
+	SU  T = 49 C = 342 N = color I = 5;
+
+	SU  T = 49 C = 343 N = color I = 5;
+
+	SU  T = 49 C = 344 N = color I = 5;
+
+	SU  T = 49 C = 345 N = color I = 5;
+
+	SU  T = 49 C = 346 N = color I = 5;
+
+	SU  T = 49 C = 347 N = color I = 5;
+
+	SU  T = 49 C = 348 N = color I = 5;
+
+	SU  T = 49 C = 349 N = color I = 5;
+
+	TEXT   TAXON = 12 CHARACTER = 350 TEXT = 'Fijense en el libro de Szalay, tiene que haber algo mas de info que en los dos papers';
+	SU  T = 49 C = 350 N = color I = 5;
+
+	SU  T = 49 C = 351 N = color I = 5;
+
+	SU  T = 49 C = 352 N = color I = 5;
+
+	SU  T = 49 C = 353 N = color I = 5;
+
+	SU  T = 49 C = 354 N = color I = 5;
+
+	SU  T = 49 C = 355 N = color I = 5;
+
+	SU  T = 49 C = 356 N = color I = 5;
+
+	SU  T = 49 C = 357 N = color I = 5;
+
+	SU  T = 49 C = 358 N = color I = 5;
+
+	SU  T = 49 C = 359 N = color I = 5;
+
+	SU  T = 49 C = 360 N = color I = 5;
+
+	SU  T = 49 C = 361 N = color I = 5;
+
+	SU  T = 49 C = 362 N = color I = 5;
+
+	SU  T = 49 C = 363 N = color I = 5;
+
+	SU  T = 49 C = 364 N = color I = 5;
+
+	SU  T = 49 C = 365 N = color I = 5;
+
+	SU  T = 49 C = 366 N = color I = 5;
+
+	SU  T = 49 C = 367 N = color I = 5;
+
+	SU  T = 49 C = 368 N = color I = 5;
+
+	SU  T = 49 C = 369 N = color I = 5;
+
+	SU  T = 49 C = 370 N = color I = 5;
+
+END;
+
+Begin MESQUITE;
+		MESQUITESCRIPTVERSION 2;
+		TITLE AUTO;
+		tell ProjectCoordinator;
+		timeSaved 1773405621902;
+		getEmployee #mesquite.minimal.ManageTaxa.ManageTaxa;
+		tell It;
+			setID 0 1298567559463790215;
+			tell It;
+				setDefaultOrder  2 4 3 7 5 6 10 9 8 11 12 13 26 54 28 22 29 30 31 31 20 16 26 15 17 33 40 43 63 34 35 40 36 37 42 87 88 89 41 47 44 45 46 86 63 49 64 48 91 92 60 61 52 53;
+				attachments <null>;
+			endTell;
+		endTell;
+		getEmployee #mesquite.charMatrices.ManageCharacters.ManageCharacters;
+		tell It;
+			setID 0 353227233463615760;
+			tell It;
+				setDefaultOrder  0 1 3 4 5 6 10 11 12 13 14 15 16 17 19 21 24 25 22 28 33 26 32 30 32 33 36 41 42 37 38 51 34 46 52 47 52 49 420 52 53 54 55 56 57 58 59 60 61 66 65 66 70 407 67 71 72 73 74 84 87 404 95 89 399 95 81 95 96 96 99 100 101 102 103 104 92 106 107 108 96 107 108 109 110 383 384 112 124 134 131 119 131 132 133 134 146 115 148 149 152 137 134 135 124 125 151 144 152 162 163 380 164 167 378 167 116 168 168 420 174 170 175 421 151 438 175 176 153 129 153 161 173 174 175 180 166 192 193 181 184 187 192 193 182 193 196 206 194 206 440 438 176 204 215 439 194 211 212 213 197 198 199 200 230 213 215 426 228 224 227 228 229 232 232 421 233 234 235 238 240 241 422 248 249 433 251 252 253 423 253 254 258 259 270 271 274 401 240 273 274 425 275 276 277 277 278 279 280 285 288 297 298 299 299 302 270 246 301 278 279 302 303 304 304 428 302 303 304 262 303 304 309 310 311 312 313 314 315 316 307 316 317 318 318 319 320 321 322 323 324 325 326 286 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342 304 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365 366 367 368 371 372 373 374 375 380 384 385 386 387 388 389 390 394 395 396 399 400 407 408 409 410 411 391 392 411 412 413 414 415 416 417 443 444 445 446 447 369 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 472 473 474 475 468 474 475 476 477 478 479 480 481 482;
+				attachments <null>;
+			endTell;
+			mqVersion 402;
+			checksumv 0 3 3576697990 null  getNumChars 370 numChars 370 getNumTaxa 54 numTaxa 54   short true   bits 2305843009213693983   states 31   sumSquaresStatesOnly 41485.0 sumSquares -1.4296226657124903E20 longCompressibleToShort false usingShortMatrix true   NumFiles 1 NumMatrices 1;
+			mqVersion;
+		endTell;
+		getWindow;
+		tell It;
+			suppress;
+			setUniqueID 019cd254c4eb7;
+			setExplanationSize 0;
+			setAnnotationSize 0;
+			setFontIncAnnot 0;
+			setFontIncExp 0;
+			setSize 1366 575;
+			setLocation 0 32;
+			setFont SanSerif;
+			setFontSize 10;
+			getToolPalette;
+			tell It;
+			endTell;
+		endTell;
+		getEmployee  #mesquite.io.InterpretFastaDNA.InterpretFastaDNA;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.io.InterpretFastaDNAByOTUID.InterpretFastaDNAByOTUID;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.io.InterpretFastaProtein.InterpretFastaProtein;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.io.InterpretFlippedFastaDNA.InterpretFlippedFastaDNA;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.chromaseq.ExportFastaDNAForGenBankTbl2Asn.ExportFastaDNAForGenBankTbl2Asn;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.chromaseq.ExportFastaDNAForSequin.ExportFastaDNAForSequin;
+		tell It;
+			includeGaps false;
+			simplifyTaxonName false;
+			convertMultStateToMissing true;
+			writeExcludedCharacters true;
+			uniqueSuffix '';
+		endTell;
+		getEmployee  #mesquite.minimal.ManageTaxa.ManageTaxa;
+		tell It;
+			showTaxa #1298567559463790215 #mesquite.lists.TaxonList.TaxonList;
+			tell It;
+				setTaxa #1298567559463790215;
+				getWindow;
+				tell It;
+					setTargetValue '';
+					setWandColumn -1;
+					newAssistant  #mesquite.lists.TaxonListCurrPartition.TaxonListCurrPartition;
+					newAssistant  #mesquite.lists.DefaultTaxaOrder.DefaultTaxaOrder;
+					setUniqueID 019cd254c8cc8;
+					setExplanationSize 30;
+					setAnnotationSize 20;
+					setFontIncAnnot 0;
+					setFontIncExp 0;
+					setSize 1281 503;
+					setLocation 0 32;
+					setFont SanSerif;
+					setFontSize 10;
+					getToolPalette;
+					tell It;
+						setTool mesquite.lists.TaxonList.TaxonListWindow.ibeam;
+					endTell;
+					reviewColumnWidths;
+				endTell;
+				showWindow;
+				getEmployee #mesquite.lists.ColorTaxon.ColorTaxon;
+				tell It;
+					setColor Dark Gray;
+					removeColor on;
+				endTell;
+				getEmployee #mesquite.lists.TaxonListAnnotPanel.TaxonListAnnotPanel;
+				tell It;
+					togglePanel off;
+				endTell;
+			endTell;
+		endTell;
+		getEmployee  #mesquite.charMatrices.BasicDataWindowCoord.BasicDataWindowCoord;
+		tell It;
+			showDataWindow #353227233463615760 #mesquite.charMatrices.BasicDataWindowMaker.BasicDataWindowMaker;
+			tell It;
+				getWindow;
+				tell It;
+					getTable;
+					tell It;
+						rowNamesWidth 215;
+					endTell;
+					setUniqueID 019cd254cade9;
+					setExplanationSize 70;
+					setAnnotationSize 40;
+					setFontIncAnnot 0;
+					setFontIncExp 0;
+					setSize 1281 443;
+					setLocation 0 32;
+					setFont SanSerif;
+					setFontSize 12;
+					getToolPalette;
+					tell It;
+						setTool mesquite.charMatrices.BasicDataWindowMaker.BasicDataWindow.arrow;
+					endTell;
+					setActive;
+					setTool mesquite.charMatrices.BasicDataWindowMaker.BasicDataWindow.arrow;
+					colorCells  #mesquite.charMatrices.ColorByState.ColorByState;
+				tell It;
+					setStateLimit 9;
+					toggleUniformMaximum on;
+				endTell;
+					colorRowNames  #mesquite.charMatrices.ColorCells.ColorCells;
+				tell It;
+					setColor Dark Gray;
+					removeColor on;
+				endTell;
+					colorColumnNames  #mesquite.charMatrices.CharGroupColor.CharGroupColor;
+					colorText  #mesquite.charMatrices.NoColor.NoColor;
+					setBackground White;
+					toggleShowNames off;
+					toggleShowTaxonNames on;
+					toggleTight off;
+					toggleThinRows off;
+					toggleShowChanges on;
+					toggleSeparateLines off;
+					toggleShowStates on;
+					contrastCellText on;
+					toggleReduceCellBorders off;
+					toggleAutoWCharNames on;
+					toggleAutoTaxonNames off;
+					toggleShowDefaultCharNames off;
+					toggleConstrainCW on;
+					toggleBirdsEye off;
+					toggleColorOnlyTaxonNames off;
+					toggleShowPaleGrid off;
+					toggleShowPaleCellColors off;
+					toggleShowPaleExcluded off;
+					togglePaleInapplicable on;
+					togglePaleMissing off;
+					toggleShowBoldCellText off;
+					toggleAllowAutosize on;
+					toggleColorsPanel off;
+					toggleDiagonal on;
+					setDiagonalHeight 80;
+					toggleLinkedScrolling on;
+					toggleScrollLinkedTables off;
+				endTell;
+				showWindow;
+				getWindow;
+				tell It;
+					forceAutosize;
+				endTell;
+				getEmployee #mesquite.charMatrices.AlterData.AlterData;
+				tell It;
+					toggleBySubmenus off;
+				endTell;
+				getEmployee #mesquite.charMatrices.DefaultCellColor.DefaultCellColor;
+				tell It;
+					getEmployee #mesquite.charMatrices.ColorByState.ColorByState;
+					tell It;
+						setStateLimit 9;
+						toggleUniformMaximum on;
+					endTell;
+				endTell;
+				getEmployee #mesquite.categ.StateNamesEditor.StateNamesEditor;
+				tell It;
+					makeWindow;
+					tell It;
+						getTable;
+						tell It;
+							rowNamesWidth 539;
+						endTell;
+						setUniqueID 019cd254cf4010;
+						setExplanationSize 50;
+						setAnnotationSize 40;
+						setFontIncAnnot 0;
+						setFontIncExp 0;
+						setSize 1281 463;
+						setLocation 0 32;
+						setFont SanSerif;
+						setFontSize 10;
+						getToolPalette;
+						tell It;
+							setTool mesquite.categ.StateNamesEditor.StateNamesWindow.ibeam;
+						endTell;
+						rowsAreCharacters on;
+						toggleConstrainChar on;
+						toggleConstrainCharNum 3;
+						togglePanel off;
+						toggleSummaryPanel off;
+					endTell;
+					showWindow;
+				endTell;
+				getEmployee #mesquite.categ.StateNamesStrip.StateNamesStrip;
+				tell It;
+					showStrip off;
+				endTell;
+				getEmployee #mesquite.charMatrices.AnnotPanel.AnnotPanel;
+				tell It;
+					togglePanel off;
+				endTell;
+				getEmployee #mesquite.charMatrices.CharReferenceStrip.CharReferenceStrip;
+				tell It;
+					showStrip off;
+				endTell;
+				getEmployee #mesquite.charMatrices.QuickKeySelector.QuickKeySelector;
+				tell It;
+					autotabOff;
+				endTell;
+				getEmployee #mesquite.charMatrices.SelSummaryStrip.SelSummaryStrip;
+				tell It;
+					showStrip off;
+				endTell;
+				getEmployee #mesquite.categ.SmallStateNamesEditor.SmallStateNamesEditor;
+				tell It;
+					panelOpen true;
+				endTell;
+			endTell;
+		endTell;
+		getEmployee  #mesquite.charMatrices.ManageCharacters.ManageCharacters;
+		tell It;
+			showCharacters #353227233463615760 #mesquite.lists.CharacterList.CharacterList;
+			tell It;
+				setData 0;
+				getWindow;
+				tell It;
+					setTargetValue '';
+					setWandColumn -1;
+					newAssistant  #mesquite.lists.DefaultCharOrder.DefaultCharOrder;
+					newAssistant  #mesquite.lists.CharListInclusion.CharListInclusion;
+					newAssistant  #mesquite.lists.CharListPartition.CharListPartition;
+					newAssistant  #mesquite.stochchar.CharListProbModels.CharListProbModels;
+					newAssistant  #mesquite.parsimony.CharListParsModels.CharListParsModels;
+					newAssistant  #mesquite.charMatrices.SortsInCharList.SortsInCharList;
+					newAssistant  #mesquite.lists.CharSetMembershipListAsst.CharSetMembershipListAsst;
+					getTable;
+					tell It;
+						rowNamesWidth 643;
+						columnWidth 0 82;
+						columnWidth 1 72;
+						columnWidth 2 101;
+					endTell;
+					setUniqueID 019cd254d2d511;
+					setExplanationSize 30;
+					setAnnotationSize 20;
+					setFontIncAnnot 0;
+					setFontIncExp 0;
+					setSize 1281 503;
+					setLocation 0 32;
+					setFont SanSerif;
+					setFontSize 10;
+					getToolPalette;
+					tell It;
+						setTool mesquite.lists.CharacterList.CharacterListWindow.ibeam;
+					endTell;
+					reviewColumnWidths;
+				endTell;
+				showWindow;
+				getEmployee #mesquite.lists.CharListAnnotPanel.CharListAnnotPanel;
+				tell It;
+					togglePanel off;
+				endTell;
+			endTell;
+		endTell;
+		newAssistant  #mesquite.basic.TextWindowMaker.TextWindowMaker;
+		tell It;
+			setText '';
+			setTitle Note_1;
+			getWindow;
+			tell It;
+				setUniqueID 019cd254d5d112;
+				popAsTile true;
+				popOut;
+				setExplanationSize 0;
+				setAnnotationSize 0;
+				setFontIncAnnot 0;
+				setFontIncExp 0;
+				setLocation 0 32;
+				setFont SanSerif;
+				setFontSize 10;
+				getToolPalette;
+				tell It;
+				endTell;
+			endTell;
+			hideWindow;
+		endTell;
+		getWindow;
+		tell It;
+			setResourcesState false false 85;
+			findWindow 019cd254cade9;
+			tell It;
+				setAsFront;
+			endTell;
+			desuppress;
+		endTell;
+		endTell;
+end;
+
+

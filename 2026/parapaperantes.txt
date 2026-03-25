@@ -1,0 +1,60 @@
+xlinks
+   Number_of_upper_incisors :Three 
+      < Height_of_first_upper_incisor_(serially_homologous_I1) Taller_than_other_incisors >
+   Number_of_upper_incisors :Four  | Number_of_upper_incisors :Three 
+      <+1 Size_of_I3_versus_I2 I3_larger >
+   Number_of_upper_incisors :Four  | Number_of_upper_incisors :Three 
+      <+1 Size_of_I4_versus_I3 I4_larger >
+   Number_of_upper_incisors :Four 
+      < Size_of_I5_versus_I4 - >
+   Number_of_upper_incisors :Three 
+      < Size_of_I5_versus_I4 - >
+   Number_of_upper_incisors :Five Four 
+      {+1  ( Shape_of_upper_incisor_arcade Parabolic  )  |  ( Shape_of_upper_incisor_arcade Slightly_anteriorly_convex  )  }
+Number_of_upper_incisors :Five 
+      < Number_of_lower_incisors Four >
+   Shape_of_the_labial_face_of_the_upper_canine :Divided_in_two_flat_surfaces_(antero-labial_and_postero-labial) 
+      < Size_of_upper_canines Hyperdeveloped_(more_than_three_times_the_height_of_the_P3) >
+   Size_of_upper_canines :Small_to_large_(less_than_three_times_the_height_of_the_P3) 
+      [+1 Lateral_compression_of_lower_canine Without_compression_or_slightly_compressed_(length/width_<_1.60)  > Very_compressed_(length/width_>_or_=_1.60)  ]
+   Ratio_between_mesio-distal_length_of_the_upper_canine/lower_canine_(taken_at_the_alveolar_level) :Ratio_between_1.5_and_1.7 
+      < Lateral_compression_of_lower_canine Very_compressed_(length/width_>_or_=_1.60) >
+   Shape_of_premolars :Inflated_(bulbous) 
+      { ( Roots_of_lower_premolars Bulbous_on_only_one_premolar  )  |  ( Roots_of_lower_premolars Bulbous_on_all_premolars  )  }
+Lengths_of_preparacrista_on_M3_and_M4 :M4_preparacrista_shorter 
+      < Width_of_M4_relative_to_M3 Narrower_than_M3 >
+   Paracone_and_metacone_distance :Adjoined 
+      <+1 Position_of_the_metacone_relative_to_paracone_(based_on_M2_when_possible) Approximately_at_the_same_level >
+   Size_of_metacone_relative_to_paracone_(based_on_M2_when_possible) :Metacone_larger_than_paracone 
+      <+1 Paracone_and_metacone_distance Adjoined >
+   Metacone_on_M4 :Distinct_cusp 
+      <+1 Number_of_roots_on_M4 Two_or_less >
+   Trigonid_configuration_posterior_to_m1 :Anteroposteriorly_compressed 
+      < Orientation_of_postprotocristid/metacristid Transverse_to_lower_jaw >
+   Postmetacrista_(based_on_M3_if_possible) :Strongly_developed_(longer_than_preparacrista) 
+      <+1 Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Paracristid_longer >
+   Postmetacrista_(based_on_M3_if_possible) :Weakly_developed_(subequal_to_shorter_than_preparacrista) 
+      { ( Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Paracristid_and_metacristid_subequal  )  |  ( Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Metacristid_longer  )  }
+Trigonid_configuration_posterior_to_m1 :Open,_with_paraconid_anterolingual 
+      < Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Paracristid_longer >
+   Trigonid_configuration_posterior_to_m1 :Anteroposteriorly_compressed 
+      { ( Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Paracristid_and_metacristid_subequal  )  |  ( Relative_lengths_of_paracristid_and_metacristid_(penultimate_molar_when_possible) Metacristid_longer  )  }
+Protocone_(in_M2-3_when_possible) :Vestigial_or_absent  | Protocone_(in_M2-3_when_possible) :Small_(narrower_than_bases_of_paracone_and_metacone)_and_without_basin 
+      <+1 Morphology_of_talonid Small_basinless_heel >
+   Protocone_(in_M2-3_when_possible) :Small_(narrower_than_bases_of_paracone_and_metacone)_with_basin  | Protocone_(in_M2-3_when_possible) :Expanded_mesiodistally_(as_wide_as_or_wider_than_the_bases_of_paracone_and_metacone) 
+      < Morphology_of_talonid Multicuspidate_and_basined >
+   Presence_of_hypoconid_(on_middle_molars) :Absent  & Shape_of_the_entoconid :Labio-lingually_compressed 
+      < Morphology_of_talonid Small_basinless_heel >
+   Presence_of_hypoconid_(on_middle_molars) :Absent  & Location_of_hypoconid_(on_middle_molars) :At_the_posterobuccal_corner_of_the_tooth 
+      < Morphology_of_talonid Small_basinless_heel >
+   Presence_of_hypoconid_(on_middle_molars) :Present  & Location_of_hypoconid_(on_middle_molars) :Appoximately_at_the_middle_of_the_buccal_margin_of_the_talonid 
+      < Morphology_of_talonid Multicuspidate_and_basined >
+   Orientation_of_postprotocristid/metacristid :Parallel_or_oblique_to_lower_jaw 
+      <+1 Dimensions_of_trigonid Longer_than_wide >
+   Location_of_hypoconid_(on_middle_molars) :Appoximately_at_the_middle_of_the_buccal_margin_of_the_talonid 
+      < Posthypocristid Oblique_to_long_axis_of_tooth >
+   Location_of_hypoconid_(on_middle_molars) :At_the_posterobuccal_corner_of_the_tooth 
+      <+1 Posthypocristid Transverse_to_long_axis_of_tooth >
+   Cristid_obliqua :Lingual_to_the_carnassial_notch 
+      < Lower_molar_hypoflexid Deep_(40-50 >
+   ; 

@@ -1,0 +1,62 @@
+*Comandos usados en el archivo*
+Nota: en la matriz, los inaplicables ("-") son scoreados con asteriscos ("*") para que, al usar pesos implicados extendidos, TNT reconozca que son inaplicables y no missing entries.
+
+
+1. Al inicio del archivo, se usan los comandos "piwe=5;" y "xlinks=10;". Estos sirven para activar pesos implicados (con un concavidad de cinco, k=5), y permitir el uso de dependencias con hasta 10 caracteres superordinados (de mayor jerarquía en cada dependencia).
+
+2. "agroup =0 nombre_de_taxones ;" y "force + [{0}] ;" crean un grupo de taxones 0 para generar un constrain. El comando "const = ;" activa el constrain (en este caso es la monofilia del grupo de taxones): 
+
+agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromiciops_gliroides ;
+force + [{0}] ;
+const = ; 
+
+3. Definición de dependencias con "xlinks". Todos las dependencias nuevas son estáticas, se definen con el caracter superordenado y su estado (el de mayor jerarquía) y los dependientes entre "<>". Osea, "nombre_del_caracter :estado <nombre_del_caracter_dependiente estado >"
+
+Nota 1: las dependencias de este tipo son (digamos) "simétricas"; o sea, si el caracter dependiente es usado como el superordenado, el efecto es el mismo. Por esto mismo, no hace falta definir dos veces la misma dependencia pero con el sentido opuesto. Por ejemplo: 
+
+"xlinks
+Major_palatine_foramen :Many_small_foramina_on_the_surface_of_the_maxilla
+	< Maxillopalatine_fenestrae Absent >
+;"
+
+Es lo mismo que:
+
+"xlinks
+Maxillopalatine_fenestrae :Absent 
+	< Major_palatine_foramen Many_small_foramina_on_the_surface_of_the_maxilla >
+;"
+
+Nota 2: en el archivo, cada dependencia está definida con un llamado único al comando (hay seis llamados al comando "xlinks"). En caso que se quiera dejar de usar una dependencia dada (por ejemplo para ver el impacto de la misma en los análisis), simplemente se puede cortar y mover ese llamado abajo del comando "procedure / ;" que marca el final del archivo (lo que esté debajo de eso, no va a ser leido por TNT).
+
+4. El comando "xlinks[ ;" activa las dependencias fijadas en el paso anterior y "vlinks -" muestra las dependencias de manera resumida.
+
+5. Al usar "vlinks /;", TNT chequea si los terminales cumplen con las dependencias seteadas con "xlinks". Caso contrario, muestra una Tabla con los taxones que están violando las dependencias.
+
+Illegal state combinations found in some terminals:
+
+   Complex     Taxon               Changes needed (minimal)
+  ---------------------------------------------------------
+     1      21 Pucadelphys_andinus 62:0; or 61:1 
+     2      12 Herpetotherium_fugax60:0; or 69:1 
+     2      16 Monodelphis_spp     60:0; or 69:1 
+     2      17 Dromiciops_gliroides60:0; or 69:1 
+     2      18 Dasyurus_spp        60:0; or 69:1 
+     4      12 Herpetotherium_fugax104:0; or 105:1 
+
+6. Al usar "vlinks ;", TNT muestra las dependencias como texto. Por ejemplo:
+
+Complex 0 (2 characters), conditions:
+ 
+Char. 25 Maxillopalatine_fenestrae 
+  Can only have state(s):
+      Absent  
+          when 
+          ch. 26 Major_palatine_foramen has 
+              Many_small  
+
+
+7. Pesos implicados. Se activa pesos implicados extendidos ("xpi=;"), pesando individualmente cada caracter y asumiendo que las entradas faltantes contribuyen a la homoplasia (en una proporcion del 0.5) y bajo la concavidad de 5 (seteada al inicio del archivo) ("xpi ( * 0.5;"). A la fecha, no hay una método para pesar individualmente los complejos o caracteres que componen los complejos de dependencias. Así que todos los caracteres que forman parte de los complejos de dependencia tienen que estar pesados bajo la misma concavidad: "xpi ( characteres_de_los_complejos / 5 ;". Nota: si se quiere desactivar pesos implicados para correr análisis bajo pesos iguales, simplemente se puede usar "piwe - ;"
+
+8. Memoria y búsqueda: Se reserva espacio de memoria para guardar hasta 1500 árboles ("hold 1500;") y se setean las búsquedas (pero sin correr los análisis): "xmult : opciones". Las búsquedas se setearon con 100 RAS, que se someten a 15 ciclos de Tree Drifting, Random Sectorial searches, y 5 rondas de Tree fusing (Golo, 1999) - se realizan búsquedas hasta que se someten a branch swapping (y demás) a cada uno de los 100 árboles de RAS O BIEN cuando se encuentra el mínimo score 10 veces (hit 10). Para hacer más eficientes las búsquedas, TNT va a chequear cuán difícil es encontrar el score más corto cada dos réplicas de RAS y modificará automáticamente los parámetros de búsqueda según corresponda ("level 5 chklevel 2").  
+
+9. Los consensos serán computados sin colapsar clados ("collapse - ;").
