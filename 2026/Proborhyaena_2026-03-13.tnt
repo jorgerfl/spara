@@ -440,6 +440,7 @@ agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromici
 force + [{0}] ;
 const = ; 
 
+
 xlinks
 Major_palatine_foramen :Many_small_foramina_on_the_surface_of_the_maxilla
 	< Maxillopalatine_fenestrae Absent >
@@ -450,10 +451,6 @@ Medial_process_of_the_squamosal :Present
 	< Hypotympanic_sinus Formed_by_squamosal,_alisphenoid_and_petrosal >
 ;
 
-xlinks
-Tympanic_process_of_alisphenoid :Present
-	< Secondary_foramen_ovale_completely_enclosed_in_alisphenoid Present >
-;
 
 xlinks
 Position_of_petrosal :Deeply_inside_the_middle_ear_cavity
@@ -461,8 +458,9 @@ Position_of_petrosal :Deeply_inside_the_middle_ear_cavity
 ;
 
 xlinks
-Caudal_tympanic_process_completely_floors_postpromontorial_tympanic_sinus :Present
-	< Petrosal_plate Present >
+Petrosal_plate :Present
+	< Caudal_tympanic_process_completely_floors_postpromontorial_tympanic_sinus Present >
+	 
 ;
 
 xlinks
@@ -473,6 +471,7 @@ Size_of_upper_canine :Hyperdeveloped,_more_than_three_times_the_length_of_the_ul
 
 ;
 
+
 p antes.txt;
 
 xlinks [ ;
@@ -482,6 +481,8 @@ vlinks ;
 
 
 proc/;
+
+
 
 xpi = ; 
 xpi ( *0.5;
