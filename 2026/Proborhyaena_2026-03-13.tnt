@@ -436,7 +436,7 @@ cnames
 ccode	 +  1 12 19 24 32 34 49 85 90 118 123 132 133 137 141 145 150 157 158 160 162 171 176 182 187 189 190 199 201 202 209 213 216 218 219 222 223 225 226 228 236 247 273 278 282 287 299 304 312 317 325 339;
 
 
-agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata Dromiciops_gliroides ;
+agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata ;
 force + [{0}] ;
 const = ; 
 
@@ -472,8 +472,6 @@ Size_of_upper_canine :Hyperdeveloped,_more_than_three_times_the_length_of_the_ul
 ;
 
 
-quote Antes ;
-
 xlinks
    Number_of_upper_incisors :Five 
       < Number_of_lower_incisors Four >
@@ -488,7 +486,7 @@ xlinks
    Number_of_upper_incisors :Three_or_fewer 
       < Size_of_I5_versus_I4 - >
    Number_of_upper_incisors :Five | Number_of_upper_incisors :Four 
-      {-1 ( Shape_of_upper_incisor_arcade Parabolic  )  |  ( Shape_of_upper_incisor_arcade Slightly_anteriorly_convex  )  }
+      {-2 ( Shape_of_upper_incisor_arcade Parabolic  )  |  ( Shape_of_upper_incisor_arcade Slightly_anteriorly_convex  )  }
 ;
 
 xlinks
@@ -573,16 +571,24 @@ vlinks - ;
 vlinks / ;
 vlinks ;
 
-
-proc/;
-
-
-
-xpi = ; 
-xpi ( *0.5;
-xpi ( 25 26 61 62 60 69 90 91 104 105 121 123 125 149  /5 ;
-
 hold 1500;
 xmult : replic 100 hit 100 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2;
 collapse - ;
+
 procedure /;
+
+
+
+macro = ;
+xgroup =10 (incomplex);
+loop 0 nchar
+	if(isinnuc[#1] >= 0)
+		xgroup >10 #1 ;
+	end
+stop
+macro - ;
+
+xpi = ; 
+xpi ( *0.5;
+xpi ( {10} /5 ;
+
