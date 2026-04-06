@@ -1,0 +1,104 @@
+
+=======================================================
+TREE SEARCHES UNDER IMPLIED WEIGHTING
+=======================================================
+
+0 trees in memory 
+Any existing links are inactive 
+Time-out for searches is 0:20:00 
+P-TNT: timeout is 1200 secs. 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job in_parallel (5 tasks) 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+in_parallel  0/0     return    1   10            54,833,379     113.51663    done 
+in_parallel  1/0     return    1   10            53,108,633     113.51663    done 
+in_parallel  2/0     return    1   10            54,544,610     113.51663    done 
+in_parallel  3/0     return    1   10            54,908,862     113.51663    done 
+in_parallel  4/0     return    1   10            54,552,811     113.51663    done 
+0:00:10       Totals:        5   50           271,948,295     113.51663         
+Getting results from in_parallel 
+Got results from in_parallel (5 slave tasks) 
+Placed 5 trees in vault (vault now with 5 trees)
+P-TNT: exitting parallel mode... 
+1 trees retained 
+1 trees retained (score 113.516628) 
+Start swapping from 1 trees (score 113.51663)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        0 of 1      ------      113.51663    0:00:00    53,823        
+Completed TBR branch-swapping.
+Total rearrangements examined: 53,823. 
+Constraints enforced during search. 
+Best score (TBR): 113.51663.  1 trees found. 
+Tree file: eIW_nodep_k5.tre 
+1 trees saved to eIW_nodep_k5.tre           
+Closing eIW_nodep_k5.tre (with 1 trees saved)
+0 trees in memory 
+Any existing links are inactive 
+Time-out for searches is 0:20:00 
+P-TNT: timeout is 1200 secs. 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job in_parallel (5 tasks) 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+in_parallel  0/0     return    1   10            54,833,379     113.51663    done 
+in_parallel  1/0     return    1   10            53,108,633     113.51663    done 
+in_parallel  2/0     return    1   10            54,544,610     113.51663    done 
+in_parallel  3/0     return    1   10            54,908,862     113.51663    done 
+in_parallel  4/0     return    1   10            54,552,811     113.51663    done 
+0:00:10       Totals:        5   50           271,948,295     113.51663         
+Getting results from in_parallel 
+Got results from in_parallel (5 slave tasks) 
+Placed 5 trees in vault (vault now with 10 trees)
+P-TNT: exitting parallel mode... 
+1 trees retained 
+1 trees retained (score 113.516628) 
+Start swapping from 1 trees (score 113.51663)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        0 of 1      ------      113.51663    0:00:00    53,823        
+Completed TBR branch-swapping.
+Total rearrangements examined: 53,823. 
+Constraints enforced during search. 
+Best score (TBR): 113.51663.  1 trees found. 
+Tree file: eIW_nodep_k10.tre 
+1 trees saved to eIW_nodep_k10.tre           
+Closing eIW_nodep_k10.tre (with 1 trees saved)
+0 trees in memory 
+Any existing links are inactive 
+Time-out for searches is 0:20:00 
+P-TNT: timeout is 1200 secs. 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job in_parallel (5 tasks) 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+in_parallel  0/0     return    1   10            54,833,379     113.51663    done 
+in_parallel  1/0     return    1   10            53,108,633     113.51663    done 
+in_parallel  2/0     return    1   10            54,544,610     113.51663    done 
+in_parallel  3/0     return    1   10            54,908,862     113.51663    done 
+in_parallel  4/0     return    1   10            54,552,811     113.51663    done 
+0:00:10       Totals:        5   50           271,948,295     113.51663         
+Getting results from in_parallel 
+Got results from in_parallel (5 slave tasks) 
+Placed 5 trees in vault (vault now with 15 trees)
+P-TNT: exitting parallel mode... 
+1 trees retained 
+1 trees retained (score 113.516628) 
+Start swapping from 1 trees (score 113.51663)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        0 of 1      ------      113.51663    0:00:00    53,823        
+Completed TBR branch-swapping.
+Total rearrangements examined: 53,823. 
+Constraints enforced during search. 
+Best score (TBR): 113.51663.  1 trees found. 
+Tree file: eIW_nodep_k15.tre 
+1 trees saved to eIW_nodep_k15.tre           
+Closing eIW_nodep_k15.tre (with 1 trees saved)
+0 trees in memory 
+Activating existing links 
+Time-out for searches is 0:20:00 
+P-TNT: timeout is 1200 secs. 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job in_parallel (5 tasks) 

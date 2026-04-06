@@ -1,4 +1,5 @@
 xwip ; 
+mxram 125 ;
 taxname + 500 ;
 piwe=5;
 xlinks=10;
@@ -436,8 +437,10 @@ cnames
 ccode	 +  1 12 19 24 32 34 49 85 90 118 123 132 133 137 141 145 150 157 158 160 162 171 176 182 187 189 190 199 201 202 209 213 216 218 219 222 223 225 226 228 236 247 273 278 282 287 299 304 312 317 325 339;
 
 
-agroup =0 Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata ;
-force + [{0}] ;
+agroup =0 (Dasyuromorpha) Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata ;
+agroup =1 (Methatheria) Holoclemensia_texana 4. ;
+agroup =2 (Eutheria) Prokennalestes_spp Asioryctes_nemegtensis Maelestes_gobiensis ;
+force + [{Dasyuromorpha}] [{Methatheria}] ;
 const = ; 
 
 
@@ -548,7 +551,7 @@ vlinks ;
 
 
 hold 1500;
-xmult : replic 100 hit 20 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2;
+xmult : replic 100 hit 100 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2;
 collapse - ;
 
 silent=all;
@@ -571,4 +574,12 @@ xlinks [ ;
 
 hold 500/3000;
 
+taxcode - UF_27881 ;
+
+taxname = ;
+
+run probor_searches.run 1 ;
+
 procedure /;
+
+

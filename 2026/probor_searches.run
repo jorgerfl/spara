@@ -1,0 +1,161 @@
+macro = ; 
+var  - ;
+var : wild_counter ;
+
+
+lquote = ; lquote [ ;
+
+/* ==================================================== *\
+|| This scripts performs tree searches under three       ||
+|| concavities of extended implied weighting (5,10,15)   ||
+|| and equal weighting. Likewise, analyses are performed ||
+|| by considering dependencies or not.					 ||
+|| For each analysis, TNT will attempt to find wildcards ||
+|| whenever multiple optimal trees are found.            ||
+||														 ||
+|| If you are using a PVM version, the script can run in ||
+|| parallel if any argument is given:    				 ||
+|| "run probor_searches.run 1"							 ||
+\* ===================================================== */
+
+log SEARCHES_OUTPUT.log;
+
+/* Implied weighting */
+quote &10;
+quote =======================================================&10;
+quote TREE SEARCHES UNDER IMPLIED WEIGHTING&10;
+quote =======================================================&10;
+quote &10;
+	loop =eIW 0 1
+	
+		loop =concav 5+5 15 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
+			
+			k0 ; 
+
+			if(!#eIW)
+				xlinks ] ; /* deactivates dependencies */
+			else
+				xlinks [ ; /* activates dependencies */
+			end
+			
+							/* searches */
+			if(argnumber)
+				timeout 00:20:00 ;
+				ptnt timeout 1200 ;
+				ptnt begin in_parallel 5 = xmult : replic 100 hit 10 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2 ; xm ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+				unique ; best ; bbreak ; 
+			else
+				xmult ; bb ;
+			end
+			
+							/* save trees to parenthetical format */
+			if(!#eIW)
+				tsave * eIW_nodep_k#concav.tre ; save ; tsave / ;
+			else
+				tsave * eIW_dep_k#concav.tre ; save ; tsave / ;
+			end
+			
+							/* attempts to find prunable wildcards to improve resolution of the consensus */
+			if(ntrees > 0)
+				silent = all ;
+				set wild_counter 0 ;
+				agroup - 10 ; 
+				pcrprune /\ >10 ;
+							loop =wildcards 0 ntax
+								if(isinagroup[10 #wildcards])
+									set wild_counter ++ ;
+									quote :Unstable taxon = $taxon #wildcards;
+									quote :&10 ;
+								end
+							stop
+				if('wild_counter')
+					ne * /{10} ;
+			
+									/* save trees to parenthetical format */
+								if(!#eIW)
+									tsave * reduced_consensus_eIW_nodep_k#concav.tre ;  save / ; tsave / ;
+								else
+									tsave * reduced_consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
+								end
+				end
+			
+				silent - all ; 
+				
+			end
+	
+		stop
+	stop
+
+
+
+/* Equal weighting */
+quote &10;
+quote =======================================================&10;
+quote TREE SEARCHES UNDER EQUAL WEIGHTING&10;
+quote =======================================================&10;
+quote &10;
+	pi - ;
+	loop =EW 0 1
+		
+		k0 ;
+
+		if(!#EW)
+			xlinks ] ; /* deactivates dependencies */
+		else
+			xlinks [ ; /* activates dependencies */
+		end
+	
+							/* searches */
+			if(argnumber)
+				timeout 00:20:00 ;
+				ptnt timeout 1200 ;
+				ptnt begin in_parallel 5 = xmult : replic 100 hit 10 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2 ; xm ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+				unique ; best ; bbreak ; 
+			else
+				xmult ; bb ;
+			end
+
+	
+						/* save trees to parenthetical format */
+		if(!#EW)
+			tsave * EW_nodep.tre ; save ; tsave / ;
+		else
+			tsave * EW_dep.tre ; save ; tsave / ;
+		end
+	
+						/* attempts to find prunable wildcards to improve resolution of the consensus */
+		if(ntrees > 0)
+			silent = all ;
+			set wild_counter 0 ;
+			agroup - 10 ; 
+			pcrprune /\ >10 ;
+						loop =wildcards 0 ntax
+							if(isinagroup[10 #wildcards])
+								set wild_counter ++ ;
+								quote :Unstable taxon = $taxon #wildcards;
+								quote :&10 ;
+							end
+						stop
+			if('wild_counter')
+				ne * /{10} ;
+	
+								/* save trees to parenthetical format */
+							if(!#EW)
+								tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
+							else
+								tsave * reduced_consensus_EW_EW_dep.tre ; save / ; tsave / ;
+							end
+			end
+	
+			silent - all ; 
+	
+		end
+	
+	stop
+
+
+
+log / ;
+silent - all ;
+macro - ;
+procedure / ;
