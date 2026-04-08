@@ -551,7 +551,7 @@ vlinks ;
 
 
 hold 1500;
-xmult : replic 100 hit 100 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2;
+xmult : replic 100 hit 50 drift 20 norat rss noxss nocss fuse 5 level 5 chklevel 2;
 collapse - ;
 
 silent=all;

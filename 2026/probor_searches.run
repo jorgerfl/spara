@@ -1,4 +1,5 @@
 macro = ; 
+goto = %0 ;
 var  - ;
 var : wild_counter ;
 
@@ -18,10 +19,11 @@ lquote = ; lquote [ ;
 || "run probor_searches.run 1"							 ||
 \* ===================================================== */
 
+goto eqw %1 ;
+proc/;
+
+Label imp;
 log SEARCHES_OUTPUT.log;
-
-
-
 /* Implied weighting */
 quote &10;
 quote =======================================================&10;
@@ -65,7 +67,8 @@ quote &10;
 				silent = all ;
 				set wild_counter 0 ;
 				agroup - 10 ; 
-				pcrprune /\ >10 ;
+				/* pcrprune /\ >10 ; */
+				prunnelsen =3 / >10 ;
 							loop =wildcards 0 ntax
 								if(isinagroup[10 #wildcards])
 									set wild_counter ++ ;
@@ -105,13 +108,20 @@ quote &10;
 				end
 			end
 			ttag ;
+			ttag - ;
 	
 		stop
 	stop
 
+log/;
+proc/;
+
 
 
 /* Equal weighting */
+Label eqw;
+log + SEARCHES_OUTPUT.log;
+
 quote &10;
 quote =======================================================&10;
 quote TREE SEARCHES UNDER EQUAL WEIGHTING&10;
@@ -133,25 +143,21 @@ quote &10;
 		rseed * ;
 	
 							/* searches */
-			if(#EW)
-				if(argnumber)
-					timeout 00:20:00 ;
-					ptnt timeout 1200 ;
-					ptnt begin in_parallel 5 = xmult : replic 100 hit 10 drift 15 norat rss noxss nocss fuse 5 level 5 chklevel 2 ; xm ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
-					unique ; best ; bbreak ; 
-				else
-					xmult ; bb ;
-				end
-			else
-				xm ; bb ;
-			end
+		if(argnumber)
+			timeout 00:05:00 ;
+			ptnt timeout 300 ;
+			ptnt begin in_parallel 5 = xm = replic 10 hit 3 drift 25 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+			unique ; best ; bbreak ; 
+		else
+			xmult ; bb ;
+		end
 
 	
 						/* save trees to parenthetical format */
 		if(!#EW)
-			tsave * EW_nodep.tre ; save ; tsave / ;
+			tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 		else
-			tsave * EW_dep.tre ; save ; tsave / ;
+			tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 		end
 	
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
@@ -159,7 +165,8 @@ quote &10;
 			silent = all ;
 			set wild_counter 0 ;
 			agroup - 10 ; 
-			pcrprune /\ >10 ;
+			/* pcrprune /\ >10 ; */
+			prunnelsen =3 / >10 ;
 						loop =wildcards 0 ntax
 							if(isinagroup[10 #wildcards])
 								set wild_counter ++ ;
@@ -199,6 +206,7 @@ quote &10;
 			end
 		end
 		ttag ;
+		ttag - ;
 
 	stop
 
