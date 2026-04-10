@@ -19,8 +19,6 @@ lquote = ; lquote [ ;
 || "run probor_searches.run 1"							 ||
 \* ===================================================== */
 
-goto eqw %1 ;
-proc/;
 
 Label imp;
 log SEARCHES_OUTPUT.log;
@@ -36,7 +34,7 @@ quote &10;
 			xlinks ] ; /* deactivates dependencies */
 			quote &10 ======== Dependencies deactivated ======== &10 ; 
 		else
-			xlinks [ ; /* activates dependencies */
+			xlinks ] ; /* activates dependencies */
 			quote &10 ========= Dependencies activated ========= &10 ; 
 		end	
 
@@ -47,8 +45,8 @@ quote &10;
 			rseed * ;			
 							/* searches */
 			if(argnumber)
-				timeout 00:05:00 ;
-				ptnt timeout 300 ;
+				timeout 00:10:00 ;
+				ptnt timeout 600 ;
 				ptnt begin in_parallel 5 = xm = replic 10 hit 3 drift 25 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
 				unique ; best ; bbreak ; 
 			else
@@ -85,28 +83,46 @@ quote &10;
 								else
 									tsave * reduced_consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
 								end
+					quote :&10 *** Reduced Consensus saved *** &10 ; 
+				else
+					ne * ;
+					quote :&10 *** Consensus saved *** &10 ; 
 				end
 			
 				silent - all ; 
 				
 			end
 
-							/* Performing resampling under symmatric resampling and not giving zerowt*/			
+
+			tplo/; 
+
+							/* Performing resampling under symmatric resampling and not giving zerowt*/
+			/*			
 			if('wild_counter')
-				tplo/; k0 ; ttag - ; ttag = ; resample cut 0 gc sym nofreq nozerowt /{10} ;
+				k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; pruntax /{10} ; quote &10 Majority consensus without wildcards &10; ttag = ; majo ; 
 				if(!#eIW)
 					export - reduced_resampling_eIW_nodep_k#concav.tre; 
 				else
 					export - reduced_resampling_eIW_dep_k#concav.tre;
 				end
 			else
-				tplo/; k0 ; ttag - ; ttag = ; resample cut 0 gc sym nofreq nozerowt ;
+				k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; quote &10 Majority consensus &10; ttag = ; majo ; 
 				if(!#eIW)
 					export - resampling_eIW_nodep_k#concav.tre; 
 				else
 					export - resampling_eIW_dep_k#concav.tre;
 				end
 			end
+			*/
+
+			ttag - ;
+			ttag = ;
+			resample replic 100 cut 50 gc sym nofreq nozerowt ;
+				if(!#eIW)
+					export - resampling_eIW_nodep_k#concav.tre; 
+				else
+					export - resampling_eIW_dep_k#concav.tre;
+				end
 			ttag ;
 			ttag - ;
 	
@@ -114,7 +130,6 @@ quote &10;
 	stop
 
 log/;
-proc/;
 
 
 
@@ -144,10 +159,14 @@ quote &10;
 	
 							/* searches */
 		if(argnumber)
-			timeout 00:05:00 ;
+			timeout 00:15:00 ;
+			xmult ; bb ;
+		/*
+			timeout 00:15:00 ;
 			ptnt timeout 300 ;
 			ptnt begin in_parallel 5 = xm = replic 10 hit 3 drift 25 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
 			unique ; best ; bbreak ; 
+		*/
 		else
 			xmult ; bb ;
 		end
@@ -183,28 +202,45 @@ quote &10;
 							else
 								tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ;
 							end
+				quote :&10 *** Reduced Consensus saved *** &10 ; 
+			else
+				ne * ;
+				quote :&10 *** Consensus saved *** &10 ; 
 			end
 	
 			silent - all ; 
 	
 		end
+
+		tplo/; 
 	
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
+		/*
 		if('wild_counter')
-			tplo/; k0 ; ttag - ; ttag = ; resample cut 0 gc sym nofreq nozerowt /{10} ;
+			k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; pruntax /{10} ; quote &10 Majority consensus without wildcards &10; ttag = ; majo ; 
 			if(!#EW)
 				export - reduced_resampling_EW_nodep.tre; 
 			else
 				export - reduced_resampling_EW_dep.tre ;
 			end
 		else
-			tplo/; k0 ; ttag - ; ttag = ; resample cut 0 gc sym nofreq nozerowt ;
+			k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; quote &10 Majority consensus &10; ttag = ; majo ; 
 			if(!#EW)
 				export - resampling_EW_nodep.tre; 
 			else
 				export - resampling_EW_dep.tre;
 			end
 		end
+		*/
+
+		ttag - ;
+		ttag = ;
+		resample replic 100 cut 50 gc sym nofreq nozerowt ;
+			if(!#EW)
+				export - resampling_EW_nodep.tre; 
+			else
+				export - resampling_EW_dep.tre;
+			end
 		ttag ;
 		ttag - ;
 
