@@ -551,7 +551,7 @@ vlinks ;
 
 
 hold 1500;
-xmult : replic 100 hit 50 drift 20 norat rss noxss nocss fuse 5 level 5 chklevel 2;
+xmult : replic 100 hit 10 drift 20 norat rss noxss nocss fuse 5 level 5 chklevel 2;
 collapse - ;
 
 silent=all;
@@ -578,7 +578,7 @@ taxcode - UF_27881 ;
 
 taxname = ;
 
-
+run probor_searches.run 1 ;
 
 procedure /;
 

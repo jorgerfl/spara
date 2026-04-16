@@ -1,7 +1,7 @@
 macro = ; 
 goto = %0 ;
 var  - ;
-var : wild_counter ;
+var : sval wild_counter ;
 
 
 lquote = ; lquote [ ;
@@ -18,6 +18,7 @@ lquote = ; lquote [ ;
 || parallel if any argument is given:    				 ||
 || "run probor_searches.run 1"							 ||
 \* ===================================================== */
+
 
 
 Label imp;
@@ -45,9 +46,9 @@ quote &10;
 			rseed * ;			
 							/* searches */
 			if(argnumber)
-				timeout 00:10:00 ;
-				ptnt timeout 600 ;
-				ptnt begin in_parallel 5 = xm = replic 10 hit 3 drift 25 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+				timeout 00:15:00 ;
+				ptnt timeout 900 ;
+				ptnt begin in_parallel 10 = xm = replic 20 hit 5 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
 				unique ; best ; bbreak ; 
 			else
 				xmult ; bb ;
@@ -97,34 +98,22 @@ quote &10;
 			tplo/; 
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
-			/*			
-			if('wild_counter')
-				k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; pruntax /{10} ; quote &10 Majority consensus without wildcards &10; ttag = ; majo ; 
-				if(!#eIW)
-					export - reduced_resampling_eIW_nodep_k#concav.tre; 
-				else
-					export - reduced_resampling_eIW_dep_k#concav.tre;
+		ttag - ; ttag = ;
+			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+			loop =sup (ntax+1) nnodes[0]
+				if(#sup != root)
+					set sval ($ttag #sup) ;
+					ttag < #sup ;
+					ttag +#sup [&support='sval'];
 				end
-			else
-				k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; quote &10 Majority consensus &10; ttag = ; majo ; 
-				if(!#eIW)
-					export - resampling_eIW_nodep_k#concav.tre; 
-				else
-					export - resampling_eIW_dep_k#concav.tre;
-				end
-			end
-			*/
+			stop
 
-			ttag - ;
-			ttag = ;
-			resample replic 100 cut 50 gc sym nofreq nozerowt ;
-				if(!#eIW)
-					export - resampling_eIW_nodep_k#concav.tre; 
-				else
-					export - resampling_eIW_dep_k#concav.tre;
-				end
-			ttag ;
-			ttag - ;
+		if(!#eIW)
+			export < resampling_eIW_nodep_k#concav.tre; 
+		else
+			export < resampling_eIW_dep_k#concav.tre;
+		end
+		ttag - ;
 	
 		stop
 	stop
@@ -141,50 +130,18 @@ quote &10;
 quote =======================================================&10;
 quote TREE SEARCHES UNDER EQUAL WEIGHTING&10;
 quote =======================================================&10;
-quote &10;
-	pi - ;
-	loop =EW 0 1
-		
-		k0 ;
+pi - ;
+xlinks ] ; /* deactivates dependencies */
+quote &10 ======== Dependencies deactivated ======== &10 ; 
+xmult = replic 100 hit 30 ; bb ; /* searches */
+tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 
-		if(!#EW)
-			xlinks ] ; /* deactivates dependencies */
-			quote &10 ======== Dependencies deactivated ======== &10 ; 
-		else
-			xlinks [ ; /* activates dependencies */
-			quote &10 ========= Dependencies activated ========= &10 ; 
-		end	
 
-		rseed * ;
-	
-							/* searches */
-		if(argnumber)
-			timeout 00:15:00 ;
-			xmult ; bb ;
-		/*
-			timeout 00:15:00 ;
-			ptnt timeout 300 ;
-			ptnt begin in_parallel 5 = xm = replic 10 hit 3 drift 25 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
-			unique ; best ; bbreak ; 
-		*/
-		else
-			xmult ; bb ;
-		end
-
-	
-						/* save trees to parenthetical format */
-		if(!#EW)
-			tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
-		else
-			tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
-		end
-	
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
 		if(ntrees > 0)
 			silent = all ;
 			set wild_counter 0 ;
 			agroup - 10 ; 
-			/* pcrprune /\ >10 ; */
 			prunnelsen =3 / >10 ;
 						loop =wildcards 0 ntax
 							if(isinagroup[10 #wildcards])
@@ -196,12 +153,9 @@ quote &10;
 			if('wild_counter')
 				ne * /{10} ;
 	
-								/* save trees to parenthetical format */
-							if(!#EW)
-								tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
-							else
-								tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ;
-							end
+					/* save trees to parenthetical format */
+				tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
+
 				quote :&10 *** Reduced Consensus saved *** &10 ; 
 			else
 				ne * ;
@@ -209,43 +163,78 @@ quote &10;
 			end
 	
 			silent - all ; 
-	
 		end
 
-		tplo/; 
+		ttag - ; ttag = ;
+			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+			loop (ntax+1) nnodes[0]
+				if(#1 != root)
+					set sval ($ttag #1) ;
+					ttag < #1 ;
+					ttag +#1 [&support='sval'];
+				end
+			stop
+		export - resampling_EW_nodep.tre ;
+		ttag - ;
+
+
+
+xlinks [ ; /* activates dependencies */
+quote &10 ========= Dependencies activated ========= &10 ; 
+rseed * ;
+
+							/* searches */
+			if(argnumber)
+				timeout 00:15:00 ;
+				ptnt timeout 900 ;
+				ptnt begin in_parallel 10 = xm = replic 20 hit 5 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+				unique ; best ; bbreak ; 
+			else
+				xmult ; bb ;
+			end
+
+tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
+
+
+						/* attempts to find prunable wildcards to improve resolution of the consensus */
+		if(ntrees > 0)
+			silent = all ;
+			set wild_counter 0 ;
+			agroup - 10 ; 
+			prunnelsen =3 / >10 ;
+						loop =wildcards 0 ntax
+							if(isinagroup[10 #wildcards])
+								set wild_counter ++ ;
+								quote :Unstable taxon = $taxon #wildcards;
+								quote :&10 ;
+							end
+						stop
+			if('wild_counter')
+				ne * /{10} ;
 	
-							/* Performing resampling under symmatric resampling and not giving zerowt*/
-		/*
-		if('wild_counter')
-			k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; pruntax /{10} ; quote &10 Majority consensus without wildcards &10; ttag = ; majo ; 
-			if(!#EW)
-				export - reduced_resampling_EW_nodep.tre; 
-			else
-				export - reduced_resampling_EW_dep.tre ;
-			end
-		else
-			k0 ; ttag - ; resample replic 100 cut 50 gc sym nofreq nozerowt savetrees ;  tch 1. ; quote &10 Majority consensus &10; ttag = ; majo ; 
-			if(!#EW)
-				export - resampling_EW_nodep.tre; 
-			else
-				export - resampling_EW_dep.tre;
-			end
-		end
-		*/
+					/* save trees to parenthetical format */
+				tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ; 
 
+				quote :&10 *** Reduced Consensus saved *** &10 ; 
+			else 
+				ne * ;
+				quote :&10 *** Consensus saved *** &10 ; 
+			end 
+	
+			silent - all ; 
+		end 
+
+		ttag - ; ttag = ;
+			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+			loop (ntax+1) nnodes[0]
+				if(#1 != root)
+					set sval ($ttag #1) ;
+					ttag < #1 ;
+					ttag +#1 [&support='sval'];
+				end
+			stop
+		export - resampling_EW_dep.tre ;
 		ttag - ;
-		ttag = ;
-		resample replic 100 cut 50 gc sym nofreq nozerowt ;
-			if(!#EW)
-				export - resampling_EW_nodep.tre; 
-			else
-				export - resampling_EW_dep.tre;
-			end
-		ttag ;
-		ttag - ;
-
-	stop
-
 
 
 log / ;
