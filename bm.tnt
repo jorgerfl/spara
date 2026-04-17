@@ -79,12 +79,10 @@ mean_rga[('size')] min_rga[('size')] max_rga[('size')]
 tagchk
 ;
 
-ttag - ; 
 
-macrep=;
 /* 2 step: infer ancestral states for the characters of reference  */
 travtree up 0 root visited_node
-	/*
+	
 	set min_bm['visited_node'] maxstate[2] ;
 	set max_bm['visited_node'] 0 ;
 
@@ -100,16 +98,15 @@ travtree up 0 root visited_node
 	
 
 	set mean_bm['visited_node'] ('mean_bm['visited_node']'/100) ;
-	*/ 
+ 
 endtrav
 
-p/;
 
 travtree up 0 root visited_node
 	set min_rga['visited_node'] maxstate[3] ;
 	set max_rga['visited_node'] 0 ;
 
-	iterrecs 0 3 \100 anc_state
+	iterrecs 0 3 anc_state
 		if('anc_state[visited_node]' < 'min_rga['visited_node']') set min_rga['visited_node'] 'anc_state[visited_node]' ; end
 		if('anc_state[visited_node]' > 'max_rga['visited_node']') set max_rga['visited_node'] 'anc_state[visited_node]' ; end
 
@@ -119,7 +116,11 @@ travtree up 0 root visited_node
 	set mean_rga['visited_node'] ('mean_rga['visited_node']'/100) ; /* mean value */
 endtrav
 
+var mean_bm ;
+var mean_rga ;
+p/;
+
 /* 3 step: integrate those values to the tags */
-travtree 
+
 
 proc/;
