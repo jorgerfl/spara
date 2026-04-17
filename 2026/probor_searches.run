@@ -116,7 +116,7 @@ quote &10;
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
 		ttag - ; k0 ; hold 200; 
 		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
-		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
+		ttag = ; if('wild_counter') quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop =sup (ntax+1) nnodes[0]
 				if(#sup != root)
 					set sval ($ttag #sup) ;
@@ -130,11 +130,11 @@ quote &10;
 		else
 			export < resampling_eIW_dep_k#concav.tre;
 		end
-		ttag - ;
+		ttag ; ttag - ;
 	
 		stop
 		k0 ;
-		
+
 	stop
 
 log/;
@@ -188,7 +188,7 @@ tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 
 		ttag - ; k0 ; hold 200; 
 		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
-		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
+		ttag = ; if('wild_counter') quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop (ntax+1) nnodes[0]
 				if(#1 != root)
 					set sval ($ttag #1) ;
@@ -196,8 +196,8 @@ tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 					ttag +#1 [&support='sval'];
 				end
 			stop
-		export - resampling_EW_nodep.tre ;
-		ttag - ;
+		export < resampling_EW_nodep.tre ;
+		ttag ; ttag - ;
 
 
 
@@ -205,7 +205,8 @@ xlinks [ ; /* activates dependencies */
 quote &10 ========= Dependencies activated ========= &10 ; 
 rseed * ; k0 ;
 
-xmult = replic 100 hit 30 ; bb ; /* searches */
+timeout 00:45:00 ;
+xmult = replic 10 hit 10 ; bb ; /* searches */
 tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 
 
@@ -239,7 +240,7 @@ tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 
 		ttag - ; k0 ; hold 200; 
 		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
-		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
+		ttag = ; if('wild_counter') quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop (ntax+1) nnodes[0]
 				if(#1 != root)
 					set sval ($ttag #1) ;
@@ -247,8 +248,8 @@ tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 					ttag +#1 [&support='sval'];
 				end
 			stop
-		export - resampling_EW_dep.tre ;
-		ttag - ;
+		export < resampling_EW_dep.tre ;
+		ttag ; ttag - ;
 
 
 log / ;
