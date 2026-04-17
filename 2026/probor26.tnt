@@ -438,10 +438,9 @@ ccode	 +  1 12 19 24 32 34 49 85 90 118 123 132 133 137 141 145 150 157 158 160 
 
 
 agroup =0 (Dasyuromorpha) Thylacinus_cynocephalus Dasyurus_spp Sminthopsis_crassicaudata ;
-agroup =1 (Methatheria) Holoclemensia_texana 4. ;
+agroup =1 (Metatheria) Holoclemensia_texana 4. ;
 agroup =2 (Eutheria) Prokennalestes_spp Asioryctes_nemegtensis Maelestes_gobiensis ;
-force + [{Dasyuromorpha}] [{Methatheria}] ;
-const = ; 
+agroup =3 (Metatheria_excluding_Holoclemensia) 4. ;
 
 
 xlinks
@@ -572,14 +571,18 @@ xpi ({10} /5;
 xlinks [ ;
 
 
-hold 500/3000;
+hold 100/3000;
 
 taxcode - UF_27881 ;
 
 taxname = ;
 
-run probor_searches.run 1 ;
+run probor_searches.run 1;
+
+p/;
+
+p eIW_dep_k5.tre ;
+pi - ; xli ] ;
+subo 1x0; bb=fillonly ; sort ; tsave * suboptimal.tre ; save ; tsave /;  subo 0x0;
 
 procedure /;
-
-

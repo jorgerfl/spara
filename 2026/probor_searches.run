@@ -1,7 +1,7 @@
 macro = ; 
 goto = %0 ;
 var  - ;
-var : sval wild_counter ;
+var : sval wild_counter extras ;
 
 
 lquote = ; lquote [ ;
@@ -17,14 +17,32 @@ lquote = ; lquote [ ;
 || If you are using a PVM version, the script can run in ||
 || parallel if any argument is given:    				 ||
 || "run probor_searches.run 1"							 ||
+|| Likewise, when giving an argument, you can set two	 ||
+|| alternative constraints: with Holoclemensia as a      ||
+|| Metatheria (arg 1) or floating across the tree (2)    ||
 \* ===================================================== */
 
 
 
 Label imp;
 log SEARCHES_OUTPUT.log;
+
+quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
+taxcode - ; 
+
+quote &10 NOTE. SEARCHES ARE RUN WITH THE FOLLOWING CONSTRAINTS:&10;
+if(%1 <= 1)
+	force + [{Dasyuromorpha}] [{Metatheria}] ;
+	const = ; 
+	force ;
+else
+	force + [{Dasyuromorpha}] [{Metatheria_excluding_Holoclemensia} (Holoclemensia_texana)]  ;
+	const = ; 
+	force ;
+end
+
 /* Implied weighting */
-quote &10;
+quote &10&10;
 quote =======================================================&10;
 quote TREE SEARCHES UNDER IMPLIED WEIGHTING&10;
 quote =======================================================&10;
@@ -48,7 +66,7 @@ quote &10;
 			if(argnumber)
 				timeout 00:15:00 ;
 				ptnt timeout 900 ;
-				ptnt begin in_parallel 10 = xm = replic 20 hit 5 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
+				ptnt begin in_parallel 10 = xm = replic 20 hit 5 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
 				unique ; best ; bbreak ; 
 			else
 				xmult ; bb ;
@@ -62,9 +80,9 @@ quote &10;
 			end
 			
 							/* attempts to find prunable wildcards to improve resolution of the consensus */
+			set wild_counter 0 ;
 			if(ntrees > 0)
-				silent = all ;
-				set wild_counter 0 ;
+				silent = all ;	
 				agroup - 10 ; 
 				/* pcrprune /\ >10 ; */
 				prunnelsen =3 / >10 ;
@@ -89,17 +107,16 @@ quote &10;
 					ne * ;
 					quote :&10 *** Consensus saved *** &10 ; 
 				end
-			
 				silent - all ; 
-				
-			end
+			end			
 
 
-			tplo/; 
+		tplo/; 
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
-		ttag - ; ttag = ;
-			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+		ttag - ; k0 ; hold 200; 
+		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
+		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop =sup (ntax+1) nnodes[0]
 				if(#sup != root)
 					set sval ($ttag #sup) ;
@@ -116,6 +133,8 @@ quote &10;
 		ttag - ;
 	
 		stop
+		k0 ;
+		
 	stop
 
 log/;
@@ -133,6 +152,8 @@ quote =======================================================&10;
 pi - ;
 xlinks ] ; /* deactivates dependencies */
 quote &10 ======== Dependencies deactivated ======== &10 ; 
+rseed * ; k0 ;
+
 xmult = replic 100 hit 30 ; bb ; /* searches */
 tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 
@@ -165,8 +186,9 @@ tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 			silent - all ; 
 		end
 
-		ttag - ; ttag = ;
-			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+		ttag - ; k0 ; hold 200; 
+		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
+		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop (ntax+1) nnodes[0]
 				if(#1 != root)
 					set sval ($ttag #1) ;
@@ -181,18 +203,9 @@ tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 
 xlinks [ ; /* activates dependencies */
 quote &10 ========= Dependencies activated ========= &10 ; 
-rseed * ;
+rseed * ; k0 ;
 
-							/* searches */
-			if(argnumber)
-				timeout 00:15:00 ;
-				ptnt timeout 900 ;
-				ptnt begin in_parallel 10 = xm = replic 20 hit 5 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ; tv > . ; ptnt close ;
-				unique ; best ; bbreak ; 
-			else
-				xmult ; bb ;
-			end
-
+xmult = replic 100 hit 30 ; bb ; /* searches */
 tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 
 
@@ -224,8 +237,9 @@ tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 			silent - all ; 
 		end 
 
-		ttag - ; ttag = ;
-			resample replic 100 cut 50 gc sym nofreq nozerowt ; ttag ;
+		ttag - ; k0 ; hold 200; 
+		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
+		ttag = ; if('wild_counter') quote &10 Resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format:&10 ; pruntax/{10}; majo 1. ; else majo 1. ; end ttag ;
 			loop (ntax+1) nnodes[0]
 				if(#1 != root)
 					set sval ($ttag #1) ;
