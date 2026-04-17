@@ -65,7 +65,7 @@ cname
 
 
 macro = ; 
-var : size ;
+var : size counter ;
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 proc [resampling_eIW_dep_k5.tre;
 
@@ -86,9 +86,10 @@ travtree up 0 root visited_node
 	set min_bm['visited_node'] maxstate[2] ;
 	set max_bm['visited_node'] 0 ;
 
-	
+	set counter 0 ;
 	iterrecs 0 2 anc_state
-	
+		set counter ++ ;
+
 		if('anc_state[visited_node]' < 'min_bm['visited_node']') set min_bm['visited_node'] 'anc_state[visited_node]' ; end
 		if('anc_state[visited_node]' > 'max_bm['visited_node']') set max_bm['visited_node'] 'anc_state[visited_node]' ; end
 	
@@ -97,7 +98,7 @@ travtree up 0 root visited_node
 	endrecs
 	
 
-	set mean_bm['visited_node'] ('mean_bm['visited_node']'/100) ;
+	set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
  
 endtrav
 
@@ -106,21 +107,26 @@ travtree up 0 root visited_node
 	set min_rga['visited_node'] maxstate[3] ;
 	set max_rga['visited_node'] 0 ;
 
+	set counter 0 ;
 	iterrecs 0 3 anc_state
+		set counter ++ ;
+		
 		if('anc_state[visited_node]' < 'min_rga['visited_node']') set min_rga['visited_node'] 'anc_state[visited_node]' ; end
 		if('anc_state[visited_node]' > 'max_rga['visited_node']') set max_rga['visited_node'] 'anc_state[visited_node]' ; end
 
 		set mean_rga['visited_node'] += 'anc_state['visited_node']' ;
 	endrecs
 
-	set mean_rga['visited_node'] ('mean_rga['visited_node']'/100) ; /* mean value */
+	set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
 endtrav
 
-var mean_bm ;
-var mean_rga ;
-p/;
 
 /* 3 step: integrate those values to the tags */
-
+loop =nodito (ntax+1) nnodes[0]
+		if(#nodito != root)
+			ttag < #nodito ;
+			ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]'];
+		end
+	stop
 
 proc/;
