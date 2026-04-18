@@ -1,3 +1,4 @@
+taxna+250;
 nstates 32 ;
 xread 4 53
 &[cont]
@@ -65,9 +66,13 @@ cname
 
 
 macro = ; 
+travtree + ;
 var : size counter ;
+/* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
-proc [resampling_eIW_dep_k5.tre;
+/* ---------------------------------------------------------------------------------------------------- */
+proc eIW_dep_k5.tre;
+
 
 set size (nnodes[0]+1) ;
 
@@ -76,11 +81,12 @@ var :
 visited_node anc_state[('size')]
 mean_bm[('size')]  min_bm[('size')]  max_bm[('size')]
 mean_rga[('size')] min_rga[('size')] max_rga[('size')]
-tagchk
+tagchk ntag_supp[('size')]
 ;
 
-
+/* --------------------------------------------------------------  */
 /* 2 step: infer ancestral states for the characters of reference  */
+/* --------------------------------------------------------------  */
 travtree up 0 root visited_node
 	
 	set min_bm['visited_node'] maxstate[2] ;
@@ -121,12 +127,59 @@ travtree up 0 root visited_node
 endtrav
 
 
-/* 3 step: integrate those values to the tags */
-loop =nodito (ntax+1) nnodes[0]
-		if(#nodito != root)
-			ttag < #nodito ;
-			ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]'];
-		end
-	stop
+/* ---------------------------------------------- */
+/* 3 step : read tree with support values as tags */
+/* ---------------------------------------------- */
+proc [resampling_eIW_dep_k5.tre;
+loop =ntag 0 nnodes[1]
+	if(#ntag != root)
+		if(ttaghei[#ntag])
+			set tagchk ($ttag #ntag); /* this is the support value */
+			/*
+			if(eqgroup[1 #ntag 0] > ntax)
+				set ntag_supp[(eqgroup[1 #ntag 0])] 'tagchk';
+			end
+			*/
 
-proc/;
+			
+			travtree up 0 root visited_node
+				if(gcomp[1 #ntag 0 'visited_node'] == 3)
+					set ntag_supp['visited_node'] 'tagchk';
+					killtrav ;
+				end
+			endtrav
+			
+		end 
+	end
+stop
+
+
+
+ttag - ;
+ttag = ;
+ttag * 0 ;
+/* ------------------------------------------ */
+/* X step: integrate those values to the tags */
+/* ------------------------------------------ */
+loop =nodito 0 nnodes[0]
+		if(#nodito <= ntax)
+
+			if(#nodito > 20)
+				ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]']:1;
+			else
+				ttag +#nodito :1;	
+			end
+		else if(#nodito != root) 
+			if(ttaghei[#nodito]) ttag < #nodito ; end
+				if('ntag_supp[#nodito]')
+					ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]', support='ntag_supp[#nodito]']:1;
+				else
+			 		ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]']:1;
+				end
+			end
+		end
+	stop 
+ttag);
+taxna=;
+export < annot.tre;
+proc/; 
