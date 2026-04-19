@@ -1,0 +1,607 @@
+#####
+#Process data
+prepare_my_data <- function(optimal_tree_file, suboptimal_tree_file = NA, FAD_file = "FAD.csv", age_filter = 6) {
+  
+  # Load trees
+  optimal_tree <- ReadTntTree(optimal_tree_file)
+  
+  if (!is.na(suboptimal_tree_file)) {
+    suboptimal_trees <- ReadTntTree(suboptimal_tree_file)
+    allreplicates <- list(
+      optimal_tree = optimal_tree,
+      suboptimal_trees = suboptimal_trees
+    )
+  } else {
+    allreplicates <- list(
+      optimal_tree = optimal_tree
+    )
+  }
+  
+  # SOLO limpiar espacios en blanco (NO reemplazar "_")
+  allreplicates <- lapply(allreplicates, function(obj) {
+    
+    if (inherits(obj, "phylo")) {
+      obj$tip.label <- trimws(obj$tip.label)  # Solo elimina espacios al inicio/final
+      return(obj)
+    }
+    
+    if (inherits(obj, "multiPhylo")) {
+      obj <- lapply(obj, function(tr) {
+        tr$tip.label <- trimws(tr$tip.label)  # Solo elimina espacios al inicio/final
+        tr
+      })
+      class(obj) <- "multiPhylo"
+      return(obj)
+    }
+    
+    stop("Unknown object type in allreplicates")
+  })
+  
+  
+  # Read FAD/LAD table
+  FADtab <- read.csv(FAD_file, header = TRUE, stringsAsFactors = FALSE)
+  
+  # Standardise column names
+  names(FADtab) <- tolower(names(FADtab))
+  
+  # Required columns
+  required_cols <- c("species", "fad", "lad")
+  missing_cols <- setdiff(required_cols, names(FADtab))
+  if (length(missing_cols) > 0) {
+    stop(paste("Missing required columns:", paste(missing_cols, collapse = ", ")))
+  }
+  
+  FADtab <- FADtab[, required_cols]
+  
+  # Limpiar espacios en la tabla
+  FADtab$species <- trimws(FADtab$species)
+  
+  # Extract species from optimal tree
+  if (inherits(allreplicates$optimal_tree, "phylo")) {
+    tree_species <- allreplicates$optimal_tree$tip.label
+  } else if (inherits(allreplicates$optimal_tree, "multiPhylo")) {
+    tree_species <- allreplicates$optimal_tree[[1]]$tip.label
+  } else {
+    stop("optimal_tree no es phylo ni multiPhylo")
+  }
+  
+  # Identify extra species
+  extra_in_table <- setdiff(FADtab$species, tree_species)
+  
+  # Warn if any are found
+  if (length(extra_in_table) > 0) {
+    warning(
+      "The following species are in the table but not in the tree:\n",
+      paste(extra_in_table, collapse = ", ")
+    )
+    
+    # Remove them
+    FADtab <- FADtab[FADtab$species %in% tree_species, ]
+  }
+  
+  # Add missing taxa in the table, assumed to be extant
+  missing_in_table <- setdiff(tree_species, FADtab$species)
+  if (length(missing_in_table) > 0) {
+    FADtab <- rbind(
+      FADtab,
+      data.frame(
+        species = missing_in_table,
+        fad = 0,
+        lad = 0,
+        stringsAsFactors = FALSE
+      )
+    )
+  }
+  
+  # Reorder to tree order
+  FADtab <- FADtab[match(tree_species, FADtab$species), ]
+  
+  # Apply age filter
+  FADtab$fad[FADtab$fad < age_filter] <- 0
+  FADtab$lad[FADtab$lad < age_filter] <- 0
+  
+  # Convert to matrix with species as rownames
+  rownames(FADtab) <- FADtab$species
+  rangeCont <- as.matrix(FADtab[, c("fad", "lad")])
+  
+  # Safety check
+  stopifnot(identical(rownames(rangeCont), tree_species))
+  
+  return(list(
+    reference_trees = allreplicates,
+    rangeCont = rangeCont
+  ))
+}
+
+#To process LTT and paleoclimate data. It uses Judd et al climate data
+#As compared to traditional LTT plots, this function "smooths" the LTT profile
+ltt_and_clime <- function(mytrees, clime="PhanDA_GMSTandCO2_percentiles.csv"){
+  
+  #Output: 
+  #A list with:
+  #'lttclime' tibble that stores median ltt and median temperature, and their respective time points.
+  #'ltt_ribbon_data' dataframe with 95% limits and time points for creating a ribbon around median ltt
+  #'clim_ribbon_data' dataframe with 95% limits and time points for creating a ribbon around median temperature   
+  
+  flag_multiphylo = 0
+  flag_phylo = 0
+  
+  #LTT from mytrees
+  if(inherits(mytrees, "multiPhylo")){
+    cat("Handling more than a single input tree - they are assumed to be the same tree but with different inferred ages\n")
+    flag_multiphylo = 1
+    mytree_ltt <- ltt.plot.coords(mytrees[[1]])
+    mytree_ltt[,1] <- mytree_ltt[,1] * (-1)
+    colnames(mytree_ltt)[1] <- paste("_","1",".", colnames(mytree_ltt)[1], sep = "")
+    colnames(mytree_ltt)[2] <- paste("_","1",".", colnames(mytree_ltt)[2], sep = "")
+    for (i in 2:length(mytrees)) {
+      toadd <- ltt.plot.coords(mytrees[[i]])
+      toadd[,1] <- toadd[,1] * (-1)
+      colnames(toadd)[1] <- paste("_",i,".", colnames(toadd)[1], sep = "")
+      colnames(toadd)[2] <- paste("_",i,".", colnames(toadd)[2], sep = "")
+      mytree_ltt <- cbind(mytree_ltt, toadd)
+    }
+    
+    mytree_ltt <- as.data.frame(mytree_ltt)
+    
+    #Select LTT columns
+    median_ltt <- mytree_ltt %>% select(contains(".N"))
+    #Calculate median + 95% CI (2.5% and 97.5% quantiles) for each row
+    ltt.row_stats <- t(apply(median_ltt, 1, function(x) {
+      quantile(x, probs = c(0.5, 0.025, 0.975), na.rm = TRUE)
+    }))
+    #Rename columns for clarity
+    colnames(ltt.row_stats) <- c("median.ltt", "ltt.lower_95", "ltt.upper_95")
+    
+    #Select time columns
+    median_time <- mytree_ltt %>% select(contains(".time"))
+    #Calculate median + 95% CI (2.5% and 97.5% quantiles) for each row
+    time.row_stats <- t(apply(median_time, 1, function(x) {
+      quantile(x, probs = c(0.5, 0.025, 0.975), na.rm = TRUE)
+    }))
+    #Rename columns for clarity
+    colnames(time.row_stats) <- c("median.time", "time.lower_95", "time.upper_95")
+    
+    summary_ltt <- cbind(ltt.row_stats, time.row_stats)
+    summary_ltt <- as.data.frame(summary_ltt)
+    
+    # Create a separate dataset for geom_ribbon
+    ltt_ribbon_data <- summary_ltt %>%
+      select(median.time, ltt.lower_95, median.ltt, ltt.upper_95) %>%
+      drop_na()
+    # Where the lower limits have no difference with median, I create an artificiial lower limit of 1
+    difflow = ltt_ribbon_data[[3]] - ltt_ribbon_data[[2]]
+    difflow_index = which(difflow == 0)
+    ltt_ribbon_data[[2]][difflow_index] <- ltt_ribbon_data[[3]][difflow_index] - 1
+    # Where the upper limits have no difference with median, I create an artificiial lower limit of 1
+    diffup = ltt_ribbon_data[[4]] - ltt_ribbon_data[[3]]
+    diffup_index = which(diffup == 0)
+    ltt_ribbon_data[[4]][diffup_index] <- ltt_ribbon_data[[3]][diffup_index] + 1
+    
+    
+  } #end of multiPhylo
+  else{
+    cat("There is a single input tree\n")
+    flag_phylo = 1
+    mytree_ltt <- ltt.plot.coords(mytrees)
+    mytree_ltt[,1] <- mytree_ltt[,1] * (-1)
+    colnames(mytree_ltt)[1] <- paste("median",".", colnames(mytree_ltt)[1], sep = "")
+    colnames(mytree_ltt)[2] <- paste("median.", colnames(mytree_ltt)[2], sep = "")
+    
+    colnames(mytree_ltt)[1] <- "median.time"
+    colnames(mytree_ltt)[2] <- "median.ltt"
+    
+    summary_ltt <- mytree_ltt
+  }
+  
+  #Paleoclimate dataset
+  
+  # Read paleoclimate data from Judd et al. (2024): 10.1126/science.adk3705
+  paleodata <- read.csv(clime, header = TRUE, sep = ",")
+  paleodata <- paleodata[, (names(paleodata) %in% c("AverageAge", "GMST_05", "GMST_50", "GMST_95"))]
+  colnames(paleodata)[1] <- "clim_time"
+  
+  cat(colnames(paleodata))
+  
+  # Create a separate dataset for geom_ribbon
+  paleo_ribbon_data <- paleodata %>%
+    select(clim_time, GMST_05, GMST_50, GMST_95) %>%
+    drop_na()
+  
+  # Combining with summary_ltt
+  combined_paleodata_ltt <- merge(summary_ltt, paleodata, all = TRUE) %>% 
+    drop_na()
+  
+  # Reshape data for being plotted
+  paleoltt_long_data <- combined_paleodata_ltt %>%
+    pivot_longer(
+      cols = c(median.ltt, GMST_50),
+      names_to = "variable",
+      values_to = "value"
+    ) %>%
+    mutate(time = case_when(
+      variable == "median.ltt" ~ median.time,
+      variable == "GMST_50" ~ clim_time
+    ))
+  
+  
+  if(flag_multiphylo == 1) {
+    return(list(lttclime = paleoltt_long_data, clim_ribbon_data = paleo_ribbon_data, ltt_ribbon_data = ltt_ribbon_data))
+  } else if (flag_phylo == 1)
+  {return(list(lttclime = paleoltt_long_data, clim_ribbon_data = paleo_ribbon_data, ltt_ribbon_data = NULL))}
+  
+}
+
+#Function to rescale GMST values relative to LTT values
+gmst_rescaler <- function(ltt_data, gmst_data) {
+  function(x) {
+    (x - min(ltt_data$value, na.rm = TRUE)) /
+      (max(ltt_data$value, na.rm = TRUE) - min(ltt_data$value, na.rm = TRUE)) *
+      (max(gmst_data$GMST_50, na.rm = TRUE) - min(gmst_data$GMST_50, na.rm = TRUE)) +
+      min(gmst_data$GMST_50, na.rm = TRUE)
+  }
+}
+
+# After matching nodes and tips, extracts node ages and branch lengths and returns a matrix
+vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, reference_phylo, reference_tibble, A){
+  
+  if(!inherits(dated_multiphylo_list, "multiPhylo")){ stop("Not multiPhylo list object given")}
+  if(!is.list(dated_multiphylo_tibble_list)){ stop("Not dated trees tibble list object given")}
+  
+  if(!inherits(reference_phylo, "phylo")){ stop("Not reference Phylo object given")}
+  if(!inherits(reference_tibble, "tbl_tree")){ stop("Not reference tibble tree object given")}
+  
+  #Actual code starts here
+  eqterminals <- vector(mode = "logical", length = length(reference_phylo$tip.label))
+  eqterminals[] <- NA
+  tr2labels <- matchLabels(reference_phylo, dated_multiphylo_list[[A]])
+  tr2labels <- as.vector(tr2labels[,2])
+  eqterminals[1:length(tr2labels)] <- tr2labels
+  
+  eqnodes <- vector(mode = "logical", length = (nrow(reference_tibble)-length(reference_phylo$tip.label)) )
+  eqnodes[] <- NA
+  tr2nodes <- matchNodes(reference_phylo, dated_multiphylo_list[[A]], method = "descendants")
+  tr2nodes <- as.vector(tr2nodes[,2])
+  eqnodes[1:length(tr2nodes)] <- tr2nodes
+  
+  eqgroups <- c(eqterminals,eqnodes)
+  eqages <- vector(mode = "integer", length = length(eqgroups))
+  eqages[] <- NA
+  
+  eqbranchlen <- vector(mode = "integer", length = length(eqgroups))
+  eqbranchlen[] <- NA
+  
+  
+  for (zz in 1:length(eqgroups)) {
+    if(!is.na(eqgroups[zz])){
+      eqages[zz] <- dated_multiphylo_tibble_list[[A]]$nodeages[eqgroups[zz]]
+      eqbranchlen[zz] <- dated_multiphylo_tibble_list[[A]]$branch.length[eqgroups[zz]]
+    }
+  }
+  #end of actual code
+  
+  stringA <- paste("node", A, sep = ".")
+  stringB <- paste("ages", A, sep = ".")
+  stringC <- paste("branch.length", A, sep = ".")
+  
+  output_matrix <- matrix(data = c(eqgroups, eqages, eqbranchlen), ncol = 3)
+  colnames(output_matrix) <- c(stringA, stringB, stringC)
+  
+  return(output_matrix)
+}
+
+# Function to date trees (it calls other functions)
+generate_dated_tree <- function(processed_data = my_processed_data, 
+                                wildcards = NA, 
+                                typedate = "equal",
+                                sampletime = 10,  
+                                vartime = 1,     
+                                outgroup = "Prokennalestes_spp") {
+  
+  # ============================================================================
+  # PASO 0: VERIFICAR Y NORMALIZAR LA ESTRUCTURA DE DATOS
+  # ============================================================================
+  
+  # Manejar optimal_tree (puede ser phylo o multiPhylo)
+  if (inherits(processed_data[["reference_trees"]][["optimal_tree"]], "phylo")) {
+    # Es un solo árbol
+    optimal_trees_list <- list(processed_data[["reference_trees"]][["optimal_tree"]])
+    n_optimal <- 1
+    cat("Árbol óptimo: 1 (objeto phylo)\n")
+  } else if (inherits(processed_data[["reference_trees"]][["optimal_tree"]], "multiPhylo")) {
+    # Son múltiples árboles
+    optimal_trees_list <- processed_data[["reference_trees"]][["optimal_tree"]]
+    n_optimal <- length(optimal_trees_list)
+    cat("Árboles óptimos:", n_optimal, "(objeto multiPhylo)\n")
+  } else {
+    stop("optimal_tree no es phylo ni multiPhylo")
+  }
+  
+  # Manejar suboptimal_trees (si existe)
+  if ("suboptimal_trees" %in% names(processed_data$reference_trees)) {
+    if (inherits(processed_data[["reference_trees"]][["suboptimal_trees"]], "phylo")) {
+      suboptimal_trees_list <- list(processed_data[["reference_trees"]][["suboptimal_trees"]])
+      n_suboptimal <- 1
+    } else if (inherits(processed_data[["reference_trees"]][["suboptimal_trees"]], "multiPhylo")) {
+      suboptimal_trees_list <- processed_data[["reference_trees"]][["suboptimal_trees"]]
+      n_suboptimal <- length(suboptimal_trees_list)
+    } else {
+      suboptimal_trees_list <- NULL
+      n_suboptimal <- 0
+    }
+    cat("Árboles subóptimos:", n_suboptimal, "\n")
+  } else {
+    suboptimal_trees_list <- NULL
+    n_suboptimal <- 0
+  }
+  
+  # ============================================================================
+  # PASO 1: DATAR TODOS LOS ÁRBOLES (ÓPTIMOS Y SUBÓPTIMOS)
+  # ============================================================================
+  
+  dated_trees <- NULL
+  
+  # Datar árboles óptimos
+  cat("\nDatando árboles óptimos...\n")
+  for (i in 1:n_optimal) {
+    tree_i <- optimal_trees_list[[i]]
+    cat("  Árbol óptimo", i, "- tips:", length(tree_i$tip.label), "\n")
+    
+    tree_i_dated <- timePaleoPhy(tree = tree_i,
+                                 ntrees = sampletime, 
+                                 randres = FALSE, 
+                                 vartime = vartime,
+                                 dateTreatment = "minMax",
+                                 timeData = processed_data$rangeCont, 
+                                 type = "mbl", 
+                                 plot = FALSE)
+    
+    dated_trees <- append(dated_trees, tree_i_dated)
+  }
+  last_dated_optimal <- length(dated_trees)
+  cat("  Datados", last_dated_optimal, "árboles óptimos\n")
+  
+  # Datar árboles subóptimos (si existen)
+  if (n_suboptimal > 0) {
+    cat("\nDatando árboles subóptimos...\n")
+    for (i in 1:n_suboptimal) {
+      tree_i <- suboptimal_trees_list[[i]]
+      cat("  Árbol subóptimo", i, "- tips:", length(tree_i$tip.label), "\n")
+      
+      tree_i_dated <- timePaleoPhy(tree = tree_i,
+                                   ntrees = sampletime, 
+                                   randres = FALSE, 
+                                   vartime = vartime,
+                                   dateTreatment = "minMax",
+                                   timeData = processed_data$rangeCont, 
+                                   type = typedate, 
+                                   plot = FALSE)
+      
+      dated_trees <- append(dated_trees, tree_i_dated)
+    }
+    cat("  Datados", length(dated_trees) - last_dated_optimal, "árboles subóptimos\n")
+  }
+  
+  cat("\nTotal de árboles datados:", length(dated_trees), "\n")
+  
+  # ============================================================================
+  # PASO 2: ELIMINAR WILDCARDS (SI LOS HAY)
+  # ============================================================================
+  
+  if(length(wildcards) > 0 && !is.na(wildcards[1])) {
+    cat("\nEliminando wildcards:", paste(wildcards, collapse = ", "), "\n")
+    for(t in 1:length(dated_trees)) {
+      dated_trees[[t]] <- drop.tip(dated_trees[[t]], wildcards)
+    }
+  }
+  
+  # ============================================================================
+  # PASO 3: CREAR TIBBLES CON EDADES DE NODOS
+  # ============================================================================
+  
+  cat("\nCreando tibbles con edades de nodos...\n")
+  dated_trees_tibbled <- vector(mode = "list", length = length(dated_trees))
+  for (z in 1:length(dated_trees_tibbled)) {
+    dated_trees_tibbled[[z]] <- as_tibble(dated_trees[[z]])
+    dated_trees_tibbled[[z]][["nodeages"]] <- dateNodes(tree = dated_trees[[z]])
+    dated_trees_tibbled[[z]][["nodeages"]] <- round(dated_trees_tibbled[[z]][["nodeages"]], digits = 3)
+  }
+  
+  # ============================================================================
+  # PASO 4: CALCULAR CONSENSO (si hay múltiples árboles óptimos)
+  # ============================================================================
+  
+  if (n_optimal > 1) {
+    cat("\nCalculando consenso estricto de", n_optimal, "árboles óptimos...\n")
+    reference_tree <- consensus(optimal_trees_list, p = 1)
+  } else {
+    cat("\nUsando el único árbol óptimo como referencia...\n")
+    reference_tree <- optimal_trees_list[[1]]
+  }
+  
+  # Enraizar
+  cat("Enraizando con outgroup:", outgroup, "\n")
+  if (!(outgroup %in% reference_tree$tip.label)) {
+    warning(paste(outgroup, "no encontrado. Usando primer tip como outgroup"))
+    outgroup <- reference_tree$tip.label[1]
+  }
+  reference_tree <- root.phylo(reference_tree, outgroup = outgroup, resolve.root = TRUE)
+  
+  # Limpiar nombres
+  reference_tree$tip.label <- trimws(reference_tree$tip.label)
+  cat("Árbol de referencia:", length(reference_tree$tip.label), "tips\n")
+  
+  # ============================================================================
+  # PASO 5: DATAR EL ÁRBOL DE REFERENCIA
+  # ============================================================================
+  
+  cat("\nDatando árbol de referencia...\n")
+  dated_reference <- timePaleoPhy(tree = reference_tree,
+                                  ntrees = sampletime, 
+                                  randres = FALSE, 
+                                  vartime = vartime,
+                                  dateTreatment = "minMax",
+                                  timeData = processed_data$rangeCont, 
+                                  type = typedate, 
+                                  plot = FALSE)
+  
+  dated_reference_tibble <- as_tibble(dated_reference[[1]])
+  dated_reference_tibble[["nodeages"]] <- dateNodes(tree = dated_reference[[1]])
+  dated_reference_tibble[["nodeages"]] <- round(dated_reference_tibble[["nodeages"]], digits = 3)
+  
+  # ============================================================================
+  # PASO 6: MATCHEAR CON vectoreame
+  # ============================================================================
+  
+  cat("\nMatcheando nodos con vectoreame...\n")
+  final_mat <- NULL
+  
+  for (j in 1:length(dated_trees)) {
+    temporal_mat <- vectoreame(dated_multiphylo_list = dated_trees, 
+                               dated_multiphylo_tibble_list = dated_trees_tibbled,
+                               reference_phylo = reference_tree, 
+                               reference_tibble = dated_reference_tibble, 
+                               A = j)
+    final_mat <- cbind(final_mat, temporal_mat)
+    if(j %% 5 == 0) cat("  Procesados", j, "de", length(dated_trees), "árboles\n")
+  }
+  
+  # ============================================================================
+  # PASO 7: CALCULAR ESTADÍSTICAS
+  # ============================================================================
+  
+  # Medianas de branch lengths
+  branch_cols <- final_mat[, grepl("^branch\\.length\\..*$", colnames(final_mat)), drop = FALSE]
+  median_branch_lengths <- apply(branch_cols, 1, function(x) median(x, na.rm = TRUE))
+  
+  # Construir tibble final
+  tree_tibble <- cbind(dated_reference_tibble, final_mat)
+  tree_tibble <- tree_tibble[, !grepl("^node\\..*$", colnames(tree_tibble))]
+  tree_tibble <- tree_tibble[, !grepl("^branch\\.length\\..*$", colnames(tree_tibble))]
+  
+  # Estadísticas de edad
+  age_cols <- grep("^ages\\.", names(tree_tibble))
+  age_mat <- as.matrix(tree_tibble[, age_cols])
+  
+  tree_tibble$max_age <- apply(age_mat, 1, function(x) {
+    if (any(x > 0, na.rm = TRUE)) max(x[x > 0], na.rm = TRUE) else 0
+  })
+  tree_tibble$min_age <- apply(age_mat, 1, function(x) {
+    if (any(x > 0, na.rm = TRUE)) min(x[x > 0], na.rm = TRUE) else 0
+  })
+  tree_tibble$median_age <- apply(age_mat, 1, function(x) {
+    if (any(x > 0, na.rm = TRUE)) median(x[x > 0], na.rm = TRUE) else 0
+  })
+  tree_tibble$branch.length <- median_branch_lengths
+  
+  # ============================================================================
+  # PASO 8: PREPARAR OUTPUT
+  # ============================================================================
+  
+  main_tibble <- tree_tibble[, c("parent", "node", "label", "branch.length", 
+                                 "median_age", "min_age", "max_age")]
+  names(main_tibble) <- c("parent", "node", "label", "branch.length", 
+                          "median_age", "min_age", "max_age")
+  
+  # Eliminar nodos triviales
+  idx <- which(main_tibble$parent == main_tibble$node)
+  if (length(idx) > 0) main_tibble <- main_tibble[-idx, ]
+  
+  # Crear rangos
+  main_tibble$age_range <- lapply(1:nrow(main_tibble), function(x) 
+    c(main_tibble$min_age[x], main_tibble$max_age[x]))
+  
+  # Convertir a treedata
+  main_tree <- as.treedata(main_tibble)
+  main_tree@phylo$tip.label <- main_tibble$label[1:length(reference_tree$tip.label)]
+  main_tree@phylo$edge.length <- main_tibble$branch.length
+  main_tree@data$label <- NULL
+  main_tree@data$branch.length <- NULL
+  
+  cat("\n¡Proceso completado!\n")
+  cat("  - Árboles datados:", length(dated_trees), "\n")
+  cat("  - Tips:", length(reference_tree$tip.label), "\n")
+  
+  return(list(main_tree = main_tree,
+              dated_trees = dated_trees,
+              reference_tree = reference_tree,
+              fadlad = processed_data$rangeCont,
+              matching_matrix = final_mat,
+              n_optimal_trees = n_optimal))
+}
+
+##### Preliminar ####
+inferior_limit = (-150)
+# 1. Create the data frame for the rectangles
+rect_data <- data.frame(
+  xmin = c(-66, -33.9, -5.3),
+  xmax = c(-56, -23, -2.6),
+  ymin = -Inf,
+  ymax = Inf
+)
+
+breaks_vec <- c(inferior_limit,
+                -66,   -56, #Pleinsbachian-Toarcian, Toarcian-Aalenian (PTo-E and T-OAE events)
+                -33.9, -23,    #Opening of the Drake Passage and thermal isolation of Antarctica
+                -5.3,  -2.6)
+
+rgbfill <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
+my_alpha = 0.55
+
+#####
+input_A <- "eIW_dep_k5.tre"
+subopt <- "2026/subo_k5.tre"
+my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv")
+my_processed_data$annotated <- read.mrbayes("annot.tre")
+
+# Llamar a la función con processed_data
+resultado <- generate_dated_tree(
+  processed_data = my_processed_data,
+  wildcards = NA,  # Si no tienes wildcards para eliminar
+  typedate = "equal",  # o "mbl" dependiendo de lo que necesites
+  sampletime = 10,  # Número de árboles a generar por timePaleoPhy
+  vartime = 10,     # Varianza temporal
+  outgroup = "Prokennalestes_spp"
+)
+
+
+### plot
+main_tree <- resultado$main_tree
+
+main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
+main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
+main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
+
+# Excluir tips (quedarse solo con nodos internos)
+tree_data_filtered <- ggtree(main_tree)$data |> dplyr::filter(!isTip)
+tree_data_filtered$median_age <- as.integer(tree_data_filtered$median_age)
+
+# Start the plot with ggtree
+f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) +
+  theme_tree2() +
+  # Add the geom_rect layer first
+  geom_rect(data = rect_data, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+            fill = rgbfill, alpha = my_alpha, inherit.aes = FALSE) +
+  # Add the tree and other tree-related layers next
+  geom_tree(layout = "rectangular", size = 0.95)+
+  # median age
+  geom_text(data = subset(main_tree@extraInfo, !isTip & median_age > 0),
+            aes(x = branch, label = round(median_age, 1)),
+            size = 2.75, hjust = 1, vjust = 1.3, fontface = "italic")+
+  # support
+  geom_text(aes(x = branch, label = support), size = 2.75, hjust=1, vjust=-0.3)+
+  # Add all other geoms
+  # Pass the pre-filtered data frame directly to the data argument
+  geom_range(data = tree_data_filtered, range = 'age_range', colour = 'red', size = 1.25, alpha = 0.2,
+             position = position_nudge(x = -0.5)) +
+  geom_tiplab(size = 3.0, offset = 0.5, fontface = "italic") +
+  # Finally, add the coordinate and scale transformations
+  coord_geo(xlim = c(inferior_limit, Ntip(main_tree) + 1), ylim = c(0.5, Ntip(main_tree)), expand = TRUE,
+            dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T),
+            skip = c("Pliocene", "Pleistocene", "Holocene", "Quaternary"),
+            pos = list("top", "top", "top"), alpha = 1, height = unit(0.75, "line"),
+            size = "auto", fittext_args = list(size = 22), rot = 0, neg = TRUE) +
+  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
+                     expand = expansion(mult = c(0.009, 0.14))); f3_final <- revts(f3); f3_final
+
+
