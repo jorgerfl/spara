@@ -577,14 +577,19 @@ taxcode - UF_27881 ;
 
 taxname = ;
 
-p/;
+	force + [{Dasyuromorpha}] [{Metatheria}] ;
+	const = ; 
+	force ;
 
-run probor_searches.run 2;
-
-p/;
 
 p eIW_dep_k5.tre ;
-pi - ; xli ] ;
-subo 1x0; bb=fillonly ; sort ; tsave * suboptimal.tre ; save ; tsave /;  subo 0x0;
+sco ; 
+tpl ; 
+subo 1x0;
+bb=fillonly ;
+sort ; sco ; tsave * suboptimal.tre ; save 1.10 ; tsave /;  subo 0x0;
 
 procedure /;
+
+
+run probor_searches.run 2;

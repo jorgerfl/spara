@@ -1,3 +1,48 @@
+#0000. Load packages ####
+# install from CRAN if not installed
+install_if_missing <- function(pkg) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg, dependencies = TRUE)
+  }
+}
+
+# install from GitHub if not installed
+install_github_if_missing <- function(pkg, repo) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    if (!requireNamespace("remotes", quietly = TRUE)) {
+      install.packages("remotes")
+    }
+    remotes::install_github(repo)
+  }
+}
+
+# CRAN packages
+cran_packages <- c(
+  "phytools", "ape", "treeio", "TreeTools", "Claddis", "ggtree",
+  "tidytree", "tidyverse", "stringr", "ggplot2", "ggnewscale",
+  "deeptime", "dplyr", "castor", "paleotree", "svglite", "phangorn",
+  "tibble", "ggplotify", "tidyr", "plyr", "scales", "patchwork",
+  "zoo", "EvoPhylo", "png"
+)
+
+# Install CRAN packages if missing
+for (pkg in cran_packages) {
+  install_if_missing(pkg)
+}
+
+# GitHub-only packages
+# (dispRity is not on CRAN, must be installed from GitHub)
+install_github_if_missing("dispRity", "TGuillerme/dispRity")
+
+# Finally, load everything
+libs <- c(cran_packages, "dispRity")
+invisible(lapply(libs, library, character.only = TRUE))
+
+
+
+
+
+
 #####
 #Process data
 prepare_my_data <- function(optimal_tree_file, suboptimal_tree_file = NA, FAD_file = "FAD.csv", age_filter = 6) {
@@ -549,8 +594,8 @@ rgbfill <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha = 0.55
 
 #####
-input_A <- "eIW_dep_k5.tre"
-subopt <- "2026/subo_k5.tre"
+input_A <- "2026/eIW_dep_k5.tre"
+subopt <- "2026/suboptimal.tre"
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv")
 my_processed_data$annotated <- read.mrbayes("annot.tre")
 
@@ -560,48 +605,90 @@ resultado <- generate_dated_tree(
   wildcards = NA,  # Si no tienes wildcards para eliminar
   typedate = "equal",  # o "mbl" dependiendo de lo que necesites
   sampletime = 10,  # Número de árboles a generar por timePaleoPhy
-  vartime = 10,     # Varianza temporal
+  vartime = 3,     # Varianza temporal
   outgroup = "Prokennalestes_spp"
 )
 
 
-### plot
+### Main plot ####
 main_tree <- resultado$main_tree
+tib_annotated <- as_tibble(my_processed_data$annotated)  
 
 main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
 main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
 main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
 
-# Excluir tips (quedarse solo con nodos internos)
-tree_data_filtered <- ggtree(main_tree)$data |> dplyr::filter(!isTip)
-tree_data_filtered$median_age <- as.integer(tree_data_filtered$median_age)
+# Modificar los tip.labels del árbol
+main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
 
-# Start the plot with ggtree
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) +
-  theme_tree2() +
-  # Add the geom_rect layer first
+# Base plot
+f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) + theme_tree2()
+f3 <- revts(f3)
+
+# Extract transformed data (after revts)
+plot_data_transformed <- f3$data
+
+# Using these transformed data for plotting
+internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
+
+# Add layers
+f3 <- f3 +
   geom_rect(data = rect_data, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
             fill = rgbfill, alpha = my_alpha, inherit.aes = FALSE) +
-  # Add the tree and other tree-related layers next
-  geom_tree(layout = "rectangular", size = 0.95)+
-  # median age
-  geom_text(data = subset(main_tree@extraInfo, !isTip & median_age > 0),
-            aes(x = branch, label = round(median_age, 1)),
-            size = 2.75, hjust = 1, vjust = 1.3, fontface = "italic")+
-  # support
-  geom_text(aes(x = branch, label = support), size = 2.75, hjust=1, vjust=-0.3)+
-  # Add all other geoms
-  # Pass the pre-filtered data frame directly to the data argument
-  geom_range(data = tree_data_filtered, range = 'age_range', colour = 'red', size = 1.25, alpha = 0.2,
+  geom_tree(layout = "rectangular", size = 0.95, colour="#1E1D1D") +
+  geom_text(data = internal_data,
+            aes(x = x, label = round(median_age, 1)),
+            size = 2.75, hjust = 1, vjust = 1.3, fontface = "italic") +
+  geom_text(data = plot_data_transformed,
+            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
+  geom_range(data = internal_data, range = 'age_range', colour = 'red', size = 1.25, alpha = 0.2,
              position = position_nudge(x = -0.5)) +
-  geom_tiplab(size = 3.0, offset = 0.5, fontface = "italic") +
-  # Finally, add the coordinate and scale transformations
+  geom_tiplab(size = 3.0, offset = 0.5) +
   coord_geo(xlim = c(inferior_limit, Ntip(main_tree) + 1), ylim = c(0.5, Ntip(main_tree)), expand = TRUE,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T),
             skip = c("Pliocene", "Pleistocene", "Holocene", "Quaternary"),
             pos = list("top", "top", "top"), alpha = 1, height = unit(0.75, "line"),
             size = "auto", fittext_args = list(size = 22), rot = 0, neg = TRUE) +
   scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.14))); f3_final <- revts(f3); f3_final
+                     expand = expansion(mult = c(0.009, 0.14))) +
+  theme(axis.text.x = element_text(size = 10, angle = 45, hjust = 1))
 
+print(f3)
+ggsave(plot = f3, filename = paste("FigX_LTT_TreeA", ".svg", sep = ""), device = "svg", units = "cm", height = 25, width = 35)
+### LTT ####
 
+my_ltt <- ltt_and_clime(mytrees = resultado$dated_trees)
+
+#Data is in my_ltt$lttclime and my_ltt$clim_ribbon_data
+rescale_fun <- gmst_rescaler(my_ltt$lttclime, my_ltt$clim_ribbon_data)
+
+#Plot LTT and paleotemperature
+ltt_plot <- ggplot(my_ltt$lttclime, aes(x = time, y = value, color = variable)) +
+  geom_rect(data = rect_data, aes(xmin = - xmin, xmax = - xmax, ymin = ymin, ymax = ymax),
+            fill = rgbfill, alpha = my_alpha, inherit.aes = FALSE) +
+  geom_line(linewidth = 1) + 
+  geom_ribbon(data = my_ltt$clim_ribbon_data, aes(x = clim_time, ymin = GMST_05, ymax = GMST_95), 
+              fill = "#ffb09c", alpha = 0.45, inherit.aes = FALSE) +  # Adjust ribbon color
+  geom_ribbon(data = my_ltt$ltt_ribbon_data, aes(x = median.time, ymin = ltt.lower_95, ymax = ltt.upper_95), 
+              fill = "#6f7ab7", alpha = 0.45, inherit.aes = FALSE) +  # Adjust ribbon color
+  scale_color_manual(values = c("GMST_50" = "#ee2400",  # Red for GMST_50
+                                "GMST_05" = "#ffb09c",  # Light red for GMST_05
+                                "GMST_95" = "#ffb09c",  # Light red for GMST_95
+                                "median.ltt" = "blue"  # Green for MCMC LTT
+  )) + 
+  labs(x = "",
+       y = "LTT",
+       title = "") +
+  scale_y_continuous( sec.axis = sec_axis(~ rescale_fun(.), name = "GMST (°C)")) +
+  theme_minimal()+
+  theme(legend.position = "none",
+        plot.title = element_text(size = 10, hjust = 0.5),
+        axis.title.x = element_text(size = 10),
+        axis.title.y = element_text(size = 10),
+        axis.text.x = element_text(size = 10, angle = 45, hjust = 1),
+        axis.text.y = element_text(size = 10))+
+  scale_x_reverse(limits = c(120, 0),
+                  breaks = -breaks_vec)
+ltt_plot
+ggsave(plot = ltt_plot, filename = paste("FigX_LTT_TreeB", ".svg", sep = ""), device = "svg", units = "cm", height = 8, width = 15)
+###
