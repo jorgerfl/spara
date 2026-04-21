@@ -618,6 +618,13 @@ main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)
 main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
 main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
 
+# Encontrar MRCA
+Marsupialia <- findMRCA(main_tree@phylo, tips = c("Monodelphis_spp", "Dasyurus_spp"))
+Hathliacynidae <- findMRCA(main_tree@phylo, tips = c("Sallacyon_hoffstetteri", "MNHN_SAL_271"))
+Borhyaenidae <- findMRCA(main_tree@phylo, tips = c("Borhyaena_tuberata", "Arctodictis_munizi"))
+Thylacosmiliformes <- findMRCA(main_tree@phylo, tips = c("Thylacosmiliformes_gen._et_sp._nov.", "Patagosmilus_goini"))
+Proborhyaenidae <- findMRCA(main_tree@phylo, tips = c("Eomakhaira_molossus", "Paraborhyaena_boliviana"))
+
 # Modificar los tip.labels del árbol
 main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
 
@@ -635,15 +642,15 @@ internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_
 f3 <- f3 +
   geom_rect(data = rect_data, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
             fill = rgbfill, alpha = my_alpha, inherit.aes = FALSE) +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#1E1D1D") +
+  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
   geom_text(data = internal_data,
             aes(x = x, label = round(median_age, 1)),
             size = 2.75, hjust = 1, vjust = 1.3, fontface = "italic") +
   geom_text(data = plot_data_transformed,
             aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_range(data = internal_data, range = 'age_range', colour = 'red', size = 1.25, alpha = 0.2,
+  geom_range(data = internal_data, range = 'age_range', colour = 'red', size = 1.25, alpha = 0.15,
              position = position_nudge(x = -0.5)) +
-  geom_tiplab(size = 3.0, offset = 0.5) +
+  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
   coord_geo(xlim = c(inferior_limit, Ntip(main_tree) + 1), ylim = c(0.5, Ntip(main_tree)), expand = TRUE,
             dat = list("eras", "periods", "epochs"), abbrv = list(F, F, T),
             skip = c("Pliocene", "Pleistocene", "Holocene", "Quaternary"),
@@ -652,9 +659,52 @@ f3 <- f3 +
   scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
                      expand = expansion(mult = c(0.009, 0.14))) +
   theme(axis.text.x = element_text(size = 10, angle = 45, hjust = 1))
+ggsave(plot = f3, filename = paste("FigX_LTT_TreeA", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
 
-print(f3)
-ggsave(plot = f3, filename = paste("FigX_LTT_TreeA", ".svg", sep = ""), device = "svg", units = "cm", height = 25, width = 35)
+
+f4 <-  f3 +
+  geom_cladelab(node = Marsupialia,
+                label = "Marsupialia",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-23),
+                offset.text = 8,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-23),
+                offset.text = 9,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-23),
+                offset.text = 9,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-25),
+                offset.text = 12,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-23),
+                offset.text = 10,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2)
+  
+ggsave(plot = f4, filename = paste("FigX_LTT_TreeA_cladelab", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
 ### LTT ####
 
 my_ltt <- ltt_and_clime(mytrees = resultado$dated_trees)
@@ -690,5 +740,230 @@ ltt_plot <- ggplot(my_ltt$lttclime, aes(x = time, y = value, color = variable)) 
   scale_x_reverse(limits = c(120, 0),
                   breaks = -breaks_vec)
 ltt_plot
-ggsave(plot = ltt_plot, filename = paste("FigX_LTT_TreeB", ".svg", sep = ""), device = "svg", units = "cm", height = 8, width = 15)
+ggsave(plot = ltt_plot, filename = paste("LTT", ".pdf", sep = ""), device = "pdf", units = "cm", height = 8, width = 15)
 ###
+ 
+
+#PLOTTING OF TWO CONTINUOUS VARIABLES ###
+# Left tree (normal orientation) ####
+p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1, ladderize = T, right = T) + 
+  scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
+  #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
+  scale_x_continuous(breaks = seq(0, 125, by = 25),
+                     labels = function(x) 125 - x,
+                     limits = c(-1, 155)) +
+  theme_minimal() +
+  theme(legend.position = "left",
+        axis.line.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank())
+
+p1B <- p1 + geom_cladelab(node = Marsupialia,
+                          label = "Marsupialia",
+                          align = F,
+                          offset = (Ntip(main_tree@phylo)-50),
+                          offset.text = 13.5,
+                          #angle = -90,
+                          hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                          fontsize = 3, fontface=2) +
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2)
+###
+
+# Right tree (reversed orientation) ####
+p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1, ladderize = T, right = T) + 
+  scale_color_continuous(low = 'blue', high = 'red', name = "RGA") +
+  #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
+  scale_x_reverse(breaks = seq(0, 125, by = 25),
+                  labels = function(x) 125 - x,
+                  limits = c(155, -1)) +
+  theme_minimal() +
+  theme(axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        legend.position = "right")
+
+
+p2B <- p2 + geom_cladelab(node = Marsupialia,
+                          label = "Marsupialia",
+                          align = F,
+                          offset = (Ntip(main_tree@phylo)-50),
+                          offset.text = 13.5,
+                          #angle = -90,
+                          hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                          fontsize = 3, fontface=2) +
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3, fontface=2)
+
+
+#### Place them side by side ####
+p1B + p2B + plot_layout(widths = c(1, 1))
+ggsave(filename = "rgabm_ramasproporcionales.pdf", device = "pdf", width = 40, height = 25, units = "cm")
+
+
+#ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ###
+# Left tree (normal orientation) ####
+p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1, ladderize = T, right = T, branch.length = "none") + 
+  scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
+  theme(legend.position = "left",
+        axis.line.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank())
+
+p1B <- p1 + geom_cladelab(node = Marsupialia,
+                          label = "Marsupialia",
+                          align = F,
+                          offset = (Ntip(main_tree@phylo)-53),
+                          offset.text = -5,
+                          #angle = -90,
+                          hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                          fontsize = 3.25, fontface=2) +
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = -5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3.25, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = -5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3.25, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = -5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3.25, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = -5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 3.25, fontface=2)
+###
+
+# Right tree (reversed orientation) ####
+p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1, ladderize = T, right = T, branch.length = "none") + 
+  scale_color_continuous(low = 'blue', high = 'red', name = "RGA") +
+  #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
+  scale_x_reverse()+
+  theme(axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        legend.position = "right")
+
+
+p2B <- p2 + geom_cladelab(node = Marsupialia,
+                          label = "",
+                          align = F,
+                          offset = (Ntip(main_tree@phylo)-53),
+                          offset.text = 2.15,
+                          #angle = -90,
+                          hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                          fontsize = 2.75, fontface=2) +
+  geom_cladelab(node = Hathliacynidae,
+                label = "",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = 2,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 2.75, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = 1.75,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 2.75, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = 1.75,
+                #angle = 90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 2.75, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-53),
+                offset.text = 1.75,
+                #angle = 90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = 2.75, fontface=2)
+
+
+#### Place them side by side ####
+p1B + p2B + plot_layout(widths = c(1, 1))
+ggsave(filename = "rgabm_cladograma.pdf", device = "pdf", width = 35, height = 25, units = "cm")
+
