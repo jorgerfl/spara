@@ -45,7 +45,7 @@ invisible(lapply(libs, library, character.only = TRUE))
 
 # Functions #####
 #Process data
-prepare_my_data <- function(optimal_tree_file, suboptimal_tree_file = NA, FAD_file = "FAD.csv", age_filter = 6) {
+prepare_my_data <- function(optimal_tree_file, suboptimal_tree_file = NA, FAD_file = "FAD.csv", age_filter = 1) {
   
   # Load trees
   optimal_tree <- ReadTntTree(optimal_tree_file)
@@ -339,6 +339,7 @@ vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, refe
 generate_dated_tree <- function(processed_data = my_processed_data, 
                                 wildcards = NA, 
                                 typedate = "equal",
+                                date_treatment = "minMax",
                                 sampletime = 10,  
                                 vartime = 1,     
                                 outgroup = "Prokennalestes_spp") {
@@ -396,7 +397,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                  ntrees = sampletime, 
                                  randres = FALSE, 
                                  vartime = vartime,
-                                 dateTreatment = "minMax",
+                                 dateTreatment = date_treatment,
                                  timeData = processed_data$rangeCont, 
                                  type = "mbl", 
                                  plot = FALSE)
@@ -417,7 +418,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                    ntrees = sampletime, 
                                    randres = FALSE, 
                                    vartime = vartime,
-                                   dateTreatment = "minMax",
+                                   dateTreatment = date_treatment,
                                    timeData = processed_data$rangeCont, 
                                    type = typedate, 
                                    plot = FALSE)
@@ -485,7 +486,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                   ntrees = sampletime, 
                                   randres = FALSE, 
                                   vartime = vartime,
-                                  dateTreatment = "minMax",
+                                  dateTreatment = date_treatment,
                                   timeData = processed_data$rangeCont, 
                                   type = typedate, 
                                   plot = FALSE)
@@ -598,14 +599,15 @@ my_alpha = 0.55
 #date
 input_A <- "2026/eIW_dep_k5.tre"
 subopt <- "2026/suboptimal.tre"
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv")
+my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
 my_processed_data$annotated <- read.mrbayes("annot.tre")
 
 # Llamar a la función con processed_data
 resultado <- generate_dated_tree(
   processed_data = my_processed_data,
   wildcards = NA,  # Si no tienes wildcards para eliminar
-  typedate = "equal",  # o "mbl" dependiendo de lo que necesites
+  date_treatment = "minMax",
+  typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
   sampletime = 100,  # Número de árboles a generar por timePaleoPhy
   vartime = 1,     # Varianza temporal
   outgroup = "Prokennalestes_spp"
