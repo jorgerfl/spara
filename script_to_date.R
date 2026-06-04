@@ -606,8 +606,8 @@ resultado <- generate_dated_tree(
   processed_data = my_processed_data,
   wildcards = NA,  # Si no tienes wildcards para eliminar
   typedate = "equal",  # o "mbl" dependiendo de lo que necesites
-  sampletime = 10,  # Número de árboles a generar por timePaleoPhy
-  vartime = 3,     # Varianza temporal
+  sampletime = 100,  # Número de árboles a generar por timePaleoPhy
+  vartime = 1,     # Varianza temporal
   outgroup = "Prokennalestes_spp"
 )
 
