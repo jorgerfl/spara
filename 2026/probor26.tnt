@@ -568,19 +568,17 @@ xpi=;
 xpi (*0.5;
 xpi ({10} /5;
 
-xlinks [ ;
-
-
 hold 100/3000;
 
 taxcode - UF_27881 ;
 
 taxname = ;
 
-	force + [{Dasyuromorpha}] [{Metatheria}] ;
-	const = ; 
-	force ;
+force + [{Dasyuromorpha}] [{Metatheria}] ;
+const = ; 
+force ;
 
+procedure /;
 
 p eIW_dep_k5.tre ;
 sco ; 

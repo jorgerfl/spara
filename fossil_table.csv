@@ -20,11 +20,11 @@ Dromiciops_gliroides,0.0,0.0,?,?
 Dasyurus_spp,5.33,0.0,?,?
 Sminthopsis_crassicaudata,2.58,0.0,?,?
 Thylacinus_cynocephalus,2.58,0.0,?,?
-Pucadelphys_andinus,65.12,64.87,0.0506,806
-Allqokirus_australis,65.12,64.87,257,0.46
-Andinodelphys_cochabambensis,65.12,64.87,0.1094,678
-Mayulestes_ferox,65.12,64.87,397,568
-Patene_simpsoni,53,0,50,0
+Pucadelphys_andinus,65.12,64.87,0.0506,0.806
+Andinodelphys_cochabambensis,65.12,64.87,0.1094,0.678
+Mayulestes_ferox,65.12,64.87,0.397,0.568
+Allqokirus_australis,65.12,64.87,0.257,0.46
+Patene_simpsoni,53.00,50.00,1.35,?
 Hondadelphys_fieldsi,12.39,11.45,3.7,0.63
 Stylocynus_paranensis,6.92,5.17,31.05,0.61
 Sallacyon_hoffstetteri,29.4,25.82,2.8,?
@@ -49,6 +49,7 @@ Thylacosmilus_atrox,7.24,3.04,117.4,0.00
 Proborhyaena_gigantea,29.4,24.2,200.00,0.00
 Eomakhaira_molossus,33.00,32.00,9.9,?
 Thylacosmiliformes_gen._et_sp._nov.,13.46,11.81,5.57,0.58
-Anachlysictis_gracilis,13.46,11.81,17.00,0.00
+Anachlysictis_gracilis_,13.46,11.81,17.00,0.00
 Pampacynus_pascuali,56.00,47.8,8.41,0.29
-Arminiheringia_auceta,45.00,39.5,31.5,0.00
+Arminiheringia_auceta_,45.00,39.5,31.5,0.00
+

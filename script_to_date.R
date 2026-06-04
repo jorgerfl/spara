@@ -1,4 +1,4 @@
-#0000. Load packages ####
+##### Load packages ####
 # install from CRAN if not installed
 install_if_missing <- function(pkg) {
   if (!requireNamespace(pkg, quietly = TRUE)) {
@@ -43,7 +43,7 @@ invisible(lapply(libs, library, character.only = TRUE))
 
 
 
-#####
+# Functions #####
 #Process data
 prepare_my_data <- function(optimal_tree_file, suboptimal_tree_file = NA, FAD_file = "FAD.csv", age_filter = 6) {
   
@@ -575,7 +575,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
               n_optimal_trees = n_optimal))
 }
 
-##### Preliminar ####
+# Preliminary ####
 inferior_limit = (-150)
 # 1. Create the data frame for the rectangles
 rect_data <- data.frame(
@@ -593,7 +593,9 @@ breaks_vec <- c(inferior_limit,
 rgbfill <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha = 0.55
 
-#####
+# Date and Main plot ####
+
+#date
 input_A <- "2026/eIW_dep_k5.tre"
 subopt <- "2026/suboptimal.tre"
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv")
@@ -855,7 +857,7 @@ p2B <- p2 + geom_cladelab(node = Marsupialia,
                 fontsize = 3, fontface=2)
 
 
-#### Place them side by side ####
+# Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
 ggsave(filename = "rgabm_ramasproporcionales.pdf", device = "pdf", width = 40, height = 25, units = "cm")
 
@@ -963,7 +965,7 @@ p2B <- p2 + geom_cladelab(node = Marsupialia,
                 fontsize = 2.75, fontface=2)
 
 
-#### Place them side by side ####
+# Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
 ggsave(filename = "rgabm_cladograma.pdf", device = "pdf", width = 35, height = 25, units = "cm")
 
