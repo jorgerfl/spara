@@ -64,13 +64,13 @@ cname
 {3 RGA;
 ;
 
-nstates[ ;
+
 macfloat = ;
 macro = ; 
 macfloat 4 ;
 
 travtree + ;
-var : size counter observed_state ;
+var : size counter observed_state scored_max_rga scored_max_bm ;
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
@@ -78,7 +78,8 @@ proc eIW_dep_k5.tre;
 
 
 set size (nnodes[0]+1) ;
-
+set scored_max_bm 397 ;  /* from Mayulestes_ferox */
+set scored_max_rga 806 ; /* from Pucadelphys_andinus */
 
 var :
 visited_node anc_state[('size')]
@@ -104,7 +105,6 @@ travtree up terms 0 root visited_node
 		if('anc_state[visited_node]' > 'max_bm['visited_node']') set max_bm['visited_node'] 'anc_state[visited_node]' ; end
 
 		set mean_bm['visited_node'] += 'anc_state['visited_node']' ;
-		/* set mean_bm['visited_node'] +=  contscale[2 'anc_state['visited_node']'] ; */
 		
 		/*
 		set observed_state 'anc_state[visited_node]' ; contscale[2 'anc_state[visited_node]'] ;
@@ -112,12 +112,13 @@ travtree up terms 0 root visited_node
 		if('observed_state' < 'min_bm['visited_node']') set min_bm['visited_node'] 'observed_state' ; end
 		if('observed_state' > 'max_bm['visited_node']') set max_bm['visited_node'] 'observed_state' ; end
 
-		set mean_bm['visited_node'] += 'observed_state' ;
+		set mean_bm['visited_node'] += 'observed_state' ; 
 		*/
 	endrecs
 	
 
 	set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
+	set mean_bm['visited_node'] ( ( 'mean_bm['visited_node']' * 'scored_max_bm' ) / 65 ) ;
 
 endtrav
 
@@ -147,6 +148,7 @@ travtree up terms 0 root visited_node
 	endrecs
 
 	set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
+	set mean_rga['visited_node'] ( ( 'mean_rga['visited_node']' * 'scored_max_rga' ) / 65 ) ;
 
 endtrav
 

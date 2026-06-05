@@ -620,7 +620,7 @@ resultado <- generate_dated_tree(
 
 #resultado_var2.85_samp10 <- resultado
 #resultado_var2.9_samp70 <- resultado
-#resultado_var3_samp70 <- resultado
+resultado_var3_samp70 <- resultado
 
 ### Main plot ####
 main_tree <- resultado$main_tree
