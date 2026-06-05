@@ -612,12 +612,15 @@ resultado <- generate_dated_tree(
   wildcards = NA,  # Si no tienes wildcards para eliminar
   date_treatment = "minMax",
   typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
-  sampletime = 100,  # Número de árboles a generar por timePaleoPhy
+  sampletime = 70,  # Número de árboles a generar por timePaleoPhy
   vartime = 3,     # Varianza temporal
   add_terminal = F,
   outgroup = "Prokennalestes_spp"
 )
 
+#resultado_var2.85_samp10 <- resultado
+#resultado_var2.9_samp70 <- resultado
+#resultado_var3_samp70 <- resultado
 
 ### Main plot ####
 main_tree <- resultado$main_tree
@@ -811,7 +814,7 @@ p1B <- p1 + geom_cladelab(node = Marsupialia,
 
 # Right tree (reversed orientation) ####
 p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1, ladderize = T, right = T) + 
-  scale_color_continuous(low = 'blue', high = 'red', name = "RGA") +
+  scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
   #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
   scale_x_reverse(breaks = seq(0, 125, by = 25),
                   labels = function(x) 125 - x,
@@ -922,7 +925,7 @@ p1B <- p1 + geom_cladelab(node = Marsupialia,
 
 # Right tree (reversed orientation) ####
 p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1, ladderize = T, right = T, branch.length = "none") + 
-  scale_color_continuous(low = 'blue', high = 'red', name = "RGA") +
+  scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
   #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
   scale_x_reverse()+
   theme(axis.text.y = element_blank(),
