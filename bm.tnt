@@ -104,6 +104,7 @@ travtree up terms 0 root visited_node
 		if('anc_state[visited_node]' > 'max_bm['visited_node']') set max_bm['visited_node'] 'anc_state[visited_node]' ; end
 
 		set mean_bm['visited_node'] += 'anc_state['visited_node']' ;
+		/* set mean_bm['visited_node'] +=  contscale[2 'anc_state['visited_node']'] ; */
 		
 		/*
 		set observed_state 'anc_state[visited_node]' ; contscale[2 'anc_state[visited_node]'] ;
@@ -117,7 +118,6 @@ travtree up terms 0 root visited_node
 	
 
 	set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
- 	set mean_bm['visited_node'] contscale[2 'mean_bm['visited_node']'] ;
 
 endtrav
 
@@ -147,7 +147,6 @@ travtree up terms 0 root visited_node
 	endrecs
 
 	set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
-	set mean_bm['visited_node'] contscale[3 'mean_bm['visited_node']'] ;
 
 endtrav
 
