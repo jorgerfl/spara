@@ -206,5 +206,5 @@ loop =nodito 0 nnodes[0]
 	stop 
 ttag);
 taxna=;
-export < annot.tre;
+export < annotBB.tre;
 proc/; 
