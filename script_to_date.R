@@ -341,7 +341,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                 typedate = "equal",
                                 date_treatment = "minMax",
                                 sampletime = 10,  
-                                vartime = 1,     
+                                vartime = 1,
+                                add_terminal = F,     
                                 outgroup = "Prokennalestes_spp") {
   
   # ============================================================================
@@ -399,7 +400,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                  vartime = vartime,
                                  dateTreatment = date_treatment,
                                  timeData = processed_data$rangeCont, 
-                                 type = "mbl", 
+                                 type = typedate,
+                                 add.term = add_terminal,
                                  plot = FALSE)
     
     dated_trees <- append(dated_trees, tree_i_dated)
@@ -420,7 +422,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                    vartime = vartime,
                                    dateTreatment = date_treatment,
                                    timeData = processed_data$rangeCont, 
-                                   type = typedate, 
+                                   type = typedate,
+                                   add.term = add_terminal, 
                                    plot = FALSE)
       
       dated_trees <- append(dated_trees, tree_i_dated)
@@ -488,7 +491,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                   vartime = vartime,
                                   dateTreatment = date_treatment,
                                   timeData = processed_data$rangeCont, 
-                                  type = typedate, 
+                                  type = typedate,
+                                  add.term = add_terminal, 
                                   plot = FALSE)
   
   dated_reference_tibble <- as_tibble(dated_reference[[1]])
@@ -609,7 +613,8 @@ resultado <- generate_dated_tree(
   date_treatment = "minMax",
   typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
   sampletime = 100,  # Número de árboles a generar por timePaleoPhy
-  vartime = 1,     # Varianza temporal
+  vartime = 3,     # Varianza temporal
+  add_terminal = F,
   outgroup = "Prokennalestes_spp"
 )
 
