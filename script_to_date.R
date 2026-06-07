@@ -335,6 +335,88 @@ vectoreame <- function(dated_multiphylo_list, dated_multiphylo_tibble_list, refe
   return(output_matrix)
 }
 
+# Function to check if terminal taxa fall within their FAD-LAD ranges
+get_range_checker <- function(dating_result, my_processed_data) {
+  
+  # Get number of tips from the phylo object
+  n_tips <- dating_result[["main_tree"]]@phylo[["Nnode"]] + 1
+  
+  # Extract extraInfo
+  extra_info <- dating_result$main_tree@extraInfo
+  
+  # Get terminal labels and ages (first n_tips rows)
+  terminal_labels <- extra_info$label.y[1:n_tips]
+  terminal_ages <- extra_info$median_age[1:n_tips]
+  
+  # Get reference ranges
+  range_table <- my_processed_data[["rangeCont"]]
+  
+  # Initialize counter
+  range_checker <- 0
+  
+  # Create results data frame
+  results_df <- data.frame(
+    taxon = terminal_labels,
+    age = terminal_ages,
+    fad = NA_real_,
+    lad = NA_real_,
+    within_range = NA,
+    stringsAsFactors = FALSE
+  )
+  
+  cat("\n=== CHECKING TERMINAL TAXA ===\n")
+  cat(paste("Number of tips:", n_tips, "\n"))
+  cat(paste("Number of taxa in rangeCont:", nrow(range_table), "\n\n"))
+  
+  # Check each terminal taxon
+  for (i in 1:n_tips) {
+    current_taxon <- terminal_labels[i]
+    current_age <- terminal_ages[i]
+    
+    # Check if taxon exists in range table
+    if (current_taxon %in% rownames(range_table)) {
+      fad_value <- range_table[current_taxon, "fad"]
+      lad_value <- range_table[current_taxon, "lad"]
+      
+      results_df$fad[i] <- fad_value
+      results_df$lad[i] <- lad_value
+      results_df$within_range[i] <- (current_age >= lad_value & current_age <= fad_value)
+      
+      # Increment counter if within range
+      if (results_df$within_range[i]) {
+        range_checker <- range_checker + 1
+      }
+    } else {
+      cat(paste("Warning: Taxon not found in rangeCont:", current_taxon, "\n"))
+      results_df$within_range[i] <- NA
+    }
+  }
+  
+  # Print summary
+  cat("\n=== RANGE CHECK SUMMARY ===\n")
+  cat(paste("Total terminal taxa checked:", n_tips, "\n"))
+  cat(paste("Taxa within FAD-LAD range:", sum(results_df$within_range, na.rm = TRUE), "\n"))
+  cat(paste("Taxa outside FAD-LAD range:", sum(!results_df$within_range, na.rm = TRUE), "\n"))
+  cat(paste("Missing taxa in rangeCont:", sum(is.na(results_df$within_range)), "\n"))
+  cat(paste("\n>>> RANGE_CHECKER =", range_checker, "out of", n_tips, "<<<\n"))
+  
+  # Show taxa outside range if any
+  outside_taxa <- results_df[!results_df$within_range & !is.na(results_df$within_range), ]
+  if (nrow(outside_taxa) > 0) {
+    cat("\n=== TAXA OUTSIDE RANGE ===\n")
+    print(outside_taxa[, c("taxon", "age", "lad", "fad")])
+  }
+  
+  # Return results
+  return(list(
+    range_checker = range_checker,
+    n_tips = n_tips,
+    detailed_results = results_df,
+    outside_taxa = outside_taxa,
+    proportion = range_checker / n_tips
+  ))
+}
+
 # Function to date trees (it calls other functions)
 generate_dated_tree <- function(processed_data = my_processed_data, 
                                 wildcards = NA, 
@@ -580,6 +662,64 @@ generate_dated_tree <- function(processed_data = my_processed_data,
               n_optimal_trees = n_optimal))
 }
 
+# Iterative call to dating
+dated_tree_iterative <- function(my_processed_data, 
+                                 max_attempts = 10,
+                                 wildcards = NA,
+                                 date_treatment = "minMax",
+                                 typedate = "mbl",
+                                 sampletime = 70,
+                                 vartime = 3,
+                                 add_terminal = FALSE,
+                                 outgroup = "Prokennalestes_spp") {
+  
+  counter_checker <- 0
+  success <- FALSE
+  resultado <- NULL
+  check_result <- NULL
+  
+  repeat {
+    # 1. Call dating function
+    resultado <- generate_dated_tree(
+      processed_data = my_processed_data,
+      wildcards = wildcards,
+      date_treatment = date_treatment,
+      typedate = typedate,
+      sampletime = sampletime,
+      vartime = vartime,
+      add_terminal = add_terminal,
+      outgroup = outgroup
+    )
+    
+    # 2. Check terminals within FAD-LAD
+    check_result <- get_range_checker(resultado, my_processed_data)
+    
+    # 3. Update counter and check condition
+    if (check_result[["proportion"]] != 1) {
+      counter_checker <- counter_checker + 1
+      cat(paste("\nAttempt", counter_checker, "- Proportion:", 
+                round(check_result[["proportion"]] * 100, 2), "% - Failed\n"))
+    } else {
+      counter_checker <- 10  # Set to max to exit
+      success <- TRUE
+      cat("\n✓ SUCCESS! All taxa within ranges!\n")
+    }
+    
+    # Exit condition
+    if (counter_checker >= max_attempts) {
+      break
+    }
+  }
+  
+  # Return result
+  return(list(
+    success = success,
+    attempts_used = min(counter_checker, max_attempts),
+    resul_dating = resultado,
+    check_result = check_result
+  ))
+}
+
 # Preliminary ####
 inferior_limit = (-150)
 # 1. Create the data frame for the rectangles
@@ -618,12 +758,14 @@ resultado <- generate_dated_tree(
   outgroup = "Prokennalestes_spp"
 )
 
+resultado <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+
 #resultado_var2.85_samp10 <- resultado
 #resultado_var2.9_samp70 <- resultado
-resultado_var3_samp70 <- resultado
+#resultado_var3_samp70 <- resultado
 
 ### Main plot ####
-main_tree <- resultado$main_tree
+main_tree <- resultado$resul_dating$main_tree  #resultado$main_tree
 tib_annotated <- as_tibble(my_processed_data$annotated)  
 
 main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
@@ -715,11 +857,11 @@ f4 <-  f3 +
                 #angle = -90,
                 hjust=0.5, barcolour="#F0AB6D", barsize=1,
                 fontsize = 3, fontface=2)
-  
-ggsave(plot = f4, filename = paste("FigX_LTT_TreeA_cladelab", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
+f4  
+#ggsave(plot = f4, filename = paste("FigX_LTT_TreeA_cladelab", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
 ### LTT ####
 
-my_ltt <- ltt_and_clime(mytrees = resultado$dated_trees)
+my_ltt <- ltt_and_clime(mytrees = resultado$resul_dating$dated_trees)
 
 #Data is in my_ltt$lttclime and my_ltt$clim_ribbon_data
 rescale_fun <- gmst_rescaler(my_ltt$lttclime, my_ltt$clim_ribbon_data)
@@ -758,8 +900,9 @@ ggsave(plot = ltt_plot, filename = paste("LTT", ".pdf", sep = ""), device = "pdf
 
 #PLOTTING OF TWO CONTINUOUS VARIABLES ###
 # Left tree (normal orientation) ####
-p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1, ladderize = T, right = T) + 
-  scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
+p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1.5, ladderize = T, right = T) + 
+  #scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
+  scale_color_gradient2(low = 'blue', mid = 'orange', high = 'red', midpoint = 100, name = "Body mass") +
   #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
   scale_x_continuous(breaks = seq(0, 125, by = 25),
                      labels = function(x) 125 - x,
@@ -813,8 +956,9 @@ p1B <- p1 + geom_cladelab(node = Marsupialia,
 ###
 
 # Right tree (reversed orientation) ####
-p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1, ladderize = T, right = T) + 
-  scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
+p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1.5, ladderize = T, right = T) + 
+  #scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
+  scale_color_gradient2(low = 'red', mid = 'orange', high = 'blue', midpoint = 0.4, name = "RGA") +
   #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
   scale_x_reverse(breaks = seq(0, 125, by = 25),
                   labels = function(x) 125 - x,
