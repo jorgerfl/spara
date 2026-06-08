@@ -1258,3 +1258,20 @@ p2B <- p2 + geom_cladelab(node = Marsupialia,
 p1B + p2B + plot_layout(widths = c(1, 1))
 ggsave(filename = "rgabm_cladograma.pdf", device = "pdf", width = 35, height = 25, units = "cm")
 
+
+# RF heatmap ####
+RF_table <- read.csv("2026/Holoclemensia_unconst/comparison_RF.csv")
+
+# Crear heatmap
+ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
+  geom_tile(alpha=1) +
+  scale_fill_gradient2(low = "lightblue", high = "blue", 
+                       limits = c(0, 0.5)) +
+  labs(title = " ",
+       x = "",
+       y = "",
+       fill = "RF value") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        axis.text = element_text(size = 8))
+ggsave(filename = "sensitivity_plot.svg", device = "svg", width = 15, height = 10, units = "cm")

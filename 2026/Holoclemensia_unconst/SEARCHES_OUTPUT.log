@@ -34,17 +34,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            32,586,525     113.43093    done 
-in_parallel  1/0     return    1    5            32,785,220     113.43093    done 
-in_parallel  2/0     return    1    5            33,154,004     113.43093    done 
-in_parallel  3/0     return    1    5            33,479,604     113.43093    done 
-in_parallel  4/0     return    1    5            33,725,024     113.43093    done 
-in_parallel  5/0     return    1    5            33,140,918     113.43093    done 
-in_parallel  6/0     return    1    5            34,031,378     113.43093    done 
-in_parallel  7/0     return    1    5            33,713,308     113.43093    done 
-in_parallel  8/0     return    1    5            33,027,156     113.43093    done 
-in_parallel  9/0     return    1    5            33,175,331     113.43093    done 
-0:00:08       Totals:       10   50           332,818,468     113.43093         
+in_parallel  0/0     return    1   10            41,072,070     113.43093    done 
+in_parallel  1/0     return    1   10            41,056,574     113.43093    done 
+in_parallel  2/0     return    1   10            41,725,154     113.43093    done 
+in_parallel  3/0     return    1   10            41,761,707     113.43093    done 
+in_parallel  4/0     return    1   10            41,696,681     113.43093    done 
+in_parallel  5/0     return    1   10            41,090,475     113.43093    done 
+in_parallel  6/0     return    1   10            41,896,771     113.43093    done 
+in_parallel  7/0     return    1   10            42,579,834     113.43093    done 
+in_parallel  8/0     return    1   10            40,876,804     113.43093    done 
+in_parallel  9/0     return    1   10            41,256,548     113.43093    done 
+0:00:10       Totals:       10  100           415,012,618     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -234,6 +234,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--58|    ,-- Eomakhaira_molossus
                                                                                                `--54+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_nodep_k5.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k5.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -303,17 +307,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            33,322,369     113.43093    done 
-in_parallel  1/0     return    1    5            33,036,397     113.43093    done 
-in_parallel  2/0     return    1    5            32,247,861     113.43093    done 
-in_parallel  3/0     return    1    5            33,165,433     113.43093    done 
-in_parallel  4/0     return    1    5            33,891,538     113.43093    done 
-in_parallel  5/0     return    1    5            33,011,731     113.43093    done 
-in_parallel  6/0     return    1    5            33,859,374     113.43093    done 
-in_parallel  7/0     return    1    5            33,182,557     113.43093    done 
-in_parallel  8/0     return    1    5            32,867,472     113.43093    done 
-in_parallel  9/0     return    1    5            33,242,288     113.43093    done 
-0:00:08       Totals:       10   50           331,827,020     113.43093         
+in_parallel  0/0     return    1   10            41,456,508     113.43093    done 
+in_parallel  1/0     return    1   10            40,914,340     113.43093    done 
+in_parallel  2/0     return    1   10            40,488,899     113.43093    done 
+in_parallel  3/0     return    1   10            41,135,100     113.43093    done 
+in_parallel  4/0     return    1   10            42,809,524     113.43093    done 
+in_parallel  5/0     return    1   10            41,594,567     113.43093    done 
+in_parallel  6/0     return    1   10            42,379,069     113.43093    done 
+in_parallel  7/0     return    1   10            42,484,444     113.43093    done 
+in_parallel  8/0     return    1   10            41,078,761     113.43093    done 
+in_parallel  9/0     return    1   10            41,422,129     113.43093    done 
+0:00:10       Totals:       10  100           415,763,341     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -503,6 +507,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--58|    ,-- Eomakhaira_molossus
                                                                                                `--54+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_nodep_k10.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k10.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -572,17 +580,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            33,414,922     113.43093    done 
-in_parallel  1/0     return    1    5            33,343,974     113.43093    done 
-in_parallel  2/0     return    1    5            32,795,564     113.43093    done 
-in_parallel  3/0     return    1    5            33,836,321     113.43093    done 
-in_parallel  4/0     return    1    5            32,458,264     113.43093    done 
-in_parallel  5/0     return    1    5            32,963,664     113.43093    done 
-in_parallel  6/0     return    1    5            33,234,229     113.43093    done 
-in_parallel  7/0     return    1    5            33,649,306     113.43093    done 
-in_parallel  8/0     return    1    5            33,138,710     113.43093    done 
-in_parallel  9/0     return    1    5            33,182,177     113.43093    done 
-0:00:08       Totals:       10   50           332,017,131     113.43093         
+in_parallel  0/0     return    1   10            41,680,430     113.43093    done 
+in_parallel  1/0     return    1   10            41,432,863     113.43093    done 
+in_parallel  2/0     return    1   10            41,370,549     113.43093    done 
+in_parallel  3/0     return    1   10            42,473,305     113.43093    done 
+in_parallel  4/0     return    1   10            40,746,421     113.43093    done 
+in_parallel  5/0     return    1   10            40,969,941     113.43093    done 
+in_parallel  6/0     return    1   10            40,876,489     113.43093    done 
+in_parallel  7/0     return    1   10            41,940,450     113.43093    done 
+in_parallel  8/0     return    1   10            41,639,526     113.43093    done 
+in_parallel  9/0     return    1   10            41,482,932     113.43093    done 
+0:00:10       Totals:       10  100           414,612,906     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -772,6 +780,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--59|    ,-- Eomakhaira_molossus
                                                                                                `--55+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_nodep_k15.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k15.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -845,17 +857,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            34,246,848     113.43093    done 
-in_parallel  1/0     return    1    5            33,482,274     113.43093    done 
-in_parallel  2/0     return    1    5            33,482,312     113.43093    done 
-in_parallel  3/0     return    1    5            33,200,226     113.43093    done 
-in_parallel  4/0     return    1    5            32,664,567     113.43093    done 
-in_parallel  5/0     return    1    5            32,675,440     113.43093    done 
-in_parallel  6/0     return    1    5            33,403,003     113.43093    done 
-in_parallel  7/0     return    1    5            32,893,486     113.43093    done 
-in_parallel  8/0     return    1    5            32,966,592     113.43093    done 
-in_parallel  9/0     return    1    5            33,284,838     113.43093    done 
-0:00:08       Totals:       10   50           332,299,586     113.43093         
+in_parallel  0/0     return    1   10            41,711,995     113.43093    done 
+in_parallel  1/0     return    1   10            41,550,669     113.43093    done 
+in_parallel  2/0     return    1   10            41,440,084     113.43093    done 
+in_parallel  3/0     return    1   10            41,035,068     113.43093    done 
+in_parallel  4/0     return    1   10            40,991,225     113.43093    done 
+in_parallel  5/0     return    1   10            40,949,794     113.43093    done 
+in_parallel  6/0     return    1   10            41,722,233     113.43093    done 
+in_parallel  7/0     return    1   10            40,751,239     113.43093    done 
+in_parallel  8/0     return    1   10            40,822,958     113.43093    done 
+in_parallel  9/0     return    1   10            41,633,506     113.43093    done 
+0:00:10       Totals:       10  100           412,608,771     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1045,6 +1057,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--56+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_dep_k5.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k5.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1114,17 +1130,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            33,100,593     113.43093    done 
-in_parallel  1/0     return    1    5            33,364,863     113.43093    done 
-in_parallel  2/0     return    1    5            32,804,745     113.43093    done 
-in_parallel  3/0     return    1    5            33,587,763     113.43093    done 
-in_parallel  4/0     return    1    5            33,047,081     113.43093    done 
-in_parallel  5/0     return    1    5            33,883,520     113.43093    done 
-in_parallel  6/0     return    1    5            32,987,879     113.43093    done 
-in_parallel  7/0     return    1    5            33,264,108     113.43093    done 
-in_parallel  8/0     return    1    5            32,596,542     113.43093    done 
-in_parallel  9/0     return    1    5            32,889,652     113.43093    done 
-0:00:08       Totals:       10   50           331,526,746     113.43093         
+in_parallel  0/0     return    1   10            41,475,205     113.43093    done 
+in_parallel  1/0     return    1   10            41,130,023     113.43093    done 
+in_parallel  2/0     return    1   10            40,777,001     113.43093    done 
+in_parallel  3/0     return    1   10            41,400,497     113.43093    done 
+in_parallel  4/0     return    1   10            41,646,470     113.43093    done 
+in_parallel  5/0     return    1   10            41,895,633     113.43093    done 
+in_parallel  6/0     return    1   10            40,900,271     113.43093    done 
+in_parallel  7/0     return    1   10            41,229,093     113.43093    done 
+in_parallel  8/0     return    1   10            40,288,908     113.43093    done 
+in_parallel  9/0     return    1   10            40,964,548     113.43093    done 
+0:00:09       Totals:       10  100           411,707,649     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1314,6 +1330,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--56+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_dep_k10.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k10.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1383,17 +1403,17 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1    5            32,729,561     113.43093    done 
-in_parallel  1/0     return    1    5            32,719,960     113.43093    done 
-in_parallel  2/0     return    1    5            32,857,373     113.43093    done 
-in_parallel  3/0     return    1    5            32,159,641     113.43093    done 
-in_parallel  4/0     return    1    5            32,571,444     113.43093    done 
-in_parallel  5/0     return    1    5            32,634,705     113.43093    done 
-in_parallel  6/0     return    1    5            33,389,543     113.43093    done 
-in_parallel  7/0     return    1    5            33,285,254     113.43093    done 
-in_parallel  8/0     return    1    5            32,304,126     113.43093    done 
-in_parallel  9/0     return    1    5            32,937,516     113.43093    done 
-0:00:08       Totals:       10   50           327,589,123     113.43093         
+in_parallel  0/0     return    1   10            40,799,790     113.43093    done 
+in_parallel  1/0     return    1   10            40,259,389     113.43093    done 
+in_parallel  2/0     return    1   10            41,338,609     113.43093    done 
+in_parallel  3/0     return    1   10            39,636,739     113.43093    done 
+in_parallel  4/0     return    1   10            41,541,258     113.43093    done 
+in_parallel  5/0     return    1   10            41,532,725     113.43093    done 
+in_parallel  6/0     return    1   10            41,584,925     113.43093    done 
+in_parallel  7/0     return    1   10            41,359,418     113.43093    done 
+in_parallel  8/0     return    1   10            40,441,910     113.43093    done 
+in_parallel  9/0     return    1   10            41,058,793     113.43093    done 
+0:00:10       Totals:       10  100           409,553,556     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1583,6 +1603,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--55+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
+ 
+WARNING: 
+File "resampling_eIW_dep_k15.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k15.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1655,7 +1679,7 @@ Any existing links are inactive
 Random seed is 1078683977 
 0 trees in memory 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
-30    FUSE       4           ------      ------       0:00:16    396,404,565   
+30    FUSE       4           ------      1489         0:00:16    396,404,565   
 Completed search.
 Total rearrangements examined: 396,404,565. 
 Constraints enforced during search. 
@@ -1800,6 +1824,10 @@ Majority rule tree (from 100 trees, cut 50)
                                                        `--53+-- Proborhyaena_gigantea
                                                             |-- Paraborhyaena_boliviana
                                                             `-- Callistoe_vincei
+ 
+WARNING: 
+File "resampling_EW_nodep.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_EW_nodep.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1865,13 +1893,18 @@ Random seed is 50482107
 0 trees in memory 
 Time-out for searches is 0:45:00 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
-10    FUSE       4           ------      1522         0:18:40    30,870,316    
-Completed search.
-Total rearrangements examined: 30,870,316. 
+ 
+ 
+Interrupting search (time is out!)
+ 
+3     SECT       3           ------      1522         0:45:00    72,439,853    
+ 
+Search was interrupted... 
+Total rearrangements examined: 72,439,853. 
 Constraints enforced during search. 
-No target score defined.  Best score hit 10 times.
-Best score: 1522.  13 trees retained. 
-Start swapping from 13 trees (score 1522)... 
+No target score defined.  Best score hit 2 times.
+Best score: 1522.  17 trees retained. 
+Start swapping from 17 trees (score 1522)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR       47 of 48     ------      1522         0:00:57    2,567,856     
 Completed TBR branch-swapping.

@@ -1,0 +1,49 @@
+macro - ;
+macro = ; 
+lquote = ; lquote[;
+
+var :
+distance
+counter
+;
+
+/* Open the tree files - customise as needed */
+cd Holoclemensia_unconst;
+k0 ; hold 1500; tgroup - . ; tgroup auto;
+proc eIW_dep_k5.tre ; /*tgroup 0*/
+proc eIW_dep_k10.tre ;
+proc eIW_dep_k15.tre ;
+proc eIW_nodep_k5.tre ;
+proc eIW_nodep_k10.tre ;
+proc eIW_nodep_k15.tre ;
+proc EW_dep.tre;
+proc EW_nodep.tre; /*tgroup 7*/
+
+silent = all ;
+log comparison_RF.csv;
+quote :X Y RF&10;
+loop =tree_group_A 0 6
+	loop =tree_group_B 0 6
+			loop =a 0 ntrees 
+				if(isintgroup[#tree_group_A #a])
+					set counter 0 ; set distance 0 ;				
+					loop =b 0 ntrees
+						if(isintgroup[#tree_group_B #b])
+							set counter ++ ;
+							set distance += rrfdistp #a/#b ;
+						end
+					stop
+				end
+			stop
+			if('counter')
+				set distance 'distance'/'counter';
+				quote :$tgroup #tree_group_A  $tgroup #tree_group_B  '/.2distance'&10;
+			end
+	stop
+stop
+log /;
+silent - all ;
+
+
+cd ..;
+proc/;
