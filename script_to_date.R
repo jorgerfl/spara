@@ -895,10 +895,25 @@ ltt_plot <- ggplot(my_ltt$lttclime, aes(x = time, y = value, color = variable)) 
                   breaks = -breaks_vec)
 ltt_plot
 ggsave(plot = ltt_plot, filename = paste("LTT", ".pdf", sep = ""), device = "pdf", units = "cm", height = 8, width = 15)
-###
+
  
 
-#PLOTTING OF TWO CONTINUOUS VARIABLES ###
+#PLOTTING OF TWO CONTINUOUS VARIABLES ####
+# Minor (optional) pre-processing for aesthetics ####
+#check nodes
+# ggtree(main_tree, ladderize = TRUE, right = TRUE) +
+#   geom_tiplab() +
+#   geom_text(aes(x = branch, label = node))
+
+#find nodes that have mapped data 
+mapped_nodes <- Descendants(main_tree@phylo, node = (getMRCA(main_tree@phylo, tip = c(23, 49))), type = "all")
+mapped_nodes <- append(mapped_nodes, getMRCA(main_tree@phylo, tip = c(23, 49)), after = length(mapped_nodes))
+for (i in 1:length(main_tree@extraInfo$median_age)) {
+  if(!(i %in% mapped_nodes)){
+    main_tree@extraInfo$mean_bm[i] <- NA
+    main_tree@extraInfo$mean_rga[i] <- NA
+  }
+}
 # Left tree (normal orientation) ####
 p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1.5, ladderize = T, right = T) + 
   #scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
@@ -1017,6 +1032,126 @@ ggsave(filename = "rgabm_ramasproporcionales.pdf", device = "pdf", width = 40, h
 
 
 #ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ###
+
+# Alternative: prune non-mapped nodes ####
+#check nodes
+# ggtree(main_tree, ladderize = TRUE, right = TRUE) +
+#   geom_tiplab() +
+#   geom_text(aes(x = branch, label = node))
+
+#find nodes that have mapped data 
+mapped_nodes <- Descendants(main_tree@phylo, node = (getMRCA(main_tree@phylo, tip = c(23, 49))), type = "all")
+mapped_nodes <- append(mapped_nodes, getMRCA(main_tree@phylo, tip = c(23, 49)), after = length(mapped_nodes))
+pruned_mapped <- tidytree::keep.tip(main_tree, mapped_nodes)
+Hathliacynidae <- findMRCA(pruned_mapped@phylo, tips = c("Sallacyon hoffstetteri", "MNHN SAL 271"))
+Borhyaenidae <- findMRCA(pruned_mapped@phylo, tips = c("Borhyaena tuberata", "Arctodictis munizi"))
+Thylacosmiliformes <- findMRCA(pruned_mapped@phylo, tips = c("Thylacosmiliformes gen. et sp. nov.", "Patagosmilus goini"))
+Proborhyaenidae <- findMRCA(pruned_mapped@phylo, tips = c("Eomakhaira molossus", "Paraborhyaena boliviana"))
+textsize <- 3.75
+
+# Left tree (normal orientation) ####
+p1 <- ggtree(pruned_mapped, aes(color = mean_bm), size = 1.75, ladderize = T, right = T) + 
+  #scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
+  scale_color_gradient2(low = 'blue', mid = 'orange', high = 'red', midpoint = 100, name = "Body mass") +
+  #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
+  scale_x_continuous(breaks = seq(0, max(pruned_mapped@extraInfo$median_age), by = 10),
+                     labels = function(x) round(max(pruned_mapped@extraInfo$median_age) - x, 0),
+                     limits = c(-1, (max(pruned_mapped@extraInfo$median_age)+25))) +
+  theme_minimal() +
+  theme(legend.position = "left",
+        axis.line.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank())
+
+p1B <- p1 + 
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2)
+###
+
+# Right tree (reversed orientation) ####
+p2 <- ggtree(pruned_mapped, aes(color = mean_rga), size = 1.75, ladderize = T, right = T) + 
+  #scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
+  scale_color_gradient2(low = 'red', mid = 'orange', high = 'blue', midpoint = 0.4, name = "RGA") +
+  #geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
+  scale_x_reverse(breaks = seq(0, max(pruned_mapped@extraInfo$median_age), by = 10),
+                  labels = function(x) round(max(pruned_mapped@extraInfo$median_age) - x, 0),
+                  limits = c((max(pruned_mapped@extraInfo$median_age) + 25), -1)) +
+  theme_minimal() +
+  theme(axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        legend.position = "right")
+
+
+p2B <- p2 + 
+  geom_cladelab(node = Hathliacynidae,
+                label = "Hathliacynidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Borhyaenidae,
+                label = "Borhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Thylacosmiliformes,
+                label = "Thylacosmiliformes",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2) +
+  geom_cladelab(node = Proborhyaenidae,
+                label = "Proborhyaenidae",
+                align = F,
+                offset = (Ntip(main_tree@phylo)-50),
+                offset.text = 13.5,
+                #angle = -90,
+                hjust=0.5, barcolour="#F0AB6D", barsize=1,
+                fontsize = textsize, fontface=2)
+
+
+# Place them side by side ####
+p1B + p2B + plot_layout(widths = c(1, 1))
+ggsave(filename = "rgabm_ramasproporcionales_onlyformapped.pdf", device = "pdf", width = 40, height = 25, units = "cm")
+
+
 # Left tree (normal orientation) ####
 p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1, ladderize = T, right = T, branch.length = "none") + 
   scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
