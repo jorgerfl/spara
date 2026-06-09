@@ -1266,7 +1266,7 @@ RF_table <- read.csv("2026/Holoclemensia_unconst/comparison_RF.csv")
 ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
   geom_tile(alpha=1) +
   scale_fill_gradient2(low = "lightblue", high = "blue", 
-                       limits = c(0, 0.5)) +
+                       limits = c(0, .5)) +
   labs(title = " ",
        x = "",
        y = "",

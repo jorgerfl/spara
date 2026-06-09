@@ -6,6 +6,7 @@ eIW_dep_k5, eIW_nodep_k5, 0.00
 eIW_dep_k5, eIW_nodep_k10, 0.00
 eIW_dep_k5, eIW_nodep_k15, 0.00
 eIW_dep_k5, EW_dep, 0.43
+eIW_dep_k5, EW_nodep, 0.44
 eIW_dep_k10, eIW_dep_k5, 0.00
 eIW_dep_k10, eIW_dep_k10, 0.00
 eIW_dep_k10, eIW_dep_k15, 0.00
@@ -13,6 +14,7 @@ eIW_dep_k10, eIW_nodep_k5, 0.00
 eIW_dep_k10, eIW_nodep_k10, 0.00
 eIW_dep_k10, eIW_nodep_k15, 0.00
 eIW_dep_k10, EW_dep, 0.43
+eIW_dep_k10, EW_nodep, 0.44
 eIW_dep_k15, eIW_dep_k5, 0.00
 eIW_dep_k15, eIW_dep_k10, 0.00
 eIW_dep_k15, eIW_dep_k15, 0.00
@@ -20,6 +22,7 @@ eIW_dep_k15, eIW_nodep_k5, 0.00
 eIW_dep_k15, eIW_nodep_k10, 0.00
 eIW_dep_k15, eIW_nodep_k15, 0.00
 eIW_dep_k15, EW_dep, 0.43
+eIW_dep_k15, EW_nodep, 0.44
 eIW_nodep_k5, eIW_dep_k5, 0.00
 eIW_nodep_k5, eIW_dep_k10, 0.00
 eIW_nodep_k5, eIW_dep_k15, 0.00
@@ -27,6 +30,7 @@ eIW_nodep_k5, eIW_nodep_k5, 0.00
 eIW_nodep_k5, eIW_nodep_k10, 0.00
 eIW_nodep_k5, eIW_nodep_k15, 0.00
 eIW_nodep_k5, EW_dep, 0.43
+eIW_nodep_k5, EW_nodep, 0.44
 eIW_nodep_k10, eIW_dep_k5, 0.00
 eIW_nodep_k10, eIW_dep_k10, 0.00
 eIW_nodep_k10, eIW_dep_k15, 0.00
@@ -34,6 +38,7 @@ eIW_nodep_k10, eIW_nodep_k5, 0.00
 eIW_nodep_k10, eIW_nodep_k10, 0.00
 eIW_nodep_k10, eIW_nodep_k15, 0.00
 eIW_nodep_k10, EW_dep, 0.43
+eIW_nodep_k10, EW_nodep, 0.44
 eIW_nodep_k15, eIW_dep_k5, 0.00
 eIW_nodep_k15, eIW_dep_k10, 0.00
 eIW_nodep_k15, eIW_dep_k15, 0.00
@@ -41,10 +46,20 @@ eIW_nodep_k15, eIW_nodep_k5, 0.00
 eIW_nodep_k15, eIW_nodep_k10, 0.00
 eIW_nodep_k15, eIW_nodep_k15, 0.00
 eIW_nodep_k15, EW_dep, 0.43
+eIW_nodep_k15, EW_nodep, 0.44
 EW_dep, eIW_dep_k5, 0.45
 EW_dep, eIW_dep_k10, 0.45
 EW_dep, eIW_dep_k15, 0.45
 EW_dep, eIW_nodep_k5, 0.45
 EW_dep, eIW_nodep_k10, 0.45
 EW_dep, eIW_nodep_k15, 0.45
-EW_dep, EW_dep, 0.07
+EW_dep, EW_dep, 0.08
+EW_dep, EW_nodep, 0.12
+EW_nodep, eIW_dep_k5, 0.43
+EW_nodep, eIW_dep_k10, 0.43
+EW_nodep, eIW_dep_k15, 0.43
+EW_nodep, eIW_nodep_k5, 0.43
+EW_nodep, eIW_nodep_k10, 0.43
+EW_nodep, eIW_nodep_k15, 0.43
+EW_nodep, EW_dep, 0.09
+EW_nodep, EW_nodep, 0.09

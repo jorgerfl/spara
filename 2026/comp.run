@@ -22,8 +22,8 @@ proc EW_nodep.tre; /*tgroup 7*/
 silent = all ;
 log comparison_RF.csv;
 quote :X Y RF&10;
-loop =tree_group_A 0 6
-	loop =tree_group_B 0 6
+loop =tree_group_A 0 7
+	loop =tree_group_B 0 7
 			loop =a 0 ntrees 
 				if(isintgroup[#tree_group_A #a])
 					set counter 0 ; set distance 0 ;				

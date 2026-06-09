@@ -27,29 +27,13 @@ Any existing links are inactive
 ======== Dependencies deactivated ======== 
 0 trees in memory 
 Random seed is 1804289383 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            41,072,070     113.43093    done 
-in_parallel  1/0     return    1   10            41,056,574     113.43093    done 
-in_parallel  2/0     return    1   10            41,725,154     113.43093    done 
-in_parallel  3/0     return    1   10            41,761,707     113.43093    done 
-in_parallel  4/0     return    1   10            41,696,681     113.43093    done 
-in_parallel  5/0     return    1   10            41,090,475     113.43093    done 
-in_parallel  6/0     return    1   10            41,896,771     113.43093    done 
-in_parallel  7/0     return    1   10            42,579,834     113.43093    done 
-in_parallel  8/0     return    1   10            40,876,804     113.43093    done 
-in_parallel  9/0     return    1   10            41,256,548     113.43093    done 
-0:00:10       Totals:       10  100           415,012,618     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       3           ------      ------       0:00:08    55,282,364    
+Completed search.
+Total rearrangements examined: 55,282,364. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -234,10 +218,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--58|    ,-- Eomakhaira_molossus
                                                                                                `--54+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_nodep_k5.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k5.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -300,29 +280,13 @@ Existing tree-tags will be erased
  
 0 trees in memory 
 Random seed is 1362961854 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            41,456,508     113.43093    done 
-in_parallel  1/0     return    1   10            40,914,340     113.43093    done 
-in_parallel  2/0     return    1   10            40,488,899     113.43093    done 
-in_parallel  3/0     return    1   10            41,135,100     113.43093    done 
-in_parallel  4/0     return    1   10            42,809,524     113.43093    done 
-in_parallel  5/0     return    1   10            41,594,567     113.43093    done 
-in_parallel  6/0     return    1   10            42,379,069     113.43093    done 
-in_parallel  7/0     return    1   10            42,484,444     113.43093    done 
-in_parallel  8/0     return    1   10            41,078,761     113.43093    done 
-in_parallel  9/0     return    1   10            41,422,129     113.43093    done 
-0:00:10       Totals:       10  100           415,763,341     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       4           ------      ------       0:00:01    12,112,351    
+Completed search.
+Total rearrangements examined: 12,112,351. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -507,10 +471,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--58|    ,-- Eomakhaira_molossus
                                                                                                `--54+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_nodep_k10.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k10.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -573,29 +533,13 @@ Existing tree-tags will be erased
  
 0 trees in memory 
 Random seed is 186913487 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            41,680,430     113.43093    done 
-in_parallel  1/0     return    1   10            41,432,863     113.43093    done 
-in_parallel  2/0     return    1   10            41,370,549     113.43093    done 
-in_parallel  3/0     return    1   10            42,473,305     113.43093    done 
-in_parallel  4/0     return    1   10            40,746,421     113.43093    done 
-in_parallel  5/0     return    1   10            40,969,941     113.43093    done 
-in_parallel  6/0     return    1   10            40,876,489     113.43093    done 
-in_parallel  7/0     return    1   10            41,940,450     113.43093    done 
-in_parallel  8/0     return    1   10            41,639,526     113.43093    done 
-in_parallel  9/0     return    1   10            41,482,932     113.43093    done 
-0:00:10       Totals:       10  100           414,612,906     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       3           ------      ------       0:00:01    11,084,048    
+Completed search.
+Total rearrangements examined: 11,084,048. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -780,10 +724,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--59|    ,-- Eomakhaira_molossus
                                                                                                `--55+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_nodep_k15.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k15.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -850,29 +790,13 @@ Any existing links are inactive
 ========= Dependencies activated ========= 
 0 trees in memory 
 Random seed is 84005986 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            41,711,995     113.43093    done 
-in_parallel  1/0     return    1   10            41,550,669     113.43093    done 
-in_parallel  2/0     return    1   10            41,440,084     113.43093    done 
-in_parallel  3/0     return    1   10            41,035,068     113.43093    done 
-in_parallel  4/0     return    1   10            40,991,225     113.43093    done 
-in_parallel  5/0     return    1   10            40,949,794     113.43093    done 
-in_parallel  6/0     return    1   10            41,722,233     113.43093    done 
-in_parallel  7/0     return    1   10            40,751,239     113.43093    done 
-in_parallel  8/0     return    1   10            40,822,958     113.43093    done 
-in_parallel  9/0     return    1   10            41,633,506     113.43093    done 
-0:00:10       Totals:       10  100           412,608,771     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       4           ------      ------       0:00:01    11,357,854    
+Completed search.
+Total rearrangements examined: 11,357,854. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -1057,10 +981,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--56+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_dep_k5.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_dep_k5.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1123,29 +1043,13 @@ Existing tree-tags will be erased
  
 0 trees in memory 
 Random seed is 32383350 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            41,475,205     113.43093    done 
-in_parallel  1/0     return    1   10            41,130,023     113.43093    done 
-in_parallel  2/0     return    1   10            40,777,001     113.43093    done 
-in_parallel  3/0     return    1   10            41,400,497     113.43093    done 
-in_parallel  4/0     return    1   10            41,646,470     113.43093    done 
-in_parallel  5/0     return    1   10            41,895,633     113.43093    done 
-in_parallel  6/0     return    1   10            40,900,271     113.43093    done 
-in_parallel  7/0     return    1   10            41,229,093     113.43093    done 
-in_parallel  8/0     return    1   10            40,288,908     113.43093    done 
-in_parallel  9/0     return    1   10            40,964,548     113.43093    done 
-0:00:09       Totals:       10  100           411,707,649     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       3           ------      ------       0:00:01    12,392,066    
+Completed search.
+Total rearrangements examined: 12,392,066. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -1330,10 +1234,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--56+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_dep_k10.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_dep_k10.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1396,29 +1296,13 @@ Existing tree-tags will be erased
  
 0 trees in memory 
 Random seed is 240508979 
-Time-out for searches is 0:15:00 
-P-TNT: timeout is 900 secs. 
-P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
-P-TNT: Spawned job in_parallel (10 tasks) 
-P-TNT: wait: all jobs monitored finished running 
- 
-Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return    1   10            40,799,790     113.43093    done 
-in_parallel  1/0     return    1   10            40,259,389     113.43093    done 
-in_parallel  2/0     return    1   10            41,338,609     113.43093    done 
-in_parallel  3/0     return    1   10            39,636,739     113.43093    done 
-in_parallel  4/0     return    1   10            41,541,258     113.43093    done 
-in_parallel  5/0     return    1   10            41,532,725     113.43093    done 
-in_parallel  6/0     return    1   10            41,584,925     113.43093    done 
-in_parallel  7/0     return    1   10            41,359,418     113.43093    done 
-in_parallel  8/0     return    1   10            40,441,910     113.43093    done 
-in_parallel  9/0     return    1   10            41,058,793     113.43093    done 
-0:00:10       Totals:       10  100           409,553,556     113.43093         
-Getting results from in_parallel 
-Got results from in_parallel (10 slave tasks) 
-P-TNT: exitting parallel mode... 
-1 trees retained 
-1 trees retained (score 113.430925) 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+10    FUSE       4           ------      ------       0:00:02    10,679,853    
+Completed search.
+Total rearrangements examined: 10,679,853. 
+Constraints enforced during search. 
+No target score defined.  Best score hit 10 times.
+Best score: 113.43093.  1 trees retained. 
 Start swapping from 1 trees (score 113.43093)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR        0 of 1      ------      113.43093    0:00:00    53,631        
@@ -1603,10 +1487,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                                                           `--60|    ,-- Eomakhaira_molossus
                                                                                                `--55+-- Proborhyaena_gigantea
                                                                                                     `-- Paraborhyaena_boliviana
- 
-WARNING: 
-File "resampling_eIW_dep_k15.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_eIW_dep_k15.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1679,13 +1559,13 @@ Any existing links are inactive
 Random seed is 1078683977 
 0 trees in memory 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
-30    FUSE       4           ------      1489         0:00:16    396,404,565   
+30    FUSE       4           ------      ------       0:00:07    168,843,458   
 Completed search.
-Total rearrangements examined: 396,404,565. 
+Total rearrangements examined: 168,843,458. 
 Constraints enforced during search. 
 No target score defined.  Best score hit 30 times.
-Best score: 1489.  63 trees retained. 
-Start swapping from 63 trees (score 1489)... 
+Best score: 1489.  44 trees retained. 
+Start swapping from 44 trees (score 1489)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
 ---   TBR       63 of 64     ------      1489         0:00:00    3,422,272     
 Completed TBR branch-swapping.
@@ -1824,10 +1704,6 @@ Majority rule tree (from 100 trees, cut 50)
                                                        `--53+-- Proborhyaena_gigantea
                                                             |-- Paraborhyaena_boliviana
                                                             `-- Callistoe_vincei
- 
-WARNING: 
-File "resampling_EW_nodep.tre" already exists.  It will be overwritten. 
- 
 Saved trees (Nexus format) to file resampling_EW_nodep.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -1897,10 +1773,10 @@ Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
  
 Interrupting search (time is out!)
  
-3     SECT       3           ------      1522         0:45:00    72,439,853    
+3     SECT       5           ------      1522         0:45:00    73,144,279    
  
 Search was interrupted... 
-Total rearrangements examined: 72,439,853. 
+Total rearrangements examined: 73,144,279. 
 Constraints enforced during search. 
 No target score defined.  Best score hit 2 times.
 Best score: 1522.  17 trees retained. 
