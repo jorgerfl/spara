@@ -741,8 +741,8 @@ my_alpha = 0.55
 # Date and Main plot ####
 
 #date
-input_A <- "2026/eIW_dep_k5.tre"
-subopt <- "2026/suboptimal.tre"
+input_A <- "2026/Holoclemensia_unconst/eIW_dep_k5.tre"
+subopt <- "2026/Holoclemensia_unconst/suboptimal.tre"
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
 my_processed_data$annotated <- read.mrbayes("annot.tre")
 

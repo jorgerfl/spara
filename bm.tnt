@@ -72,7 +72,7 @@ macro = ;
 macfloat 4 ;
 
 travtree + ;
-var : size counter observed_state scored_max_rga scored_max_bm ;
+var : size counter observed_state scored_max_rga scored_max_bm miss_cel ;
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
@@ -82,6 +82,7 @@ proc eIW_dep_k5.tre;
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
 set scored_max_rga 0.806 ;	/* from Pucadelphys_andinus */
+set miss_cel missing;
 
 var :
 visited_node anc_state[('size')]
@@ -121,6 +122,12 @@ travtree up terms 0 root visited_node
 
 	set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
 	set mean_bm['visited_node'] ( ( 'mean_bm['visited_node']' * 'scored_max_bm' ) / 65 ) ;
+		if('visited_node' <= ntax)	/*checks whether node is a taxon with missing entries */
+			set 
+			if(states[2 'visited_node' 0] == 'miss_cel')
+				set mean_bm['visited_node'] 666; /*This is replaced by 'NA' in R*/
+			end
+		end
 
 endtrav
 
@@ -150,7 +157,11 @@ travtree up terms 0 root visited_node
 	endrecs
 
 	set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
-	/* set mean_rga['visited_node'] ( ( 'mean_rga['visited_node']' * 'scored_max_rga' ) / 65 ) ; */
+		if('visited_node' <= ntax)	/*checks whether node is a taxon with missing entries */
+			if(states[2 'visited_node' 0] == 'miss_cel')
+				set mean_rga['visited_node'] 666; /*This is replaced by 'NA' in R*/
+			end
+		end
 
 endtrav
 
