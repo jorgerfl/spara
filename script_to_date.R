@@ -914,6 +914,9 @@ for (i in 1:length(main_tree@extraInfo$median_age)) {
     main_tree@extraInfo$mean_rga[i] <- NA
   }
 }
+#These ones are missing entries 
+main_tree@extraInfo$mean_bm[c(30)] <- NA
+main_tree@extraInfo$mean_rga[c(26, 29, 30, 36, 45, 52)] <- NA
 # Left tree (normal orientation) ####
 p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1.5, ladderize = T, right = T) + 
   #scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +

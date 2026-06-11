@@ -70,14 +70,12 @@ cname
 macfloat = ;
 macro = ; 
 macfloat 4 ;
-
 travtree + ;
 var : size counter observed_state scored_max_rga scored_max_bm miss_cel ;
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
 proc eIW_dep_k5.tre;
-
 
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
@@ -91,6 +89,20 @@ mean_rga[('size')] min_rga[('size')] max_rga[('size')]
 tagchk ntag_supp[('size')]
 ;
 
+
+/*
+travtree up terms 0 root visited_node
+if ('visited_node' == 48)
+	taxlab 'visited_node' ; xread ! 'visited_node'/3 ; taxlab 'visited_node' ;
+	set 0 states[3 'visited_node' 0] ;
+	set miss_cel missing;
+	quote 0 es '0' y miss_cel es 'miss_cel' ; 
+end
+endtrav 
+
+macro-;p/;
+*/
+
 /* --------------------------------------------------------------  */
 /* 2 step: infer ancestral states for the characters of reference  */
 /* --------------------------------------------------------------  */
@@ -99,35 +111,20 @@ travtree up terms 0 root visited_node
 	set min_bm['visited_node'] maxstate[2] ;
 	set max_bm['visited_node'] 0 ;
 
-	set counter 0 ;
-	iterrecs 0 2 anc_state
-		set counter ++ ;
-
-		
-		if('anc_state[visited_node]' < 'min_bm['visited_node']') set min_bm['visited_node'] 'anc_state[visited_node]' ; end
-		if('anc_state[visited_node]' > 'max_bm['visited_node']') set max_bm['visited_node'] 'anc_state[visited_node]' ; end
-
-		set mean_bm['visited_node'] += 'anc_state['visited_node']' ;
-		
-		/*
-		set observed_state 'anc_state[visited_node]' ; contscale[2 'anc_state[visited_node]'] ;
-
-		if('observed_state' < 'min_bm['visited_node']') set min_bm['visited_node'] 'observed_state' ; end
-		if('observed_state' > 'max_bm['visited_node']') set max_bm['visited_node'] 'observed_state' ; end
-
-		set mean_bm['visited_node'] += 'observed_state' ; 
-		*/
-	endrecs
+		set counter 0 ;
+		iterrecs 0 2 anc_state
+			set counter ++ ;
+			
+			if('anc_state[visited_node]' < 'min_bm['visited_node']') set min_bm['visited_node'] 'anc_state[visited_node]' ; end
+			if('anc_state[visited_node]' > 'max_bm['visited_node']') set max_bm['visited_node'] 'anc_state[visited_node]' ; end
+			
+			set mean_bm['visited_node'] += 'anc_state['visited_node']' ;
+		endrecs
 	
 
-	set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
-	set mean_bm['visited_node'] ( ( 'mean_bm['visited_node']' * 'scored_max_bm' ) / 65 ) ;
-		if('visited_node' <= ntax)	/*checks whether node is a taxon with missing entries */
-			set 
-			if(states[2 'visited_node' 0] == 'miss_cel')
-				set mean_bm['visited_node'] 666; /*This is replaced by 'NA' in R*/
-			end
-		end
+		set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
+		set mean_bm['visited_node'] ( ( 'mean_bm['visited_node']' * 'scored_max_bm' ) / 65 ) ;
+
 
 endtrav
 
@@ -136,32 +133,18 @@ travtree up terms 0 root visited_node
 	set min_rga['visited_node'] maxstate[3] ;
 	set max_rga['visited_node'] 0 ;
 
-	set counter 0 ;
-	iterrecs 0 3 anc_state
-		set counter ++ ;
-		
-		
-		if('anc_state[visited_node]' < 'min_rga['visited_node']') set min_rga['visited_node'] 'anc_state[visited_node]' ; end
-		if('anc_state[visited_node]' > 'max_rga['visited_node']') set max_rga['visited_node'] 'anc_state[visited_node]' ; end
+		set counter 0 ;
+		iterrecs 0 3 anc_state
+			set counter ++ ;
+			
+			
+			if('anc_state[visited_node]' < 'min_rga['visited_node']') set min_rga['visited_node'] 'anc_state[visited_node]' ; end
+			if('anc_state[visited_node]' > 'max_rga['visited_node']') set max_rga['visited_node'] 'anc_state[visited_node]' ; end
+	
+			set mean_rga['visited_node'] += 'anc_state['visited_node']' ;
+		endrecs
 
-		set mean_rga['visited_node'] += 'anc_state['visited_node']' ;
-		
-		/*
-		set observed_state 'anc_state[visited_node]'; contscale[3 'anc_state[visited_node]'] ;
-
-		if('observed_state' < 'min_rga['visited_node']') set min_rga['visited_node'] 'observed_state' ; end
-		if('observed_state' > 'max_rga['visited_node']') set max_rga['visited_node'] 'observed_state' ; end
-
-		set mean_rga['visited_node'] += 'observed_state' ;		
-		*/
-	endrecs
-
-	set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
-		if('visited_node' <= ntax)	/*checks whether node is a taxon with missing entries */
-			if(states[2 'visited_node' 0] == 'miss_cel')
-				set mean_rga['visited_node'] 666; /*This is replaced by 'NA' in R*/
-			end
-		end
+		set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
 
 endtrav
 
