@@ -1,0 +1,57 @@
+ 
+Summary: 
+  One Complex of linked/inapplicable characters 
+    Complex 0 (top 137): 137, 141, 142, 143, 146,  
+ 
+
+Complex 0 (5 characters), conditions:
+ 
+Char. 141 Size_of_I3_versus_I2 
+  Penalized (cost=1) if not having state(s):
+      I3_larger  
+          when 
+          ch. 137 Number_of_upper_incisors has 
+              Four  
+          OR 
+          ch. 137 Number_of_upper_incisors has 
+              Three_or_f  
+ 
+Char. 142 Size_of_I4_versus_I3 
+  Penalized (cost=1) if not having state(s):
+      I4_larger  
+          when 
+          ch. 137 Number_of_upper_incisors has 
+              Four  
+          OR 
+          ch. 137 Number_of_upper_incisors has 
+              Three_or_f  
+ 
+Char. 143 Size_of_I5_versus_I4 
+  is inapplicable...
+          when 
+          ch. 137 Number_of_upper_incisors has 
+              Four  
+Char. 143 Size_of_I5_versus_I4 
+  is inapplicable...
+          when 
+          ch. 137 Number_of_upper_incisors has 
+              Three_or_f  
+ 
+Char. 146 Number_of_lower_incisors 
+  Can only have state(s):
+      Four_incis  
+          when 
+          ch. 137 Number_of_upper_incisors has 
+              Five  
+xlinks
+   137 :1  | 137 :2 
+      <+1 141 2 >
+   137 :1  | 137 :2 
+      <+1 142 1 >
+   137 :1 
+      < 143 - >
+   137 :2 
+      < 143 - >
+   137 :0 
+      < 146 0 >
+   ; 

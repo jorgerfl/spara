@@ -64,7 +64,6 @@ quote &10;
 			rseed * ;			
 							/* searches */
 			if(argnumber == 2)
-				timeout 00:15:00 ;
 				ptnt timeout 900 ;
 				ptnt begin in_parallel 10 = xm = replic 100 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
 				unique ; best ; bbreak ; 
@@ -121,7 +120,8 @@ quote &10;
 				if(#sup != root)
 					set sval ($ttag #sup) ;
 					ttag < #sup ;
-					ttag +#sup [&support='sval'];
+					/* ttag +#sup [&support='sval']; */
+					ttag +#sup 'sval';
 				end
 			stop
 
@@ -154,8 +154,15 @@ xlinks ] ; /* deactivates dependencies */
 quote &10 ======== Dependencies deactivated ======== &10 ; 
 rseed * ; k0 ;
 
-xmult = replic 100 hit 30 ; bb ; /* searches */
-tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
+						/* searches */
+		if(argnumber == 2)
+			ptnt timeout 900 ;
+			ptnt begin in_parallel 10 = xm = replic 100 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+			unique ; best ; bbreak ; 
+		else
+			xmult ; bb ;
+		end
+		tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
 
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
@@ -205,9 +212,15 @@ xlinks [ ; /* activates dependencies */
 quote &10 ========= Dependencies activated ========= &10 ; 
 rseed * ; k0 ;
 
-timeout 00:45:00 ;
-xmult = replic 100 hit 10 ; bb ; /* searches */
-tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
+				/* searches */
+		if(argnumber == 2)
+			ptnt timeout 900 ;
+			ptnt begin in_parallel 10 = xm = replic 100 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+			unique ; best ; bbreak ; 
+		else
+			xmult ; bb ;
+		end
+		tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
 
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
