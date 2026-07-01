@@ -152,7 +152,7 @@ endtrav
 /* ---------------------------------------------- */
 /* 3 step : read tree with support values as tags */
 /* ---------------------------------------------- */
-proc [resampling_eIW_dep_k5.tre;
+proc [resampling_eIW_dep_k5.tre; 
 loop =ntag 0 nnodes[1]
 	if(#ntag != root)
 		if(ttaghei[#ntag])
@@ -175,7 +175,7 @@ loop =ntag 0 nnodes[1]
 	end
 stop
 
-
+var ntag_supp ;
 
 ttag - ;
 ttag = ;
@@ -191,7 +191,9 @@ loop =nodito 0 nnodes[0]
 			else
 				ttag +#nodito :1;	
 			end
+
 		else if(#nodito != root) 
+
 			if(ttaghei[#nodito]) ttag < #nodito ; end
 				if('ntag_supp[#nodito]')
 					ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]', support='ntag_supp[#nodito]']:1;
@@ -199,6 +201,7 @@ loop =nodito 0 nnodes[0]
 			 		ttag +#nodito [&mean_bm='mean_bm[#nodito]', min_bm='min_bm[#nodito]', max_bm='max_bm[#nodito]', mean_rga='mean_rga[#nodito]', min_rga='min_rga[#nodito]', max_rga='max_rga[#nodito]']:1;
 				end
 			end
+
 		end
 	stop 
 ttag);

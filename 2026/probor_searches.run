@@ -126,7 +126,7 @@ quote &10;
 			stop
 
 		if(!#eIW)
-			export < resampling_eIW_nodep_k#concav.tre; 
+			export < resampling_eIW_nodep_k#concav.tre;
 		else
 			export < resampling_eIW_dep_k#concav.tre;
 		end

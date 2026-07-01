@@ -43,7 +43,7 @@ in_parallel  6/0     return    1   10            41,896,771     113.43093    don
 in_parallel  7/0     return    1   10            42,579,834     113.43093    done 
 in_parallel  8/0     return    1   10            40,876,804     113.43093    done 
 in_parallel  9/0     return    1   10            41,256,548     113.43093    done 
-0:00:09       Totals:       10  100           415,012,618     113.43093         
+0:00:10       Totals:       10  100           415,012,618     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -851,7 +851,7 @@ in_parallel  6/0     return    1   10            41,722,233     113.43093    don
 in_parallel  7/0     return    1   10            40,751,239     113.43093    done 
 in_parallel  8/0     return    1   10            40,822,958     113.43093    done 
 in_parallel  9/0     return    1   10            41,633,506     113.43093    done 
-0:00:09       Totals:       10  100           412,608,771     113.43093         
+0:00:10       Totals:       10  100           412,608,771     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1119,7 +1119,7 @@ in_parallel  6/0     return    1   10            40,900,271     113.43093    don
 in_parallel  7/0     return    1   10            41,229,093     113.43093    done 
 in_parallel  8/0     return    1   10            40,288,908     113.43093    done 
 in_parallel  9/0     return    1   10            40,964,548     113.43093    done 
-0:00:09       Totals:       10  100           411,707,649     113.43093         
+0:00:10       Totals:       10  100           411,707,649     113.43093         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1888,7 +1888,7 @@ in_parallel  6/0     return   30   10            48,636,996          1522    don
 in_parallel  7/0     return   32   10            45,067,164          1522    done 
 in_parallel  8/0     return   30   10            49,597,542          1522    done 
 in_parallel  9/0     return   28   10            46,108,454          1522    done 
-0:35:18       Totals:      296  100           471,284,416          1522         
+0:35:40       Totals:      296  100           471,284,416          1522         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
