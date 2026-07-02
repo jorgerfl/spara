@@ -738,13 +738,16 @@ breaks_vec <- c(inferior_limit,
 rgbfill <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha = 0.55
 
+
+#*PLOTTING*#
 # Date and Main plot ####
 
 #date
-input_A <- "2026/Holoclemensia_unconst/eIW_dep_k5.tre"
-subopt <- "2026/Holoclemensia_unconst/suboptimal.tre"
+prefix  <- "2026/Holoclemensia_const_modif_dep/"
+input_A <- paste(prefix,"eIW_dep_k5.tre", sep = "")
+subopt  <- paste(prefix,"suboptimal.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes("annot.tre")
+my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
 
 # Llamar a la función con processed_data
 resultado <- generate_dated_tree(
@@ -813,7 +816,9 @@ f3 <- f3 +
   scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
                      expand = expansion(mult = c(0.009, 0.14))) +
   theme(axis.text.x = element_text(size = 10, angle = 45, hjust = 1))
-ggsave(plot = f3, filename = paste("FigX_LTT_TreeA", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
+ggsave(plot = f3,
+       filename = paste(prefix, "FigX_LTT_TreeA___blah", ".pdf", sep = ""),
+       device = "pdf", units = "cm", height = 25, width = 35)
 
 
 f4 <-  f3 +
@@ -858,7 +863,9 @@ f4 <-  f3 +
                 hjust=0.5, barcolour="#F0AB6D", barsize=1,
                 fontsize = 3, fontface=2)
 f4  
-#ggsave(plot = f4, filename = paste("FigX_LTT_TreeA_cladelab", ".pdf", sep = ""), device = "pdf", units = "cm", height = 25, width = 35)
+ggsave(plot = f4,
+       filename = paste(prefix, "FigX_LTT_TreeA_cladelab_blah", ".pdf", sep = ""),
+       device = "pdf", units = "cm", height = 25, width = 35)
 ### LTT ####
 
 my_ltt <- ltt_and_clime(mytrees = resultado$resul_dating$dated_trees)
@@ -894,11 +901,14 @@ ltt_plot <- ggplot(my_ltt$lttclime, aes(x = time, y = value, color = variable)) 
   scale_x_reverse(limits = c(120, 0),
                   breaks = -breaks_vec)
 ltt_plot
-ggsave(plot = ltt_plot, filename = paste("LTT", ".pdf", sep = ""), device = "pdf", units = "cm", height = 8, width = 15)
+ggsave(plot = ltt_plot,
+       filename = paste(prefix, "LTT", ".pdf", sep = ""),
+       device = "pdf", units = "cm", height = 8, width = 15)
 
  
 
-#PLOTTING OF TWO CONTINUOUS VARIABLES ####
+
+#*PLOTTING OF TWO CONTINUOUS VARIABLES*#
 # Minor (optional) pre-processing for aesthetics ####
 #check nodes
 # ggtree(main_tree, ladderize = TRUE, right = TRUE) +
@@ -1031,7 +1041,8 @@ p2B <- p2 + geom_cladelab(node = Marsupialia,
 
 # Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
-ggsave(filename = "rgabm_ramasproporcionales.pdf", device = "pdf", width = 40, height = 25, units = "cm")
+ggsave(filename = paste(prefix, "rgabm_ramasproporcionales__blah.pdf", sep = ""),
+       device = "pdf", width = 40, height = 25, units = "cm")
 
 
 #ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ###
@@ -1152,7 +1163,8 @@ p2B <- p2 +
 
 # Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
-ggsave(filename = "rgabm_ramasproporcionales_onlyformapped.pdf", device = "pdf", width = 40, height = 25, units = "cm")
+ggsave(filename = paste(prefix, "rgabm_ramasproporcionales_onlyformapped__blah.pdf", sep = ""),
+       device = "pdf", width = 40, height = 25, units = "cm")
 
 
 # Left tree (normal orientation) ####
@@ -1259,7 +1271,8 @@ p2B <- p2 + geom_cladelab(node = Marsupialia,
 
 # Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
-ggsave(filename = "rgabm_cladograma.pdf", device = "pdf", width = 35, height = 25, units = "cm")
+ggsave(filename = paste(prefix, "rgabm_cladograma.pdf", sep = ""),
+       device = "pdf", width = 35, height = 25, units = "cm")
 
 
 # RF heatmap ####
@@ -1277,4 +1290,5 @@ ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         axis.text = element_text(size = 8))
-ggsave(filename = "sensitivity_plot.svg", device = "svg", width = 15, height = 10, units = "cm")
+ggsave(filename = paste(prefix, "sensitivity_plot.svg", sep = ""),
+       device = "svg", width = 15, height = 10, units = "cm")

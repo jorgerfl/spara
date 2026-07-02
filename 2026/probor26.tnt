@@ -578,13 +578,13 @@ taxcode - UF_27881 ;
 
 taxname = ;
 
-force + [{Dasyuromorpha}] [{Metatheria_excluding_Holoclemensia} (Holoclemensia_texana)]  ;
+force + [{Dasyuromorpha}] [{Metatheria}] ;
 const = ; 
 force ;
 
+procedure /;
 
-
-run probor_searches.run 2 2;
+run probor_searches.run 1 X;
 
 procedure /;
 
@@ -595,5 +595,9 @@ subo 1x0;
 bb=fillonly ;
 sort ; sco ; tsave * suboptimal.tre ; save 1.10 ; tsave /;  subo 0x0;
 
+procedure /;
+
+run probor_searches.run 1 X;
 
 procedure /;
+
