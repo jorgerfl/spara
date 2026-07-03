@@ -1,0 +1,7 @@
+#NEXUS
+
+begin trees ; 
+tree tagged_tree = [&U] 
+(Prokennalestes_spp ,(Holoclemensia_texana ,(Asioryctes_nemegtensis ,Maelestes_gobiensis )85,(Kokopellia_juddi ,((Deltatheroides_cretacicus ,Deltatheridium_pretrituberculare )100,(Asiatherium_reshetovi ,(Pediomys_spp ,Alphadon_spp ,(Eodelphis_browni ,Didelphodon_vorax )100,(Mimoperadectes_spp ,(Herpetotherium_fugax ,((Monodelphis_spp ,(Didelphis_albiventris ,Metachirus_nudicaudatus )100)100,(Dromiciops_gliroides ,(Sminthopsis_crassicaudata ,(Dasyurus_spp ,Thylacinus_cynocephalus )99)100)100)65)72)51,((Pucadelphys_andinus ,Andinodelphys_cochabambensis )100,(Mayulestes_ferox ,(Allqokirus_australis ,(Patene_simpsoni ,((Hondadelphys_fieldsi ,Stylocynus_paranensis )72,((Sallacyon_hoffstetteri ,((MNHN_SAL_271 ,Sipalocyon_gracilis )83,(Acyon_myctoderos ,Cladosictis_patagonica )98)72)75,(Pampacynus_pascuali ,(Lycopsis_padillai ,Lycopsis_torresi ,Lycopsis_viverensis ,(Lycopsis_longirostrus ,(Prothylacynus_patagonicus ,Pharsophorus_lacerans ,(Borhyaena_tuberata ,(Australohyaena_antiquua ,(Arctodictis_munizi ,Arctodictis_sinclairi )100)55)99,((Callistoe_vincei ,(Arminiheringia_auceta ,(Paraborhyaena_boliviana ,Proborhyaena_gigantea ,Eomakhaira_molossus )54)58)88,(Thylacosmiliformes_gen._et_sp._nov. ,(Thylacosmilus_atrox ,(Patagosmilus_goini ,Anachlysictis_gracilis )90)90)99)63)79)54)63)92)89)95)88)66)80)80)84)94)81)89)100);
+
+end ; 

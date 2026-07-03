@@ -762,7 +762,7 @@ resultado <- generate_dated_tree(
 )
 
 resultado <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
+ 
 #resultado_var2.85_samp10 <- resultado
 #resultado_var2.9_samp70 <- resultado
 #resultado_var3_samp70 <- resultado
