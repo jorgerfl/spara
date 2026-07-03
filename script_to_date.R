@@ -721,6 +721,7 @@ dated_tree_iterative <- function(my_processed_data,
 }
 
 # Preliminary ####
+prefix  <- "2026/Holoclemensia_const_modif_dep/"
 inferior_limit = (-150)
 # 1. Create the data frame for the rectangles
 rect_data <- data.frame(
@@ -743,7 +744,6 @@ my_alpha = 0.55
 # Date and Main plot ####
 
 #date
-prefix  <- "2026/Holoclemensia_const_modif_dep/"
 input_A <- paste(prefix,"eIW_dep_k5.tre", sep = "")
 subopt  <- paste(prefix,"suboptimal.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
@@ -1292,3 +1292,8 @@ ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
         axis.text = element_text(size = 8))
 ggsave(filename = paste(prefix, "sensitivity_plot.svg", sep = ""),
        device = "svg", width = 15, height = 10, units = "cm")
+
+#* SUPPLEMENTARY MATERIAL FOR BABOT ET AL *#
+# Plot trees ####
+
+read.mrbayes(paste(prefix, "resampling_eIW_nodep_k5.tre", sep = ""))
