@@ -235,8 +235,13 @@ rseed * ; k0 ; hold 200;
 		subo 0x0;
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
-		ttag - ; k0 ; hold 200; 
+		ttag - ; k0 ; hold 200/200; 
 		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
+			tch 1. ; tv > . ;
+			ttag = ; 
+			 
+			ttag- ; 
+
 		ttag = ;
 		if('wild_counter')
 			quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
