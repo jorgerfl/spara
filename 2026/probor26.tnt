@@ -583,8 +583,7 @@ const = ;
 force ;
 
 
-
-run probor_searches.run 1 X;
+run probor_searches.run 1 1;
 
 procedure /;
 

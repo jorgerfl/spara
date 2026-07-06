@@ -1293,7 +1293,95 @@ ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
 ggsave(filename = paste(prefix, "sensitivity_plot.svg", sep = ""),
        device = "svg", width = 15, height = 10, units = "cm")
 
-#* SUPPLEMENTARY MATERIAL FOR BABOT ET AL *#
-# Plot trees ####
+### * SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
+# Plot  eIW_nodep_k5 *#
+input_A <- paste(prefix,"eIW_nodep_k5.tre", sep = "")
+subopt  <- paste(prefix,"suboptimal_eIW_nodep_k5.tre", sep = "") 
+my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
+my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_nodep_k5.tre", sep = ""))
 
-read.mrbayes(paste(prefix, "resampling_eIW_nodep_k5.tre", sep = ""))
+resultado_nodep_k5 <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+
+main_tree <- resultado_nodep_k5$resul_dating$main_tree
+tib_annotated <- as_tibble(my_processed_data$annotated)  
+
+main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
+main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
+main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
+
+# Encontrar MRCA
+Marsupialia <- findMRCA(main_tree@phylo, tips = c("Monodelphis_spp", "Dasyurus_spp"))
+Hathliacynidae <- findMRCA(main_tree@phylo, tips = c("Sallacyon_hoffstetteri", "MNHN_SAL_271"))
+Borhyaenidae <- findMRCA(main_tree@phylo, tips = c("Borhyaena_tuberata", "Arctodictis_munizi"))
+Thylacosmiliformes <- findMRCA(main_tree@phylo, tips = c("Thylacosmiliformes_gen._et_sp._nov.", "Patagosmilus_goini"))
+Proborhyaenidae <- findMRCA(main_tree@phylo, tips = c("Eomakhaira_molossus", "Paraborhyaena_boliviana"))
+
+# Modificar los tip.labels del árbol
+main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
+
+# Base plot
+f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
+#f3 <- revts(f3)
+
+# Extract transformed data (after revts)
+plot_data_transformed <- f3$data
+
+# Using these transformed data for plotting
+internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
+
+# Add layers
+f5 <- f3 +
+  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
+  geom_text(data = plot_data_transformed,
+            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
+  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
+  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
+                     expand = expansion(mult = c(0.009, 0.30)))
+  
+f5  
+ggsave(plot = f5,
+       filename = paste(prefix, "eIW_nodep_k5", ".pdf", sep = ""),
+       device = "pdf", units = "cm", height = 25, width = 35)
+
+
+# Plot  EW_dep *#
+input_A <- paste(prefix,"reduced_consensus_EW_dep.tre", sep = "")
+subopt  <- paste(prefix,"suboptimal_EW_dep.tre", sep = "") 
+my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
+my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_dep_ew.tre", sep = ""))
+
+resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+
+main_tree <- resultado_EW_dep$resul_dating$main_tree
+tib_annotated <- as_tibble(my_processed_data$annotated)  
+
+main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
+main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
+main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
+
+# Modificar los tip.labels del árbol
+main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
+
+# Base plot
+f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
+#f3 <- revts(f3)
+
+# Extract transformed data (after revts)
+plot_data_transformed <- f3$data
+
+# Using these transformed data for plotting
+internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
+
+# Add layers
+f6 <- f3 +
+  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
+  geom_text(data = plot_data_transformed,
+            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
+  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
+  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
+                     expand = expansion(mult = c(0.009, 0.30)))
+
+f6  
+ggsave(plot = f6,
+       filename = paste(prefix, "reduced_EW_dep", ".pdf", sep = ""),
+       device = "pdf", units = "cm", height = 25, width = 35)

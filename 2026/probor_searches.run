@@ -1,10 +1,12 @@
 macro = ; 
+lquote = ; lquote [ ;
 goto = %0 ;
 var  - ;
 var : sval wild_counter extras ;
 
+goto eqw 1 1; proc/;
 
-lquote = ; lquote [ ;
+
 
 /* ==================================================== *\
 || This scripts performs tree searches under three       ||
@@ -81,9 +83,8 @@ quote &10;
 							/* attempts to find prunable wildcards to improve resolution of the consensus */
 			set wild_counter 0 ;
 			if(ntrees > 0)
-				silent = all ;	
 				agroup - 10 ; 
-				/* pcrprune /\ >10 ; */
+				silent = all ;	
 				prunnelsen =3 / >10 ;
 							loop =wildcards 0 ntax
 								if(isinagroup[10 #wildcards])
@@ -92,6 +93,7 @@ quote &10;
 									quote :&10 ;
 								end
 							stop
+				silent - all ; 
 				if('wild_counter')
 					ne * /{10} ;
 			
@@ -101,7 +103,7 @@ quote &10;
 								else
 									tsave * reduced_consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
 								end
-					quote :&10 *** Reduced Consensus saved *** &10 ; 
+					quote &10 *** Reduced Consensus saved *** &10 ; 
 				else
 					ne * ;
 					set extras ntrees ;
@@ -110,9 +112,8 @@ quote &10;
 						else
 							tsave * consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
 						end
-					quote :&10 *** Consensus saved *** &10 ;  
+					quote &10 *** Consensus saved *** &10 ;  
 				end
-				silent - all ; 
 			end			
 
 
@@ -137,16 +138,16 @@ quote &10;
 		ttag = ;
 		if('wild_counter')
 			quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
-			pruntax/{10}; majo 1. ;
+			pruntax/{10};
+			majo 1. ; /* majority tree with frecuency values from the resampled pruned trees */
 		else
-			majo 1. ;
+			majo 1. ; /* majority tree with frecuency values from the resampled trees */
 		end
-		ttag ;
+		majo * 1. ; tchoose / ;
 			loop =sup (ntax+1) nnodes[0]
-				if(#sup != root)
+				if( (#sup != root) && (ttaghei[#sup]) )
 					set sval ($ttag #sup) ;
 					ttag < #sup ;
-					/* ttag +#sup [&support='sval']; */
 					ttag +#sup 'sval';
 				end
 			stop
@@ -169,7 +170,7 @@ log/;
 
 /* Equal weighting */
 Label eqw;
-log + SEARCHES_OUTPUT.log;
+log SEARCHES_OUTPUT.log;
 
 quote &10;
 quote =======================================================&10;
@@ -178,7 +179,7 @@ quote =======================================================&10;
 pi - ;
 xlinks ] ; /* deactivates dependencies */
 quote &10 ======== Dependencies deactivated ======== &10 ; 
-rseed * ; k0 ;
+rseed * ; k0 ; hold 200;
 
 						/* searches */
 		if(argnumber == 2)
@@ -193,9 +194,10 @@ rseed * ; k0 ;
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
 		if(ntrees > 0)
-			silent = all ;
+
 			set wild_counter 0 ;
 			agroup - 10 ; 
+			silent = all ;
 			prunnelsen =3 / >10 ;
 						loop =wildcards 0 ntax
 							if(isinagroup[10 #wildcards])
@@ -204,19 +206,20 @@ rseed * ; k0 ;
 								quote :&10 ;
 							end
 						stop
+			silent - all ; 
 			if('wild_counter')
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
 				tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
-
-				quote :&10 *** Reduced Consensus saved *** &10 ; 
+				quote &10 *** Reduced Consensus saved *** &10 ; 
 			else
 				ne * ;
-				quote :&10 *** Consensus saved *** &10 ; 
+				tsave * consensus_EW_nodep.tre ;  save / ; tsave / ;
+				quote &10 *** Consensus saved *** &10 ; 
 			end
 	
-			silent - all ; 
+
 		end
 
 							/* Quickly inferring suboptimal for posterior time calibrating */
@@ -233,18 +236,20 @@ rseed * ; k0 ;
 		ttag = ;
 		if('wild_counter')
 			quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
-			pruntax/{10}; majo 1. ;
+			pruntax/{10};
+			majo 1. ;
 		else
 			majo 1. ;
 		end
-		ttag ;
-			loop (ntax+1) nnodes[0]
-				if(#1 != root)
-					set sval ($ttag #1) ;
-					ttag < #1 ;
-					ttag +#1 [&support='sval'];
+		majo * 1. ; tchoose / ;
+			loop =sup (ntax+1) nnodes[0]
+				if( (#sup != root) && (ttaghei[#sup]) )
+					set sval ($ttag #sup) ;
+					ttag < #sup ;
+					ttag +#sup 'sval';
 				end
 			stop
+
 		export < resampling_EW_nodep.tre ;
 		ttag ; ttag - ;
 
@@ -252,7 +257,7 @@ rseed * ; k0 ;
 
 xlinks [ ; /* activates dependencies */
 quote &10 ========= Dependencies activated ========= &10 ; 
-rseed * ; k0 ;
+rseed * ; k0 ; hold 200;
 
 				/* searches */
 		if(argnumber == 2)
@@ -267,9 +272,9 @@ rseed * ; k0 ;
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
 		if(ntrees > 0)
-			silent = all ;
 			set wild_counter 0 ;
 			agroup - 10 ; 
+			silent = all ;
 			prunnelsen =3 / >10 ;
 						loop =wildcards 0 ntax
 							if(isinagroup[10 #wildcards])
@@ -278,19 +283,20 @@ rseed * ; k0 ;
 								quote :&10 ;
 							end
 						stop
+			silent - all ; 
 			if('wild_counter')
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
 				tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ; 
-
-				quote :&10 *** Reduced Consensus saved *** &10 ; 
+				quote &10 *** Reduced Consensus saved *** &10 ; 
 			else 
 				ne * ;
-				quote :&10 *** Consensus saved *** &10 ; 
+				tsave * consensus_EW_dep.tre ; save / ; tsave / ; 
+				quote &10 *** Consensus saved *** &10 ; 
 			end 
 	
-			silent - all ; 
+
 		end 
 
 							/* Quickly inferring suboptimal for posterior time calibrating */
@@ -307,18 +313,20 @@ rseed * ; k0 ;
 		ttag = ;
 		if('wild_counter')
 			quote &10 *** The Following resampling tree to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
-			pruntax/{10}; majo 1. ;
+			pruntax/{10};
+			majo 1. ;
 		else
 			majo 1. ;
 		end
-		ttag ;
-			loop (ntax+1) nnodes[0]
-				if(#1 != root)
-					set sval ($ttag #1) ;
-					ttag < #1 ;
-					ttag +#1 [&support='sval'];
+		majo * 1. ; tchoose / ;
+			loop =sup (ntax+1) nnodes[0]
+				if( (#sup != root) && (ttaghei[#sup]) )
+					set sval ($ttag #sup) ;
+					ttag < #sup ;
+					ttag +#sup 'sval';
 				end
 			stop
+
 		export < resampling_EW_dep.tre ;
 		ttag ; ttag - ;
 
