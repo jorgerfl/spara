@@ -1293,7 +1293,7 @@ ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
 ggsave(filename = paste(prefix, "sensitivity_plot.svg", sep = ""),
        device = "svg", width = 15, height = 10, units = "cm")
 
-### * SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
+# SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
 # Plot  eIW_nodep_k5 *#
 input_A <- paste(prefix,"eIW_nodep_k5.tre", sep = "")
 subopt  <- paste(prefix,"suboptimal_eIW_nodep_k5.tre", sep = "") 

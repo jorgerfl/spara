@@ -4,7 +4,9 @@ goto = %0 ;
 var  - ;
 var : sval wild_counter extras ;
 
-goto eqw 1 1; proc/;
+
+goto eqw 1 1;
+proc/;
 
 
 
@@ -170,6 +172,7 @@ log/;
 
 /* Equal weighting */
 Label eqw;
+cd Holoclemensia_const_modif_dep;
 log SEARCHES_OUTPUT.log;
 
 quote &10;
@@ -208,6 +211,7 @@ rseed * ; k0 ; hold 200;
 						stop
 			silent - all ; 
 			if('wild_counter')
+				agroup ;
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
@@ -262,7 +266,7 @@ rseed * ; k0 ; hold 200;
 				/* searches */
 		if(argnumber == 2)
 			ptnt timeout 900 ;
-			ptnt begin in_parallel 10 = xm = replic 100 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+			ptnt begin in_parallel 10 = xm = replic 10 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
 			unique ; best ; bbreak ; 
 		else
 			xmult ; bb ;
@@ -285,6 +289,7 @@ rseed * ; k0 ; hold 200;
 						stop
 			silent - all ; 
 			if('wild_counter')
+				agroup ;
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
@@ -333,5 +338,5 @@ rseed * ; k0 ; hold 200;
 
 log / ;
 silent - all ;
-macro - ;
+cd .. ;
 procedure / ;
