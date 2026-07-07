@@ -1,7 +1,1 @@
-#NEXUS
-
-begin trees ; 
-tree tagged_tree = [&U] 
 (Prokennalestes_spp ,(Holoclemensia_texana ,(Asioryctes_nemegtensis ,Maelestes_gobiensis )100,(Kokopellia_juddi ,(Deltatheroides_cretacicus ,Deltatheridium_pretrituberculare )100,(Alphadon_spp ,(Eodelphis_browni ,Didelphodon_vorax )100,(Pediomys_spp ,Asiatherium_reshetovi )52,(Mimoperadectes_spp ,(Herpetotherium_fugax ,((Monodelphis_spp ,(Didelphis_albiventris ,Metachirus_nudicaudatus )100)100,(Dromiciops_gliroides ,(Sminthopsis_crassicaudata ,(Dasyurus_spp ,Thylacinus_cynocephalus )94)100)98)58)83,((Pucadelphys_andinus ,Andinodelphys_cochabambensis )100,(Mayulestes_ferox ,Allqokirus_australis ,(Patene_simpsoni ,(Lycopsis_longirostrus ,Lycopsis_padillai ,Lycopsis_torresi ,Lycopsis_viverensis ,Prothylacynus_patagonicus ,Pharsophorus_lacerans ,(Hondadelphys_fieldsi ,Stylocynus_paranensis )64,((MNHN_SAL_271 ,Sipalocyon_gracilis )85,(Acyon_myctoderos ,Cladosictis_patagonica )96)90,((Borhyaena_tuberata ,Australohyaena_antiquua ,(Arctodictis_munizi ,Arctodictis_sinclairi )100)96,(Callistoe_vincei ,Paraborhyaena_boliviana ,Proborhyaena_gigantea ,Eomakhaira_molossus ,Arminiheringia_auceta )56)59,(Thylacosmiliformes_gen._et_sp._nov. ,(Thylacosmilus_atrox ,(Patagosmilus_goini ,Anachlysictis_gracilis )96)79)84)84)86)75)72)51)97)66)100);
-
-end ; 

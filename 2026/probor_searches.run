@@ -204,7 +204,9 @@ rseed * ; k0 ; hold 200;
 		else
 			xmult ; bb ;
 		end
-		tsave * EW_nodep.tre ; save ; tsave / ; k0 ; p EW_nodep.tre ;
+		tsave * EW_nodep.tre ; save ; tsave / ;
+		ne * ; tsave * consensus_EW_nodep.tre ; save / ; tsave / ;		
+		k0 ; p EW_nodep.tre ;
 
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */
@@ -293,7 +295,10 @@ rseed * ; k0 ; hold 200;
 		else
 			xmult ; bb ;
 		end
-		tsave * EW_dep.tre ; save ; tsave / ; k0 ; p EW_dep.tre ;
+		tsave * EW_dep.tre ; save ; tsave / ;
+		ne * ; tsave * consensus_EW_dep.tre ; save / ; tsave / ;		
+		k0 ;
+		p EW_dep.tre ;
 
 
 						/* attempts to find prunable wildcards to improve resolution of the consensus */

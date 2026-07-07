@@ -41,6 +41,10 @@ Best score (TBR): 1491.  32 trees found.
 Tree file: EW_nodep.tre 
 32 trees saved to EW_nodep.tre           
 Closing EW_nodep.tre (with 32 trees saved)
+Strict consensus of 32 trees (1 taxa excluded) calculated, as tree 32 
+Tree file: consensus_EW_nodep.tre 
+1 trees saved to consensus_EW_nodep.tre           
+Closing consensus_EW_nodep.tre (with 1 trees saved)
 0 trees in memory 
 Reading from EW_nodep.tre 
 'tree(s) from TNT, for data in probor26.tnt'
@@ -194,6 +198,10 @@ Copied legends: "Majority rule tree (from 100 trees, cut 50)"
 Majority rule tree (from 100 trees, cut 50) calculated as tree 100 
 Selecting tree(s) 100,  
 1 trees selected 
+ 
+WARNING: 
+File "reduced_resampling_EW_nodep.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file reduced_resampling_EW_nodep.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
@@ -265,7 +273,7 @@ P-TNT: Spawned job in_parallel (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-in_parallel  0/0     return   10   10            49,144,854          1524    done 
+in_parallel  0/0     return   12   10            46,644,691          1524    done 
 in_parallel  1/0     return   12   10            46,541,814          1524    done 
 in_parallel  2/0     return   11   10            53,790,192          1524    done 
 in_parallel  3/0     return   12   10            45,831,584          1524    done 
@@ -275,7 +283,7 @@ in_parallel  6/0     return   11   10            43,753,425          1524    don
 in_parallel  7/0     return   12   10            44,737,297          1524    done 
 in_parallel  8/0     return   11   10            47,537,507          1524    done 
 in_parallel  9/0     return   12   10            47,172,277          1524    done 
-0:29:27       Totals:      112  100           472,318,112          1524         
+0:34:00       Totals:      114  100           469,817,949          1524         
 Getting results from in_parallel 
 Got results from in_parallel (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -291,6 +299,10 @@ Best score (TBR): 1524.  12 trees found.
 Tree file: EW_dep.tre 
 12 trees saved to EW_dep.tre           
 Closing EW_dep.tre (with 12 trees saved)
+Strict consensus of 12 trees (1 taxa excluded) calculated, as tree 12 
+Tree file: consensus_EW_dep.tre 
+1 trees saved to consensus_EW_dep.tre           
+Closing consensus_EW_dep.tre (with 1 trees saved)
 0 trees in memory 
 Reading from EW_dep.tre 
 'tree(s) from TNT, for data in probor26.tnt'
@@ -348,9 +360,9 @@ Selecting tree(s) 0,
 Suboptimal 1525.000 x 1.000 
 Start swapping from 1 trees (score 1524-3049)... 
 Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
----   TBR        0 of 200    ------      1524         0:00:01    52,623        
+---   TBR        0 of 200    ------      1524         0:00:01    54,111        
 Completed TBR branch-swapping.
-Total rearrangements examined: 52,623. 
+Total rearrangements examined: 54,111. 
 Maxtrees was reached when swapping tree 0.  Didn't swap tree(s) 1-199. 
 Constraints enforced during search. 
 Note: some trees of different length may become identical if collapsed.
@@ -444,6 +456,10 @@ Copied legends: "Majority rule tree (from 100 trees, cut 50)"
 Majority rule tree (from 100 trees, cut 50) calculated as tree 100 
 Selecting tree(s) 100,  
 1 trees selected 
+ 
+WARNING: 
+File "reduced_resampling_EW_dep.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file reduced_resampling_EW_dep.tre 
  
 Majority rule tree (from 100 trees, cut 50) 
