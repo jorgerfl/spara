@@ -1294,7 +1294,7 @@ ggsave(filename = paste(prefix, "sensitivity_plot.svg", sep = ""),
        device = "svg", width = 15, height = 10, units = "cm")
 
 # SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
-# Plot  eIW_nodep_k5 *####
+# Plot  Fig5A eIW_nodep_k5 *####
 input_A <- paste(prefix,"eIW_nodep_k5.tre", sep = "")
 subopt  <- paste(prefix,"suboptimal_eIW_nodep_k5.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
@@ -1343,7 +1343,7 @@ ggsave(plot = f5,
        filename = paste(prefix, "eIW_nodep_k5", ".pdf", sep = ""),
        device = "pdf", units = "cm", height = 25, width = 35)
 
-# Plot  complete EW_dep *#####
+# Plot  Fig5B complete EW_dep *#####
 input_A <- paste(prefix,"consensus_EW_dep.tre", sep = "")
 subopt  <- paste(prefix,"suboptimal_EW_dep.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
@@ -1388,7 +1388,7 @@ ggsave(plot = f5B,
 
 
 
-# Plot  reduced EW_dep *####
+# Plot  FigS2.6 reduced EW_dep *####
 input_A <- paste(prefix,"reduced_consensus_EW_dep.tre", sep = "")
 subopt  <- paste(prefix,"suboptimal_EW_dep.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
