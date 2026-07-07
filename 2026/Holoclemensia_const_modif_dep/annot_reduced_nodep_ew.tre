@@ -1,0 +1,153 @@
+#NEXUS
+begin taxa;
+	dimensions ntax=51;
+	taxlabels
+	Acyon_myctoderos
+	Allqokirus_australis
+	Alphadon_spp
+	Anachlysictis_gracilis
+	Andinodelphys_cochabambensis
+	Arctodictis_munizi
+	Arctodictis_sinclairi
+	Arminiheringia_auceta
+	Asiatherium_reshetovi
+	Asioryctes_nemegtensis
+	Australohyaena_antiquua
+	Borhyaena_tuberata
+	Callistoe_vincei
+	Cladosictis_patagonica
+	Dasyurus_spp
+	Deltatheridium_pretrituberculare
+	Deltatheroides_cretacicus
+	Didelphis_albiventris
+	Didelphodon_vorax
+	Dromiciops_gliroides
+	Eodelphis_browni
+	Eomakhaira_molossus
+	Herpetotherium_fugax
+	Holoclemensia_texana
+	Hondadelphys_fieldsi
+	Kokopellia_juddi
+	Lycopsis_longirostrus
+	Lycopsis_padillai
+	Lycopsis_torresi
+	Lycopsis_viverensis
+	MNHN_SAL_271
+	Maelestes_gobiensis
+	Mayulestes_ferox
+	Metachirus_nudicaudatus
+	Mimoperadectes_spp
+	Monodelphis_spp
+	Paraborhyaena_boliviana
+	Patagosmilus_goini
+	Patene_simpsoni
+	Pediomys_spp
+	Pharsophorus_lacerans
+	Proborhyaena_gigantea
+	Prokennalestes_spp
+	Prothylacynus_patagonicus
+	Pucadelphys_andinus
+	Sipalocyon_gracilis
+	Sminthopsis_crassicaudata
+	Stylocynus_paranensis
+	Thylacinus_cynocephalus
+	'Thylacosmiliformes_gen._et_sp._nov.'
+	Thylacosmilus_atrox
+;
+end;
+
+begin trees;
+	tree tagged_tree = [&U] (Prokennalestes_spp:1.0,((Asioryctes_nemegtensis:1.0,Maelestes_gobiensis:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0,(Holoclemensia_texana:1.0,(Deltatheroides_cretacicus:1.0,Deltatheridium_pretrituberculare:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0,(Kokopellia_juddi:1.0,(Alphadon_spp:1.0,((Eodelphis_browni:1.0,Didelphodon_vorax:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0,((Pediomys_spp:1.0,Asiatherium_reshetovi:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=57]:1.0,((Herpetotherium_fugax:1.0,((Monodelphis_spp:1.0,(Didelphis_albiventris:1.0,Metachirus_nudicaudatus:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0,(Dromiciops_gliroides:1.0,(Sminthopsis_crassicaudata:1.0,(Dasyurus_spp:1.0,Thylacinus_cynocephalus:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=98]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=99]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=71]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=86]:1.0,(Mimoperadectes_spp:1.0,((Pucadelphys_andinus[&mean_bm=0,min_bm=0.019,max_bm=0.113,mean_rga=0.806,min_rga=0.46,max_rga=0.678]:1.0,Andinodelphys_cochabambensis[&mean_bm=0.0585,min_bm=0.019,max_bm=0.113,mean_rga=0.678,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.0585,min_bm=0.019,max_bm=0.113,mean_rga=0.678,min_rga=0.46,max_rga=0.678,support=100]:1.0,(Mayulestes_ferox[&mean_bm=0.3477,min_bm=0.019,max_bm=0.113,mean_rga=0.568,min_rga=0.46,max_rga=0.678]:1.0,Allqokirus_australis[&mean_bm=0.2062,min_bm=0.019,max_bm=0.113,mean_rga=0.46,min_rga=0.46,max_rga=0.678]:1.0,(Patene_simpsoni[&mean_bm=1.3015,min_bm=0.019,max_bm=0.113,mean_rga=0.3825,min_rga=0.46,max_rga=0.678]:1.0,(Prothylacynus_patagonicus[&mean_bm=31.7569,min_bm=0.019,max_bm=0.113,mean_rga=0.17,min_rga=0.46,max_rga=0.678]:1.0,(((Hondadelphys_fieldsi[&mean_bm=3.6523,min_bm=0.019,max_bm=0.113,mean_rga=0.63,min_rga=0.46,max_rga=0.678]:1.0,Stylocynus_paranensis[&mean_bm=31.0092,min_bm=0.019,max_bm=0.113,mean_rga=0.61,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=15.7945,min_bm=0.019,max_bm=0.113,mean_rga=0.61,min_rga=0.46,max_rga=0.678,support=55]:1.0,((MNHN_SAL_271[&mean_bm=4.6898,min_bm=0.019,max_bm=0.113,mean_rga=0.3208,min_rga=0.46,max_rga=0.678]:1.0,Sipalocyon_gracilis[&mean_bm=2.0615,min_bm=0.019,max_bm=0.113,mean_rga=0.33,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=4.6898,min_bm=0.019,max_bm=0.113,mean_rga=0.3208,min_rga=0.46,max_rga=0.678,support=84]:1.0,(Acyon_myctoderos[&mean_bm=15.2031,min_bm=0.019,max_bm=0.113,mean_rga=0.27,min_rga=0.46,max_rga=0.678]:1.0,Cladosictis_patagonica[&mean_bm=6.5508,min_bm=0.019,max_bm=0.113,mean_rga=0.17,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=10.0117,min_bm=0.019,max_bm=0.113,mean_rga=0.27,min_rga=0.46,max_rga=0.678,support=92]:1.0)[&mean_bm=10.0117,min_bm=0.019,max_bm=0.113,mean_rga=0.3115,min_rga=0.46,max_rga=0.678,support=89]:1.0)[&mean_bm=15.7945,min_bm=0.019,max_bm=0.113,mean_rga=0.3115,min_rga=0.46,max_rga=0.678]:1.0,(Lycopsis_torresi[&mean_bm=25.9169,min_bm=0.019,max_bm=0.113,mean_rga=0.3,min_rga=0.46,max_rga=0.678]:1.0,(Lycopsis_padillai[&mean_bm=21.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.29,min_rga=0.46,max_rga=0.678]:1.0,(Lycopsis_longirostrus[&mean_bm=29.7262,min_bm=0.019,max_bm=0.113,mean_rga=0.51,min_rga=0.46,max_rga=0.678]:1.0,Lycopsis_viverensis[&mean_bm=14.4523,min_bm=0.019,max_bm=0.113,mean_rga=0.26,min_rga=0.46,max_rga=0.678]:1.0,((Pharsophorus_lacerans[&mean_bm=26.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.17,min_rga=0.46,max_rga=0.678]:1.0,((Australohyaena_antiquua[&mean_bm=66.9662,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,(Borhyaena_tuberata[&mean_bm=36.36,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,(Arctodictis_munizi[&mean_bm=43.8308,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,Arctodictis_sinclairi[&mean_bm=39.96,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=39.96,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=100]:1.0)[&mean_bm=38.76,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=38.76,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=93]:1.0,(Proborhyaena_gigantea[&mean_bm=200,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,(Callistoe_vincei[&mean_bm=23.1569,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,(Paraborhyaena_boliviana[&mean_bm=31.4585,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,Eomakhaira_molossus[&mean_bm=9.8523,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,Arminiheringia_auceta[&mean_bm=31.4585,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=31.4585,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=31.4585,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=34.2923,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=51]:1.0)[&mean_bm=34.2923,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=54]:1.0)[&mean_bm=26.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.17,min_rga=0.46,max_rga=0.678]:1.0,('Thylacosmiliformes_gen._et_sp._nov.'[&mean_bm=5.52,min_bm=0.019,max_bm=0.113,mean_rga=0.58,min_rga=0.46,max_rga=0.678]:1.0,(Thylacosmilus_atrox[&mean_bm=117.3785,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,(Patagosmilus_goini[&mean_bm=15.9538,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0,Anachlysictis_gracilis[&mean_bm=16.9538,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=16.9538,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=97]:1.0)[&mean_bm=19.4554,min_bm=0.019,max_bm=0.113,mean_rga=0,min_rga=0.46,max_rga=0.678,support=72]:1.0)[&mean_bm=19.4554,min_bm=0.019,max_bm=0.113,mean_rga=0.2025,min_rga=0.46,max_rga=0.678,support=87]:1.0)[&mean_bm=21.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.2025,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=21.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.28,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=21.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.29,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=21.9569,min_bm=0.019,max_bm=0.113,mean_rga=0.3,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=18.8757,min_bm=0.019,max_bm=0.113,mean_rga=0.3023,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=18.8757,min_bm=0.019,max_bm=0.113,mean_rga=0.3023,min_rga=0.46,max_rga=0.678,support=84]:1.0)[&mean_bm=1.3015,min_bm=0.019,max_bm=0.113,mean_rga=0.3825,min_rga=0.46,max_rga=0.678,support=84]:1.0)[&mean_bm=0.3006,min_bm=0.019,max_bm=0.113,mean_rga=0.5182,min_rga=0.46,max_rga=0.678,support=70]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=69]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=97]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678]:1.0)[&mean_bm=0.1548,min_bm=0.019,max_bm=0.113,mean_rga=0.6277,min_rga=0.46,max_rga=0.678,support=100]:1.0);
+end;
+
+begin figtree;
+	set appearance.backgroundColorAttribute="Default";
+	set appearance.backgroundColour=#ffffff;
+	set appearance.branchColorAttribute="User selection";
+	set appearance.branchColorGradient=false;
+	set appearance.branchLineWidth=1.0;
+	set appearance.branchMinLineWidth=0.0;
+	set appearance.branchWidthAttribute="Fixed";
+	set appearance.foregroundColour=#000000;
+	set appearance.hilightingGradient=false;
+	set appearance.selectionColour=#3344c7;
+	set branchLabels.colorAttribute="User selection";
+	set branchLabels.displayAttribute="Branch times";
+	set branchLabels.fontName="Bitstream Charter";
+	set branchLabels.fontSize=8;
+	set branchLabels.fontStyle=0;
+	set branchLabels.isShown=false;
+	set branchLabels.significantDigits=4;
+	set layout.expansion=0;
+	set layout.layoutType="RECTILINEAR";
+	set layout.zoom=0;
+	set legend.attribute=null;
+	set legend.fontSize=10.0;
+	set legend.isShown=false;
+	set legend.significantDigits=4;
+	set nodeBars.barWidth=4.0;
+	set nodeBars.displayAttribute=null;
+	set nodeBars.isShown=false;
+	set nodeLabels.colorAttribute="User selection";
+	set nodeLabels.displayAttribute="Node ages";
+	set nodeLabels.fontName="Bitstream Charter";
+	set nodeLabels.fontSize=8;
+	set nodeLabels.fontStyle=0;
+	set nodeLabels.isShown=false;
+	set nodeLabels.significantDigits=4;
+	set nodeShapeExternal.colourAttribute=null;
+	set nodeShapeExternal.isShown=false;
+	set nodeShapeExternal.minSize=10.0;
+	set nodeShapeExternal.scaleType=Width;
+	set nodeShapeExternal.shapeType=Circle;
+	set nodeShapeExternal.size=4.0;
+	set nodeShapeExternal.sizeAttribute=null;
+	set nodeShapeInternal.colourAttribute=null;
+	set nodeShapeInternal.isShown=false;
+	set nodeShapeInternal.minSize=10.0;
+	set nodeShapeInternal.scaleType=Width;
+	set nodeShapeInternal.shapeType=Circle;
+	set nodeShapeInternal.size=4.0;
+	set nodeShapeInternal.sizeAttribute=null;
+	set polarLayout.alignTipLabels=false;
+	set polarLayout.angularRange=0;
+	set polarLayout.rootAngle=0;
+	set polarLayout.rootLength=100;
+	set polarLayout.showRoot=true;
+	set radialLayout.spread=0.0;
+	set rectilinearLayout.alignTipLabels=false;
+	set rectilinearLayout.curvature=0;
+	set rectilinearLayout.rootLength=100;
+	set scale.offsetAge=0.0;
+	set scale.rootAge=1.0;
+	set scale.scaleFactor=1.0;
+	set scale.scaleRoot=false;
+	set scaleAxis.automaticScale=true;
+	set scaleAxis.fontSize=8.0;
+	set scaleAxis.isShown=false;
+	set scaleAxis.lineWidth=1.0;
+	set scaleAxis.majorTicks=1.0;
+	set scaleAxis.minorTicks=0.5;
+	set scaleAxis.origin=0.0;
+	set scaleAxis.reverseAxis=false;
+	set scaleAxis.showGrid=true;
+	set scaleBar.automaticScale=true;
+	set scaleBar.fontSize=10.0;
+	set scaleBar.isShown=true;
+	set scaleBar.lineWidth=1.0;
+	set scaleBar.scaleRange=0.0;
+	set tipLabels.colorAttribute="User selection";
+	set tipLabels.displayAttribute="Names";
+	set tipLabels.fontName="Bitstream Charter";
+	set tipLabels.fontSize=8;
+	set tipLabels.fontStyle=0;
+	set tipLabels.isShown=true;
+	set tipLabels.significantDigits=4;
+	set trees.order=false;
+	set trees.orderType="increasing";
+	set trees.rooting=false;
+	set trees.rootingType="User Selection";
+	set trees.transform=false;
+	set trees.transformType="cladogram";
+end;
+

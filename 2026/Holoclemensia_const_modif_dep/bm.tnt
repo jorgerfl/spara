@@ -75,7 +75,7 @@ var : size counter observed_state scored_max_rga scored_max_bm miss_cel ;
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
-proc reduced_consensus_EW_dep.tre;
+proc reduced_consensus_EW_nodep.tre;
 
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
@@ -152,7 +152,7 @@ endtrav
 /* ---------------------------------------------- */
 /* 3 step : read tree with support values as tags */
 /* ---------------------------------------------- */
-proc [reduced_resampling_EW_dep.tre; 
+proc [reduced_resampling_EW_nodep.tre; 
 loop =ntag 0 nnodes[1]
 	if(#ntag != root)
 		if(ttaghei[#ntag])
@@ -206,6 +206,6 @@ loop =nodito 0 nnodes[0]
 	stop 
 ttag);
 taxna=;
-export < annot_reduced_dep_ew.tre;
+export < annot_reduced_nodep_ew.tre;
 cd;
 proc/; 

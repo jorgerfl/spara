@@ -582,21 +582,4 @@ force + [{Dasyuromorpha}] [{Metatheria}] ;
 const = ; 
 force ;
 
-
-run probor_searches.run 1 1;
-
-procedure /;
-
-p eIW_dep_k5.tre ;
-sco ; 
-tpl ; 
-subo 1x0;
-bb=fillonly ;
-sort ; sco ; tsave * suboptimal.tre ; save 1.10 ; tsave /;  subo 0x0;
-
-procedure /;
-
-run probor_searches.run 1 X;
-
-procedure /;
-
+procedure / ;
