@@ -749,18 +749,19 @@ subopt  <- paste(prefix,"suboptimal.tre", sep = "")
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
 my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
 
-# Llamar a la función con processed_data
-resultado <- generate_dated_tree(
-  processed_data = my_processed_data,
-  wildcards = NA,  # Si no tienes wildcards para eliminar
-  date_treatment = "minMax",
-  typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
-  sampletime = 70,  # Número de árboles a generar por timePaleoPhy
-  vartime = 3,     # Varianza temporal
-  add_terminal = F,
-  outgroup = "Prokennalestes_spp"
-)
+# Deprecated
+# resultado <- generate_dated_tree(
+#   processed_data = my_processed_data,
+#   wildcards = NA,  # Si no tienes wildcards para eliminar
+#   date_treatment = "minMax",
+#   typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
+#   sampletime = 70,  # Número de árboles a generar por timePaleoPhy
+#   vartime = 3,     # Varianza temporal
+#   add_terminal = F,
+#   outgroup = "Prokennalestes_spp"
+# )
 
+# Iterative call to dating wrapper function
 resultado <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
  
 #resultado_var2.85_samp10 <- resultado
@@ -1045,7 +1046,7 @@ ggsave(filename = paste(prefix, "rgabm_ramasproporcionales__blah.pdf", sep = "")
        device = "pdf", width = 40, height = 25, units = "cm")
 
 
-#ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ###
+#ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ####
 
 # Alternative: prune non-mapped nodes ####
 #check nodes
