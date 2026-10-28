@@ -1,0 +1,7 @@
+#NEXUS
+
+begin trees ; 
+tree tagged_tree = [&U] 
+(Prokennalestes_spp ,(Holoclemensia_texana ,(Asioryctes_nemegtensis ,Maelestes_gobiensis )99,(Kokopellia_juddi ,(Deltatheroides_cretacicus ,Deltatheridium_pretrituberculare )100,(Alphadon_spp ,(Mimoperadectes_spp ,(Eodelphis_browni ,Didelphodon_vorax )100,(Pediomys_spp ,Asiatherium_reshetovi )57,(Herpetotherium_fugax ,((Monodelphis_spp ,(Didelphis_albiventris ,Metachirus_nudicaudatus )99)100,(Dromiciops_gliroides ,(Sminthopsis_crassicaudata ,(Dasyurus_spp ,Thylacinus_cynocephalus )99)100)99)75)91,((Pucadelphys_andinus ,Andinodelphys_cochabambensis )100,(Mayulestes_ferox ,Allqokirus_australis ,(Patene_simpsoni ,(Lycopsis_longirostrus ,Lycopsis_padillai ,Lycopsis_torresi ,Lycopsis_viverensis ,Prothylacynus_patagonicus ,Pharsophorus_lacerans ,Pampacynus_pascuali ,(Hondadelphys_fieldsi ,Stylocynus_paranensis )69,(Sallacyon_hoffstetteri ,(MNHN_SAL_271 ,Sipalocyon_gracilis )61,(Acyon_myctoderos ,Cladosictis_patagonica )89)64,(Callistoe_vincei ,Paraborhyaena_boliviana ,Proborhyaena_gigantea ,Eomakhaira_molossus ,Arminiheringia_auceta ,(Borhyaena_tuberata ,(Australohyaena_antiquua ,(Arctodictis_munizi ,Arctodictis_sinclairi )100)50)96)53,(Thylacosmiliformes_gen._et_sp._nov. ,(Thylacosmilus_atrox ,(Patagosmilus_goini ,Anachlysictis_gracilis )98)70)87)91)88)78)77)53)97)51)100);
+
+end ; 

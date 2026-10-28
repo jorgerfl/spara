@@ -5,9 +5,6 @@ var  - ;
 var : sval wild_counter extras ;
 
 
-goto eqw 1 1;
-proc/;
-
 
 
 /* ==================================================== *\
@@ -24,28 +21,51 @@ proc/;
 || Likewise, when giving an argument, you can set two	 ||
 || alternative constraints: with Holoclemensia as a      ||
 || Metatheria (arg 1) or floating across the tree (2)    ||
+||														 ||
+|| If no arguments are given, it runs with Holoclemensia ||
+|| as a Metatheria and tree searches are serially run. 	 ||
+||														 ||
+|| Last updated in Oct 26th (2026)						 || 
 \* ===================================================== */
 
 
 
-Label imp;
-log SEARCHES_OUTPUT_%1.log;
 
-quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
-taxcode - ; 
-
-quote &10 NOTE. SEARCHES ARE RUN WITH THE FOLLOWING CONSTRAINTS:&10;
-if(%1 == 1)
+if(!argnumber)
 	force + [{Dasyuromorpha}] [{Metatheria}] ;
 	const = ; 
 	force ;
-else if (%1 == 2)
-	force + [{Dasyuromorpha}] [{Metatheria_excluding_Holoclemensia} (Holoclemensia_texana)]  ;
-	const = ; 
-	force ;
-end end
 
-/* Implied weighting */
+	quote &10
+	--The script was given no argument--
+	It will run with the default settings: Holoclemensia within Metatheria and tree searches run in series.
+	Keep in mind the dataset has dependencies and tree searches will take a while before completing.
+	&10&10
+	;
+
+	log SEARCHES_OUTPUT_NOARGS.log;
+		quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
+		taxcode - ; 
+else
+
+	quote &10 NOTE. SEARCHES ARE RUN WITH THE FOLLOWING CONSTRAINTS:&10;
+	if(%1 == 1)
+		force + [{Dasyuromorpha}] [{Metatheria}] ;
+		const = ; 
+		force ;
+	else if (%1 == 2)
+		force + [{Dasyuromorpha}] [{Metatheria_excluding_Holoclemensia} (Holoclemensia_texana)]  ;
+		const = ; 
+		force ;
+	end end
+
+	log SEARCHES_OUTPUT_%1.log;
+		quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
+		taxcode - ; 
+end
+
+Label imp; /* Implied weighting */
+
 quote &10&10;
 quote =======================================================&10;
 quote TREE SEARCHES UNDER IMPLIED WEIGHTING&10;
@@ -53,6 +73,7 @@ quote =======================================================&10;
 quote &10;
 	loop =eIW 0 1
 
+						/* when #eIW is zero, it runs without dependencies */
 		if(!#eIW)
 			xlinks ] ; /* deactivates dependencies */
 			quote &10 ======== Dependencies deactivated ======== &10 ; 
@@ -66,7 +87,7 @@ quote &10;
 			k0 ; 
 			
 			rseed * ;			
-							/* searches */
+							/* searches : if argument two given, run in parallel */
 			if(argnumber == 2)
 				ptnt timeout 900 ;
 				ptnt begin in_parallel 10 = xm = replic 100 hit 10 drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
@@ -96,7 +117,7 @@ quote &10;
 								end
 							stop
 				silent - all ; 
-				if('wild_counter')
+				if('wild_counter') /* at least one taxon is wildcard? Then prune */
 					ne * /{10} ;
 			
 									/* save trees to parenthetical format */
@@ -118,29 +139,37 @@ quote &10;
 				end
 			end			
 
+							/* plot (just to check) the last tree in memory (whether the consensus [might be pruned or not] or the single most optimal tree */
+			tplot /;  	 
 
-			tplo/; 
-
-							/* Quickly inferring suboptimal for posterior time calibrating */
+							/* 
+							Quickly inferring suboptimal for posterior time calibrating--
+								This is done by performing TBR on a single most optimal tree (still the calibration [an R script] uses all the optimal topologies as well as the suboptimal ones).
+								The goal is just to have a sample of suboptimals (otherwise it is computationally demanding durnig the calibration)
+							*/
 			tch 0;
 			set extras (score[0]+1) ;
 			subo 'extras'x1 ;
 			bb=fillonly ;
+			tch 1. ;
+			tgroup - 0 ; tgroup =0 *10; /* keep 10 suboptimal topologies randomly chosen from the total set */
 				if(!#eIW)
-					tsave * suboptimal_eIW_nodep_k#concav.tre ; save 1.10 ; tsave /;
+					tsave * suboptimal_eIW_nodep_k#concav.tre ; save ; tsave /;
 				else
-					tsave * suboptimal_eIW_dep_k#concav.tre ; save 1.10 ; tsave /;
+					tsave * suboptimal_eIW_dep_k#concav.tre ; save ; tsave /;
 				end
 			subo 0x0;
 			
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
 			ttag - ; k0 ; hold 200/200; 
-			resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
-				tch 1. ; tv > . ;
+			resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;	/* Pseudoreplicate trees are saved in parenthetic format */
+				tch 1. ;
+				tv > . ; /* copy pseudoreplicates to the tree vault */
 				ttag = ; 
 				 majo ;
 				 majo * ; tch / ;
+				 									/* Frequency values copied to nodes in a majority-rule consensus and then exported in nexus format */
 				 	loop =sup (ntax+1) nnodes[0]
 						if( (#sup != root) && (ttaghei[#sup]) )
 							set sval ($ttag #sup) ;
@@ -154,6 +183,7 @@ quote &10;
 						export < resampling_eIW_dep_k#concav.tre;
 					end
 				ttag- ; 
+
 			if('wild_counter')
 				k0; tv < ;
 				ttag = ;
@@ -173,13 +203,14 @@ quote &10;
 						export < reduced_resampling_eIW_dep_k#concav.tre;
 					end
 			end
+
 			ttag ; ttag - ;
 			k0;
 		stop
 	stop
 
 log/;
-
+proc/;
 
 
 /* Equal weighting */

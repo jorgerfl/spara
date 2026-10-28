@@ -1,0 +1,496 @@
+macro = ; 
+lquote = ; lquote [ ;
+var  - ;
+var : sval wild_counter extras ;
+
+
+
+
+/* ================================================================================ *\
+|| This scripts performs tree searches under three       	 				 		||
+|| concavities of extended implied weighting (5,10,15)   	 				 		||
+|| and equal weighting. Analyses are performed 			 	 				 		||
+|| by considering dependencies or not.					 	 				 		||
+|| For each analysis, TNT will attempt to find wildcards 	 				 		||
+|| whenever multiple optimal trees are found.            	 				 		||
+||														 	 				 		||
+|| If you are using a PVM version, the script can run in 	 				 		||
+|| parallel. Three arguments MUST be given:    				 	 				 	||
+||																					||
+|| "run probor_searches.run X Y Z"						 	 				 		||
+||																					||
+|| The first argument (X), you sets two alternative constraints:	 		 		||
+|| "0" Holoclemensia as a Metatheria,   				 							||
+|| "1" Holoclemensia floating across the tree.		    	 				 		||
+||																			 		||
+|| The second argument (Y) can take two values:										||
+|| "0" runs under equal weighting,													||
+|| "1" runs under implied weighting.												||
+||																					||
+|| The third arguments (Z) can take two values:										||
+|| "0" runs sequentially,															||
+|| "1" runs in parallel (you should have PVM installed) 							||
+|| 																					||
+||														 	 				 		||
+|| If no arguments are given, an error message is printed. 	 				 		||
+||														 	 				 		||
+||															 				 		||
+|| Last update: Oct 26th (2026)						 	 				 			||
+||																					|| 
+\* ================================================================================ */
+
+
+
+
+if(argnumber < 3)
+	cls; clb;
+	quote &10
+	--The script was given no argument--
+	Please provide three arguments.
+		
+		**run probor_searches.run X Y Z** 
+			where:
+			
+			X can be 0/1 (Holoclemensia constrained within Metatheria(0) or floating (1) )
+			Y can be 0/1 (runs under equal weighting (0) or implied weighting (1) )
+			Z can be 0/1 (runs sequentially (0) or in parallel (1) )
+
+	NB1. Tree searches run with dependencies can take a while - consider running in parallel.
+	NB2. Dependencies are activated and deactivated automatically.
+	
+	Ciao &10&10
+	;
+
+	xwip;
+	macro -; 
+	proc/;
+ 
+else
+
+	goto = %0;
+
+	quote &10 NOTE. SEARCHES ARE RUN WITH THE FOLLOWING CONSTRAINTS:&10;
+
+	if(%1 == 0)
+		force + [{Dasyuromorpha}] [{Metatheria}] ;
+		const = ; 
+
+		force ;
+	
+
+		if(%2 == 1)
+			goto imp %1 %2 %3;
+			cd .. ;
+			proc/;
+		else if(%2 == 0) 
+			goto eqw %1 %2 %3;
+			cd .. ;
+			proc/;
+		end end
+
+	else if (%1 == 1)
+
+		force + [{Dasyuromorpha}] [{Metatheria_excluding_Holoclemensia} (Holoclemensia_texana)]  ;
+		const = ; 
+		force ;
+
+		if(%2 == 1)
+			goto imp %1 %2 %3;
+			cd .. ;
+			proc/;
+		else if(%2 == 0) 
+			goto eqw %1 %2 %3;
+			cd .. ;
+			proc/;
+		end end
+
+	end end
+
+
+end
+
+
+/* =========================================================================== */
+/* =========================================================================== */
+/* =========================================================================== */
+/* =========================================================================== */
+/* =========================================================================== */
+
+
+Label imp; /* Implied weighting */
+if(%1 == 0)
+	cd holoclemensia_const;
+else
+	if(%1 == 1)
+		cd holoclemensia_float;
+	end
+end	
+
+log SEARCHES_OUTPUT_eIW_%1.log;
+quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
+taxcode - ; 
+
+quote &10&10;
+quote =======================================================&10;
+quote TREE SEARCHES UNDER IMPLIED WEIGHTING&10;
+quote =======================================================&10;
+quote &10;
+	loop =eIW 0 1
+		silent - all ;
+		k0 ; tv - ; 
+
+						/* when #eIW is zero, it runs without dependencies */
+		if(!#eIW)
+			xlinks ] ; /* deactivates dependencies */
+			quote &10 ======== Dependencies deactivated ======== &10 ; 
+		else
+			xlinks ] ; /* activates dependencies */
+			quote &10 ========= Dependencies activated ========= &10 ; 
+		end	
+
+		loop =concav 5+5 15 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
+			
+			k0 ; 
+			
+			rseed * ;			
+							/* searches : if argument two given, run in parallel */
+			if(%3 == 1)
+
+				if(!#eIW)
+					ptnt begin nodep_k#concav 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+				else
+					ptnt begin dep_k#concav 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+				end
+
+				unique ; best ; bbreak ; 
+
+			else if(%3 == 0)
+				xmult = hit 50 drift 20 noratchet chklevel 1 level 5 ; bb ;
+			end end
+			
+							/* save trees to parenthetical format */
+			if(!#eIW)
+				tsave * eIW_nodep_k#concav.tre ; save ; tsave / ;
+			else
+				tsave * eIW_dep_k#concav.tre ; save ; tsave / ;
+			end
+			
+							/* attempts to find prunable wildcards to improve resolution of the consensus */
+			set wild_counter 0 ;
+			if(ntrees > 0)
+				agroup - 10 ; 
+				silent = all ;	
+				prunnelsen =3 / >10 ;
+							loop =wildcards 0 ntax
+								if(isinagroup[10 #wildcards])
+									set wild_counter ++ ;
+									quote :Unstable taxon = $taxon #wildcards;
+									quote :&10 ;
+								end
+							stop
+				silent - all ; 
+				if('wild_counter') /* at least one taxon is wildcard? Then prune */
+					ne * /{10} ;
+			
+									/* save trees to parenthetical format */
+								if(!#eIW)
+									tsave * reduced_consensus_eIW_nodep_k#concav.tre ;  save / ; tsave / ;
+								else
+									tsave * reduced_consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
+								end
+					quote &10 *** Reduced Consensus saved *** &10 ; 
+				else
+					ne * ;
+					set extras ntrees ;
+						if(!#eIW)
+							tsave * consensus_eIW_nodep_k#concav.tre ; save / ; tsave / ;
+						else
+							tsave * consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
+						end
+					quote &10 *** Consensus saved *** &10 ;  
+				end
+			end			
+
+							/* plot (just to check) the last tree in memory (whether the consensus [might be pruned or not] or the single most optimal tree */
+			tplot /;  	 
+
+							/* 
+							Quickly inferring suboptimal for posterior time calibrating--
+								This is done by performing TBR on a single most optimal tree (still the calibration [an R script] uses all the optimal topologies as well as the suboptimal ones).
+								The goal is just to have a sample of suboptimals (otherwise it is computationally demanding durnig the calibration)
+							*/
+										
+			tch 0;
+			set extras (score[0]+1) ;
+			subo 'extras'x1 ;
+			bb=fillonly ;
+			tch 1.10 ;  /* keep 10 suboptimal topologies randomly chosen from the total set */
+				if(!#eIW)
+					tsave * suboptimal_eIW_nodep_k#concav.tre ; save ; tsave /;
+				else
+					tsave * suboptimal_eIW_dep_k#concav.tre ; save ; tsave /;
+				end
+			subo 0 x 0 ;
+			
+
+							/* Performing resampling under symmatric resampling and not giving zerowt*/
+			ttag - ; k0 ; 
+			silent - all ;
+
+			resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;	/* Pseudoreplicate trees are saved in parenthetic format */
+
+			tch 1. ; tv > . ; /* copy pseudoreplicates to the tree vault */
+			
+			if(!'wild_counter') /* if there arenot wildcards..just proceed... */
+
+				ttag = ; 
+				majo ;
+				majo * ; tch / ;
+				 									/* Frequency values copied to nodes in a majority-rule consensus and then exported in nexus format */
+				 	loop =sup (ntax+1) nnodes[0]
+						if( (#sup != root) && (ttaghei[#sup]) )
+							set sval ($ttag #sup) ;
+							ttag < #sup ;
+							ttag +#sup 'sval';
+						end
+					stop
+					if(!#eIW)
+						export < resampling_eIW_nodep_k#concav.tre;
+					else
+						export < resampling_eIW_dep_k#concav.tre;
+					end
+
+				ttag ; 
+
+			else /* otherwise...prune before printing frequency */
+				
+				ttag = ;
+				quote &10 *** The Following resampling tree is to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
+				pruntax/{10};
+				majo ; majo * ; tch / ;
+					loop =sup (ntax+1) nnodes[0]
+						if( (#sup != root) && (ttaghei[#sup]) )
+							set sval ($ttag #sup) ;
+							ttag < #sup ;
+							ttag +#sup 'sval';
+						end
+					stop
+					if(!#eIW)
+						export < reduced_resampling_eIW_nodep_k#concav.tre;
+					else
+						export < reduced_resampling_eIW_dep_k#concav.tre;
+					end
+
+				ttag ;
+			end
+
+			ttag - ;
+			k0;
+		stop
+	stop
+
+log/;
+proc/;
+
+
+/* Equal weighting */
+Label eqw;
+if(%1 == 0)
+	cd holoclemensia_const;
+else
+	if(%1 == 1)
+		cd holoclemensia_float;
+	end
+end	
+
+log SEARCHES_OUTPUT_EW_%1.log;
+quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
+taxcode - ; 
+
+quote &10;
+quote =======================================================&10;
+quote TREE SEARCHES UNDER EQUAL WEIGHTING&10;
+quote =======================================================&10;
+pi - ;
+xlinks ] ; /* deactivates dependencies */
+quote &10 ======== Dependencies deactivated ======== &10 ; 
+rseed * ; k0 ; tv - ;
+
+						/* searches */
+		if(%3 == 1)
+			ptnt begin EW_nodep 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+			unique ; best ; bbreak ; 
+		else if(%3 == 0)
+			xmult = hit 50 drift 20 noratchet chklevel 1 level 5 ; bb ;
+		end end
+		tsave * EW_nodep.tre ; save ; tsave / ;
+		ne * ; tsave * consensus_EW_nodep.tre ; save / ; tsave / ;		
+		k0 ; p EW_nodep.tre ;
+
+
+						/* attempts to find prunable wildcards to improve resolution of the consensus */
+		if(ntrees > 0)
+
+			set wild_counter 0 ;
+			agroup - 10 ; 
+			silent = all ;
+			prunnelsen =3 / >10 ;
+						loop =wildcards 0 ntax
+							if(isinagroup[10 #wildcards])
+								set wild_counter ++ ;
+								quote :Unstable taxon = $taxon #wildcards;
+								quote :&10 ;
+							end
+						stop
+			silent - all ; 
+			if('wild_counter')
+				agroup ;
+				ne * /{10} ;
+	
+					/* save trees to parenthetical format */
+				tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
+				quote &10 *** Reduced Consensus saved *** &10 ; 
+			else
+				ne * ;
+				tsave * consensus_EW_nodep.tre ;  save / ; tsave / ;
+				quote &10 *** Consensus saved *** &10 ; 
+			end
+	
+
+		end
+
+							/* Quickly inferring suboptimal for posterior time calibrating */
+		tch 0;
+		set extras (score[0]+1) ;
+		subo 'extras'x1 ;
+		bb=fillonly ;
+		tsave * suboptimal_EW_nodep.tre ; save 1.10 ; tsave /;
+		subo 0x0;
+
+							/* Performing resampling under symmatric resampling and not giving zerowt*/
+		ttag - ; k0 ; tv - ;
+		resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;
+			tch 1. ; tv > . ;
+			ttag = ; 
+			 majo ;
+			 majo * ; tch / ;
+			 	loop =sup (ntax+1) nnodes[0]
+					if( (#sup != root) && (ttaghei[#sup]) )
+						set sval ($ttag #sup) ;
+						ttag < #sup ;
+						ttag +#sup 'sval';
+					end
+				stop
+				export < resampling_EW_nodep.tre ;
+			ttag- ; 
+		if('wild_counter')
+			k0; tv < ;
+			ttag = ;
+			quote &10 *** The Following resampling tree is to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
+			pruntax/{10};
+			majo ; majo * ; tch / ;
+			loop =sup (ntax+1) nnodes[0]
+					if( (#sup != root) && (ttaghei[#sup]) )
+						set sval ($ttag #sup) ;
+						ttag < #sup ;
+						ttag +#sup 'sval';
+					end
+				stop
+			export < reduced_resampling_EW_nodep.tre ;		
+		end
+		ttag ; ttag - ; k0;
+
+
+
+xlinks [ ; /* activates dependencies */
+quote &10 ========= Dependencies activated ========= &10 ; 
+rseed * ; k0 ; tv - ; 
+
+				/* searches */
+		if(%3 == 1)
+			ptnt begin EW_dep 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
+			unique ; best ; bbreak ; 
+		else if(%3 == 0)
+			xmult = hit 50 drift 20 noratchet chklevel 1 level 5 ; bb ;
+		end end
+		tsave * EW_dep.tre ; save ; tsave / ;
+		ne * ; tsave * consensus_EW_dep.tre ; save / ; tsave / ;		
+		k0 ;
+		p EW_dep.tre ;
+
+
+						/* attempts to find prunable wildcards to improve resolution of the consensus */
+		if(ntrees > 0)
+			set wild_counter 0 ;
+			agroup - 10 ; 
+			silent = all ;
+			prunnelsen =3 / >10 ;
+						loop =wildcards 0 ntax
+							if(isinagroup[10 #wildcards])
+								set wild_counter ++ ;
+								quote :Unstable taxon = $taxon #wildcards;
+								quote :&10 ;
+							end
+						stop
+			silent - all ; 
+			if('wild_counter')
+				agroup ;
+				ne * /{10} ;
+	
+					/* save trees to parenthetical format */
+				tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ; 
+				quote &10 *** Reduced Consensus saved *** &10 ; 
+			else 
+				ne * ;
+				tsave * consensus_EW_dep.tre ; save / ; tsave / ; 
+				quote &10 *** Consensus saved *** &10 ; 
+			end 
+	
+
+		end 
+
+							/* Quickly inferring suboptimal for posterior time calibrating */
+		tch 0;
+		set extras (score[0]+1) ;
+		subo 'extras'x1 ;
+		bb=fillonly ;
+		tsave * suboptimal_EW_dep.tre ; save 1.10 ; tsave /;
+		subo 0x0;
+
+							/* Performing resampling under symmatric resampling and not giving zerowt*/
+		ttag - ; k0 ; tv - ;
+		resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;
+			tch 1. ; tv > . ;
+			ttag = ; 
+			 majo ;
+			 majo * ; tch / ;
+			 	loop =sup (ntax+1) nnodes[0]
+					if( (#sup != root) && (ttaghei[#sup]) )
+						set sval ($ttag #sup) ;
+						ttag < #sup ;
+						ttag +#sup 'sval';
+					end
+				stop
+				export < resampling_EW_dep.tre ;
+			ttag- ; 
+		if('wild_counter') 
+			k0; tv < ;
+			ttag = ;
+			quote &10 *** The Following resampling tree is to be saved as a reduced majority rule tree (unstable taxa pruned) in Nexus format *** &10 ;
+			pruntax/{10};
+			majo ; majo * ; tch / ;
+			loop =sup (ntax+1) nnodes[0]
+					if( (#sup != root) && (ttaghei[#sup]) )
+						set sval ($ttag #sup) ;
+						ttag < #sup ;
+						ttag +#sup 'sval';
+					end
+				stop
+			export < reduced_resampling_EW_dep.tre ;		
+		end
+		ttag ; ttag - ; k0;
+
+
+log / ;
+silent - all ;
+procedure / ;
