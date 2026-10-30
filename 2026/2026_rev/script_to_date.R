@@ -425,11 +425,18 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                 sampletime = 10,  
                                 vartime = 1,
                                 add_terminal = F,     
-                                outgroup = "Prokennalestes_spp") {
+                                outgroup = "Prokennalestes_spp",
+                                node_constraints = NULL) {
   
   # ============================================================================
   # PASO 0: VERIFICAR Y NORMALIZAR LA ESTRUCTURA DE DATOS
   # ============================================================================
+
+  if (!is.null(node_constraints)) {
+    ok <- vapply(node_constraints, function(x)
+      is.list(x) && !is.null(x$taxa) && is.numeric(x$age), logical(1))
+    if (!all(ok)) stop("Each node_constraint must be list(taxa = c(...), age = number)")
+  }
   
   # Manejar optimal_tree (puede ser phylo o multiPhylo)
   if (inherits(processed_data[["reference_trees"]][["optimal_tree"]], "phylo")) {
@@ -484,6 +491,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                  timeData = processed_data$rangeCont, 
                                  type = typedate,
                                  add.term = add_terminal,
+                                 node.mins = build_node_mins(tree_i, node_constraints),
                                  plot = FALSE)
     
     dated_trees <- append(dated_trees, tree_i_dated)
@@ -506,6 +514,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                    timeData = processed_data$rangeCont, 
                                    type = typedate,
                                    add.term = add_terminal, 
+                                   node.mins = build_node_mins(tree_i, node_constraints),
                                    plot = FALSE)
       
       dated_trees <- append(dated_trees, tree_i_dated)
@@ -514,6 +523,9 @@ generate_dated_tree <- function(processed_data = my_processed_data,
   }
   
   cat("\nTotal de árboles datados:", length(dated_trees), "\n")
+  
+  #verify constraints
+  constraint_check <- check_node_constraints(dated_trees, node_constraints)
   
   # ============================================================================
   # PASO 2: ELIMINAR WILDCARDS (SI LOS HAY)
@@ -575,6 +587,7 @@ generate_dated_tree <- function(processed_data = my_processed_data,
                                   timeData = processed_data$rangeCont, 
                                   type = typedate,
                                   add.term = add_terminal, 
+                                  node.mins = build_node_mins(reference_tree, node_constraints),
                                   plot = FALSE)
   
   dated_reference_tibble <- as_tibble(dated_reference[[1]])
@@ -659,7 +672,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
               reference_tree = reference_tree,
               fadlad = processed_data$rangeCont,
               matching_matrix = final_mat,
-              n_optimal_trees = n_optimal))
+              n_optimal_trees = n_optimal),
+              constraint_check = constraint_check)
 }
 
 # Iterative call to dating
@@ -671,7 +685,8 @@ dated_tree_iterative <- function(my_processed_data,
                                  sampletime = 70,
                                  vartime = 3,
                                  add_terminal = FALSE,
-                                 outgroup = "Prokennalestes_spp") {
+                                 outgroup = "Prokennalestes_spp",
+                                 node_constraints = NULL) {
   
   counter_checker <- 0
   success <- FALSE
@@ -688,7 +703,8 @@ dated_tree_iterative <- function(my_processed_data,
       sampletime = sampletime,
       vartime = vartime,
       add_terminal = add_terminal,
-      outgroup = outgroup
+      outgroup = outgroup,
+      node_constraints = node_constraints
     )
     
     # 2. Check terminals within FAD-LAD
@@ -720,8 +736,98 @@ dated_tree_iterative <- function(my_processed_data,
   ))
 }
 
+# Builds a node.mins vector for ONE tree from clade-based constraints.
+# node_constraints: list of list(taxa = c(...), age = X). Use taxa = "root" for the root.
+build_node_mins <- function(tree, node_constraints) {
+  if (is.null(node_constraints) || length(node_constraints) == 0) return(NULL)
+  
+  n_tip <- length(tree$tip.label)
+  node_mins <- rep(NA_real_, tree$Nnode)
+  
+  for (k in seq_along(node_constraints)) {
+    taxa <- node_constraints[[k]]$taxa
+    age  <- node_constraints[[k]]$age
+    
+    if (identical(taxa, "root")) {
+      node <- n_tip + 1
+    } else {
+      absent <- setdiff(taxa, tree$tip.label)
+      if (length(absent) > 0) {
+        warning("Constraint ", k, ": taxa not in tree (skipped): ",
+                paste(absent, collapse = ", "))
+        next
+      }
+      node <- ape::getMRCA(tree, taxa)
+      # Only apply if the taxa form a clade in THIS tree (matters for suboptimal trees)
+      n_desc <- length(ape::extract.clade(tree, node)$tip.label)
+      if (is.null(node) || n_desc != length(unique(taxa))) {
+        warning("Constraint ", k, ": taxa are not monophyletic in this tree (skipped)")
+        next
+      }
+    }
+    
+    idx <- node - n_tip   # position in node.mins
+    node_mins[idx] <- if (is.na(node_mins[idx])) age else max(node_mins[idx], age)
+  }
+  
+  if (all(is.na(node_mins))) return(NULL)
+  node_mins
+}
+
+# Reports the final age of each constrained node across all dated trees
+check_node_constraints <- function(dated_trees, node_constraints, tol = 1e-6) {
+  if (is.null(node_constraints) || length(node_constraints) == 0) return(NULL)
+  if (inherits(dated_trees, "phylo")) dated_trees <- list(dated_trees)
+  
+  rows <- vector("list", length(node_constraints))
+  
+  for (k in seq_along(node_constraints)) {
+    taxa   <- node_constraints[[k]]$taxa
+    target <- node_constraints[[k]]$age
+    ages   <- rep(NA_real_, length(dated_trees))
+    
+    for (t in seq_along(dated_trees)) {
+      tr    <- dated_trees[[t]]
+      n_tip <- length(tr$tip.label)
+      
+      if (identical(taxa, "root")) {
+        node <- n_tip + 1
+      } else {
+        if (!all(taxa %in% tr$tip.label)) next
+        node <- ape::getMRCA(tr, taxa)
+        if (is.null(node)) next
+        # skip trees where the taxa are not a clade
+        if (length(ape::extract.clade(tr, node)$tip.label) != length(unique(taxa))) next
+      }
+      ages[t] <- unname(paleotree::dateNodes(tr)[node])
+    }
+    
+    ok <- !is.na(ages)
+    rows[[k]] <- data.frame(
+      constraint  = if (identical(taxa, "root")) "root" else paste(taxa, collapse = "+"),
+      min_age_set = target,
+      n_trees     = sum(ok),
+      n_satisfied = sum(ages[ok] >= target - tol),
+      final_min   = if (any(ok)) round(min(ages[ok]), 3) else NA,
+      final_median= if (any(ok)) round(median(ages[ok]), 3) else NA,
+      final_max   = if (any(ok)) round(max(ages[ok]), 3) else NA,
+      stringsAsFactors = FALSE
+    )
+  }
+  
+  out <- do.call(rbind, rows)
+  
+  cat("\n=== NODE CONSTRAINT CHECK ===\n")
+  print(out, row.names = FALSE)
+  if (any(out$n_trees < length(dated_trees)))
+    cat("\nNote: n_trees < total trees means the clade was not monophyletic (or taxa were missing) in some trees.\n")
+  if (any(out$n_satisfied < out$n_trees))
+    warning("Some constrained nodes are younger than their minimum age.")
+  out
+}
+
 # Preliminary ####
-prefix  <- "2026/Holoclemensia_const_modif_dep/"
+prefix  <- "/holoclemensia_const/"
 inferior_limit = (-150)
 # 1. Create the data frame for the rectangles
 rect_data <- data.frame(
@@ -745,24 +851,20 @@ my_alpha = 0.55
 
 #date
 input_A <- paste(prefix,"eIW_dep_k5.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal.tre", sep = "") 
+subopt  <- paste(prefix,"suboptimal_eIW_dep_k5.tre", sep = "") 
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
 my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
 
-# Deprecated
-# resultado <- generate_dated_tree(
-#   processed_data = my_processed_data,
-#   wildcards = NA,  # Si no tienes wildcards para eliminar
-#   date_treatment = "minMax",
-#   typedate = "mbl",  # o "mbl" dependiendo de lo que necesites
-#   sampletime = 70,  # Número de árboles a generar por timePaleoPhy
-#   vartime = 3,     # Varianza temporal
-#   add_terminal = F,
-#   outgroup = "Prokennalestes_spp"
-# )
-
 # Iterative call to dating wrapper function
-resultado <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+resultado <- dated_tree_iterative(
+  my_processed_data = my_processed_data,
+  vartime           = 3,
+  outgroup          = "Prokennalestes_spp",
+  node_constraints  = list(
+    list(taxa = "root", age = 100),                    # root at least 100 Ma
+    list(taxa = c("Taxon_A", "Taxon_B"), age = 80)     # MRCA of A + B at least 80 Ma
+  )
+)
  
 #resultado_var2.85_samp10 <- resultado
 #resultado_var2.9_samp70 <- resultado
