@@ -672,8 +672,8 @@ generate_dated_tree <- function(processed_data = my_processed_data,
               reference_tree = reference_tree,
               fadlad = processed_data$rangeCont,
               matching_matrix = final_mat,
-              n_optimal_trees = n_optimal),
-              constraint_check = constraint_check)
+              n_optimal_trees = n_optimal,
+              constraint_check = constraint_check))
 }
 
 # Iterative call to dating
@@ -856,6 +856,9 @@ my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD
 my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
 
 # Iterative call to dating wrapper function
+# without constrain
+resultado <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+# With a constrain
 resultado <- dated_tree_iterative(
   my_processed_data = my_processed_data,
   vartime           = 3,
@@ -865,6 +868,7 @@ resultado <- dated_tree_iterative(
     list(taxa = c("Taxon_A", "Taxon_B"), age = 80)     # MRCA of A + B at least 80 Ma
   )
 )
+
  
 #resultado_var2.85_samp10 <- resultado
 #resultado_var2.9_samp70 <- resultado
