@@ -827,7 +827,7 @@ check_node_constraints <- function(dated_trees, node_constraints, tol = 1e-6) {
 }
 
 # Preliminary ####
-prefix  <- "/holoclemensia_const/"
+prefix  <- "~/gTNT/mydata/spara/2026/2026_rev/holoclemensia_const/"
 inferior_limit = (-150)
 # 1. Create the data frame for the rectangles
 rect_data <- data.frame(
