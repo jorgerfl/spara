@@ -8,20 +8,21 @@ counter
 ;
 
 /* Open the tree files - customise as needed */
-cd Holoclemensia_unconst;
+cd holoclemensia_const;
 k0 ; hold 1500; tgroup - . ; tgroup auto;
-proc eIW_dep_k5.tre ; /*tgroup 0*/
-proc eIW_dep_k10.tre ;
-proc eIW_dep_k15.tre ;
-proc eIW_nodep_k5.tre ;
-proc eIW_nodep_k10.tre ;
-proc eIW_nodep_k15.tre ;
-proc EW_dep.tre;
-proc EW_nodep.tre; /*tgroup 7*/
+proc eIW_dep_k5.tre ;		/*tgroup 0*/
+proc eIW_dep_k10.tre ;		/*tgroup 1*/	
+proc eIW_dep_k15.tre ;		/*tgroup 2*/
+proc eIW_nodep_k5.tre ;		/*tgroup 3*/
+proc eIW_nodep_k10.tre ;	/*tgroup 4*/
+proc eIW_nodep_k15.tre ;	/*tgroup 5*/
+proc EW_dep.tre;			/*tgroup 6*/
+proc EW_nodep.tre; 			/*tgroup 7*/
+cd ..;
 
 silent = all ;
 log comparison_RF.csv;
-quote :X Y RF&10;
+quote :X&44 Y&44 RF &10;
 loop =tree_group_A 0 7
 	loop =tree_group_B 0 7
 			loop =a 0 ntrees 
@@ -30,14 +31,15 @@ loop =tree_group_A 0 7
 					loop =b 0 ntrees
 						if(isintgroup[#tree_group_B #b])
 							set counter ++ ;
-							set distance += rrfdistp #a/#b ;
+							set distance += rrfdist #a/#b ;
+							/* set distance += sprdiff[#a #b 10] ;*/
 						end
 					stop
 				end
 			stop
 			if('counter')
 				set distance 'distance'/'counter';
-				quote :$tgroup #tree_group_A  $tgroup #tree_group_B  '/.2distance'&10;
+				quote :$tgroup #tree_group_A&44 $tgroup #tree_group_B&44  '/.3distance'&10;
 			end
 	stop
 stop

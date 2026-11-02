@@ -23,17 +23,17 @@ P-TNT: Spawned job nodep_k5 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-nodep_k5   0/0     return    1   10            41,101,089     113.34996    done 
-nodep_k5   1/0     return    1   10            41,381,693     113.34996    done 
-nodep_k5   2/0     return    1   10            42,108,975     113.34996    done 
-nodep_k5   3/0     return    1   10            41,649,871     113.34996    done 
-nodep_k5   4/0     return    1   10            40,832,750     113.34996    done 
-nodep_k5   5/0     return    1   10            40,473,184     113.34996    done 
-nodep_k5   6/0     return    1   10            42,349,803     113.34996    done 
-nodep_k5   7/0     return    1   10            41,882,576     113.34996    done 
-nodep_k5   8/0     return    1   10            41,117,712     113.34996    done 
-nodep_k5   9/0     return    1   10            42,211,704     113.34996    done 
-0:00:09       Totals:       10  100           415,109,357     113.34996         
+nodep_k5   0/0     return    1  100           141,853,288     113.34996    done 
+nodep_k5   1/0     return    1  100           139,966,930     113.34996    done 
+nodep_k5   2/0     return    1  100           142,006,179     113.34996    done 
+nodep_k5   3/0     return    1  100           139,325,670     113.34996    done 
+nodep_k5   4/0     return    1  100           140,940,608     113.34996    done 
+nodep_k5   5/0     return    1  100           144,645,865     113.34996    done 
+nodep_k5   6/0     return    1  100           144,495,793     113.34996    done 
+nodep_k5   7/0     return    1  100           141,895,442     113.34996    done 
+nodep_k5   8/0     return    1  100           140,939,861     113.34996    done 
+nodep_k5   9/0     return    1  100           145,257,366     113.34996    done 
+0:00:28       Totals:       10 1000         1,421,327,002     113.34996         
 Getting results from nodep_k5 
 Got results from nodep_k5 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -192,6 +192,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_nodep_k5.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k5.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
@@ -260,17 +264,17 @@ P-TNT: Spawned job nodep_k10 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-nodep_k10  0/0     return    1   10            40,526,138     113.34996    done 
-nodep_k10  1/0     return    1   10            42,480,463     113.34996    done 
-nodep_k10  2/0     return    1   10            40,422,639     113.34996    done 
-nodep_k10  3/0     return    1   10            40,931,709     113.34996    done 
-nodep_k10  4/0     return    1   10            41,192,293     113.34996    done 
-nodep_k10  5/0     return    1   10            42,298,541     113.34996    done 
-nodep_k10  6/0     return    1   10            41,764,098     113.34996    done 
-nodep_k10  7/0     return    1   10            40,299,115     113.34996    done 
-nodep_k10  8/0     return    1   10            40,976,417     113.34996    done 
-nodep_k10  9/0     return    1   10            41,677,902     113.34996    done 
-0:00:10       Totals:       10  100           412,569,315     113.34996         
+nodep_k10  0/0     return    1  100           140,599,324     113.34996    done 
+nodep_k10  1/0     return    1  100           141,154,653     113.34996    done 
+nodep_k10  2/0     return    1  100           141,541,322     113.34996    done 
+nodep_k10  3/0     return    1  100           140,711,702     113.34996    done 
+nodep_k10  4/0     return    1  100           140,913,203     113.34996    done 
+nodep_k10  5/0     return    1  100           144,326,575     113.34996    done 
+nodep_k10  6/0     return    1  100           142,927,373     113.34996    done 
+nodep_k10  7/0     return    1  100           143,769,004     113.34996    done 
+nodep_k10  8/0     return    1  100           140,093,940     113.34996    done 
+nodep_k10  9/0     return    1  100           141,370,493     113.34996    done 
+0:00:28       Totals:       10 1000         1,417,407,589     113.34996         
 Getting results from nodep_k10 
 Got results from nodep_k10 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -429,6 +433,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_nodep_k10.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k10.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
@@ -497,17 +505,17 @@ P-TNT: Spawned job nodep_k15 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-nodep_k15  0/0     return    1   10            41,414,041     113.34996    done 
-nodep_k15  1/0     return    1   10            41,299,343     113.34996    done 
-nodep_k15  2/0     return    1   10            41,741,287     113.34996    done 
-nodep_k15  3/0     return    1   10            42,497,975     113.34996    done 
-nodep_k15  4/0     return    1   10            42,028,944     113.34996    done 
-nodep_k15  5/0     return    1   10            40,225,367     113.34996    done 
-nodep_k15  6/0     return    1   10            41,251,792     113.34996    done 
-nodep_k15  7/0     return    1   10            41,367,540     113.34996    done 
-nodep_k15  8/0     return    1   10            42,024,217     113.34996    done 
-nodep_k15  9/0     return    1   10            40,666,505     113.34996    done 
-0:00:09       Totals:       10  100           414,517,011     113.34996         
+nodep_k15  0/0     return    1  100           141,130,310     113.34996    done 
+nodep_k15  1/0     return    1  100           141,579,528     113.34996    done 
+nodep_k15  2/0     return    1  100           143,475,085     113.34996    done 
+nodep_k15  3/0     return    1  100           142,520,508     113.34996    done 
+nodep_k15  4/0     return    1  100           142,968,798     113.34996    done 
+nodep_k15  5/0     return    1  100           138,954,898     113.34996    done 
+nodep_k15  6/0     return    1  100           141,609,819     113.34996    done 
+nodep_k15  7/0     return    1  100           142,656,466     113.34996    done 
+nodep_k15  8/0     return    1  100           145,144,096     113.34996    done 
+nodep_k15  9/0     return    1  100           141,553,191     113.34996    done 
+0:00:28       Totals:       10 1000         1,421,592,699     113.34996         
 Getting results from nodep_k15 
 Got results from nodep_k15 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -666,6 +674,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_nodep_k15.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_nodep_k15.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
@@ -740,17 +752,17 @@ P-TNT: Spawned job dep_k5 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-dep_k5     0/0     return    1   10            42,199,560     113.34996    done 
-dep_k5     1/0     return    1   10            41,146,660     113.34996    done 
-dep_k5     2/0     return    1   10            41,572,770     113.34996    done 
-dep_k5     3/0     return    1   10            41,708,151     113.34996    done 
-dep_k5     4/0     return    1   10            40,741,237     113.34996    done 
-dep_k5     5/0     return    1   10            41,169,343     113.34996    done 
-dep_k5     6/0     return    1   10            41,872,004     113.34996    done 
-dep_k5     7/0     return    1   10            41,114,596     113.34996    done 
-dep_k5     8/0     return    1   10            41,684,066     113.34996    done 
-dep_k5     9/0     return    1   10            41,671,172     113.34996    done 
-0:00:09       Totals:       10  100           414,879,559     113.34996         
+dep_k5     0/0     return    1  100           139,647,352     113.34996    done 
+dep_k5     1/0     return    1  100           146,695,860     113.34996    done 
+dep_k5     2/0     return    1  100           142,011,496     113.34996    done 
+dep_k5     3/0     return    1  100           141,370,694     113.34996    done 
+dep_k5     4/0     return    1  100           138,829,341     113.34996    done 
+dep_k5     5/0     return    1  100           142,717,564     113.34996    done 
+dep_k5     6/0     return    1  100           142,279,926     113.34996    done 
+dep_k5     7/0     return    1  100           141,807,797     113.34996    done 
+dep_k5     8/0     return    1  100           140,748,444     113.34996    done 
+dep_k5     9/0     return    1  100           144,364,462     113.34996    done 
+0:00:28       Totals:       10 1000         1,420,472,936     113.34996         
 Getting results from dep_k5 
 Got results from dep_k5 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -909,6 +921,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_dep_k5.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k5.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
@@ -977,17 +993,17 @@ P-TNT: Spawned job dep_k10 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-dep_k10    0/0     return    1   10            41,761,118     113.34996    done 
-dep_k10    1/0     return    1   10            40,470,887     113.34996    done 
-dep_k10    2/0     return    1   10            42,589,908     113.34996    done 
-dep_k10    3/0     return    1   10            41,355,414     113.34996    done 
-dep_k10    4/0     return    1   10            41,061,299     113.34996    done 
-dep_k10    5/0     return    1   10            40,743,407     113.34996    done 
-dep_k10    6/0     return    1   10            40,985,618     113.34996    done 
-dep_k10    7/0     return    1   10            41,490,507     113.34996    done 
-dep_k10    8/0     return    1   10            42,340,830     113.34996    done 
-dep_k10    9/0     return    1   10            41,058,315     113.34996    done 
-0:00:09       Totals:       10  100           413,857,303     113.34996         
+dep_k10    0/0     return    1  100           141,988,597     113.34996    done 
+dep_k10    1/0     return    1  100           141,356,012     113.34996    done 
+dep_k10    2/0     return    1  100           144,597,301     113.34996    done 
+dep_k10    3/0     return    1  100           144,068,237     113.34996    done 
+dep_k10    4/0     return    1  100           141,094,709     113.34996    done 
+dep_k10    5/0     return    1  100           143,509,249     113.34996    done 
+dep_k10    6/0     return    1  100           143,575,789     113.34996    done 
+dep_k10    7/0     return    1  100           142,922,511     113.34996    done 
+dep_k10    8/0     return    1  100           143,053,793     113.34996    done 
+dep_k10    9/0     return    1  100           145,113,121     113.34996    done 
+0:00:28       Totals:       10 1000         1,431,279,319     113.34996         
 Getting results from dep_k10 
 Got results from dep_k10 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1146,6 +1162,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_dep_k10.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k10.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
@@ -1214,17 +1234,17 @@ P-TNT: Spawned job dep_k15 (10 tasks)
 P-TNT: wait: all jobs monitored finished running 
  
 Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
-dep_k15    0/0     return    1   10            43,098,217     113.34996    done 
-dep_k15    1/0     return    1   10            40,931,717     113.34996    done 
-dep_k15    2/0     return    1   10            41,000,670     113.34996    done 
-dep_k15    3/0     return    1   10            40,843,463     113.34996    done 
-dep_k15    4/0     return    1   10            41,936,440     113.34996    done 
-dep_k15    5/0     return    1   10            40,690,611     113.34996    done 
-dep_k15    6/0     return    1   10            41,171,801     113.34996    done 
-dep_k15    7/0     return    1   10            42,007,133     113.34996    done 
-dep_k15    8/0     return    1   10            41,653,199     113.34996    done 
-dep_k15    9/0     return    1   10            41,401,645     113.34996    done 
-0:00:09       Totals:       10  100           414,734,896     113.34996         
+dep_k15    0/0     return    1  100           142,797,094     113.34996    done 
+dep_k15    1/0     return    1  100           141,888,368     113.34996    done 
+dep_k15    2/0     return    1  100           141,833,979     113.34996    done 
+dep_k15    3/0     return    1  100           142,320,678     113.34996    done 
+dep_k15    4/0     return    1  100           145,327,333     113.34996    done 
+dep_k15    5/0     return    1  100           143,184,614     113.34996    done 
+dep_k15    6/0     return    1  100           142,071,856     113.34996    done 
+dep_k15    7/0     return    1  100           142,776,105     113.34996    done 
+dep_k15    8/0     return    1  100           141,141,094     113.34996    done 
+dep_k15    9/0     return    1  100           141,392,402     113.34996    done 
+0:00:28       Totals:       10 1000         1,424,733,523     113.34996         
 Getting results from dep_k15 
 Got results from dep_k15 (10 slave tasks) 
 P-TNT: exitting parallel mode... 
@@ -1383,6 +1403,10 @@ Copied legends: "Majority rule tree (from 1000 trees, cut 50)"
 Majority rule tree (from 1000 trees, cut 50) calculated as tree 1000 
 Selecting tree(s) 1000,  
 1 trees selected 
+ 
+WARNING: 
+File "resampling_eIW_dep_k15.tre" already exists.  It will be overwritten. 
+ 
 Saved trees (Nexus format) to file resampling_eIW_dep_k15.tre 
  
 Majority rule tree (from 1000 trees, cut 50) 
