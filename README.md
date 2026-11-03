@@ -30,3 +30,4 @@ The folder *calibrate_and_plot* includes:
 
 	. "date_res.Rdata" -> R data with objects and functions.
 
+The folder *BM* includes a single file "bm.tnt" which consists of dataset with four "characters" (FAD, LAD, BM, RGA) and a TNT script immediately after the main dataset.  
