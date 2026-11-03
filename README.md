@@ -26,4 +26,3 @@ The folder *calibrate_and_plot* includes:
 	. "PhanDA_GMSTandCO2_percentiles.csv" -> a comma-separated table with Global Mean Surface Temperature across 485 Ma (Judd et al., 2025). This file is used by the R script to plot LTT along with GMST values through time.
 	. "date_res.Rdata" -> R data with objects and functions.
 
-	
