@@ -1,39 +1,30 @@
 xlinks
 Major_palatine_foramen :Many_small_foramina_on_the_surface_of_the_maxilla
-	< Maxillopalatine_fenestrae Absent >
-;
-
-xlinks
-Medial_process_of_the_squamosal :Present
-	< Hypotympanic_sinus Formed_by_squamosal,_alisphenoid_and_petrosal >
+   < Maxillopalatine_fenestrae Absent >
 ;
 
 
 xlinks
 Position_of_petrosal :Deeply_inside_the_middle_ear_cavity
-	< Orientation_of_pars_cochlearis_of_petrosal_(plane_defined_by_the_apex_of_the_promontorium-fenestra_vestibuli-fenestra_cochleae) Subvertical_or_vertical >
+   < Orientation_of_pars_cochlearis_of_petrosal_(plane_defined_by_the_apex_of_the_promontorium-fenestra_vestibuli-fenestra_cochleae) Subvertical_or_vertical >
 ;
 
 xlinks
 Petrosal_plate :Present
-	< Caudal_tympanic_process_completely_floors_postpromontorial_tympanic_sinus Present >
-	 
+   < Caudal_tympanic_process_completely_floors_postpromontorial_tympanic_sinus Present >   
 ;
 
 xlinks
 Size_of_upper_canine :Hyperdeveloped,_more_than_three_times_the_length_of_the_ultimate_upper_premolar_(metatherian_P3/_eutherian_P4)
-	< Shape_of_anterior_portion_of_dentary Increasing_in_height_forward,_with_ventral_border_bending_upwards_in_an_angle_>_or_=_40? >
-	< Symphyseal_flange Well-developed_(height_of_dentary_below_m2_/_height_at_the_level_of_the_flange_<_0.65) >
-	< Anteriormost_mental_foramen_location Clearly_ventral_to_the_level_of_the_other_mental_foramina >
-
+   < Shape_of_anterior_portion_of_dentary Increasing_in_height_forward,_with_ventral_border_bending_upwards_in_an_angle_>_or_=_40? >
+   < Symphyseal_flange Well-developed_(height_of_dentary_below_m2_/_height_at_the_level_of_the_flange_<_0.65) >
+   < Anteriormost_mental_foramen_location Clearly_ventral_to_the_level_of_the_other_mental_foramina >
 ;
 
 
 xlinks
    Number_of_upper_incisors :Five 
       < Number_of_lower_incisors Four >
-   Number_of_upper_incisors :Three_or_fewer 
-      < Height_of_first_upper_incisor_(serially_homologous_I1) Taller_than_other_incisors >
    Number_of_upper_incisors :Four  | Number_of_upper_incisors :Three_or_fewer 
       <+1 Size_of_I3_versus_I2 I3_larger >
    Number_of_upper_incisors :Four  | Number_of_upper_incisors :Three_or_fewer 
@@ -42,9 +33,10 @@ xlinks
       < Size_of_I5_versus_I4 - >
    Number_of_upper_incisors :Three_or_fewer 
       < Size_of_I5_versus_I4 - >
-   Number_of_upper_incisors :Five | Number_of_upper_incisors :Four 
-      {-2 ( Shape_of_upper_incisor_arcade Parabolic  )  |  ( Shape_of_upper_incisor_arcade Slightly_anteriorly_convex  )  }
+   Shape_of_upper_incisor_arcade :Parabolic
+      {(Number_of_upper_incisors Five  )  |  ( Number_of_upper_incisors Four )  }
 ;
+
 
 xlinks
    Shape_of_the_labial_face_of_the_upper_canine :Divided_in_two_flat_surfaces_(antero-labial_and_postero-labial) 
@@ -61,8 +53,8 @@ xlinks
 ;
 
 xlinks
-Lengths_of_preparacristae_of_penultimate_and_ultimate_upper_molars_(metatherian_M3?4/_eutherian_M2?3) :Preparacrista_of_utimate_molar_shorter_than_that_of_penultimate_molar
-   < Width_of_ultimate_vs._penultimate_upper_molars_(metatherian_M4_vs._M3_/_eutherian_M3_vs._M2) Ultimate_narrower_than_penultimate >
+   Lengths_of_preparacristae_of_penultimate_and_ultimate_upper_molars_(metatherian_M3?4/_eutherian_M2?3) :Preparacrista_of_utimate_molar_shorter_than_that_of_penultimate_molar
+         < Width_of_ultimate_vs._penultimate_upper_molars_(metatherian_M4_vs._M3_/_eutherian_M3_vs._M2) Ultimate_narrower_than_penultimate >
 ;
 
 xlinks
@@ -74,26 +66,6 @@ xlinks
 
 
 xlinks
-   Trigonid_configuration_posterior_to_m1 :Open,_with_paraconid_anterolingual
-      < Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_longer >
-   Trigonid_configuration_posterior_to_m1 :Anteroposteriorly_compressed
-      { ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_and_metacristid_subequal ) | ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Metacristid_longer ) }
-;
-
-
-xlinks
-   Distance_between_paracone_and_metacone :Adjoined
-      <+1 Position_of_the_metacone_relative_to_paracone_(based_on_M2_when_possible) Approximately_at_the_same_level >
-   Postmetacrista_(based_on_penultimate_upper_molar_when_possible:_metatherian_M3/_eutherian_M2) :Strongly_developed_(longer_than_preparacrista)
-      <+1 Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_longer >
-   Postmetacrista_(based_on_penultimate_upper_molar_when_possible:_metatherian_M3/_eutherian_M2) :Weakly_developed_(subequal_to_shorter_than_preparacrista)
-      { ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_and_metacristid_subequal ) | ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Metacristid_longer ) }
-;
-
-
-
-xlinks
-
 Protocone_(based_on_intermediate_upper_molars) :Vestigial_or_absent  | Protocone_(based_on_intermediate_upper_molars) :Small_(narrower_than_bases_of_paracone_and_metacone)_and_without_basin 
    <+1 Morphology_of_talonid_(based_on_m2_when_possible) Small_basinless_heel >
 Protocone_(based_on_intermediate_upper_molars) :Small_(narrower_than_bases_of_paracone_and_metacone)_with_basin | Protocone_(based_on_intermediate_upper_molars) :Expanded_mesiodistally_(as_wide_as_or_wider_than_the_bases_of_paracone_and_metacone)
@@ -101,9 +73,9 @@ Protocone_(based_on_intermediate_upper_molars) :Small_(narrower_than_bases_of_pa
 Presence_of_hypoconid_(based_on_intermediate_lower_molars) :Absent  & Presence_of_entoconid :Vestigial_or_absent
    < Morphology_of_talonid_(based_on_m2_when_possible)  Small_basinless_heel >
 Location_of_hypoconid_(based_on_intermediate_lower_molars) :Appoximately_at_the_middle_of_the_labial_margin_of_the_talonid
-      < Posthypocristid Oblique_to_long_axis_of_tooth >
+    < Posthypocristid Oblique_to_long_axis_of_tooth >
 Location_of_hypoconid_(based_on_intermediate_lower_molars) :At_the_posterolabial_corner_of_the_tooth
-      <+1 Posthypocristid Transverse_to_long_axis_of_tooth >
+    <+1 Posthypocristid Transverse_to_long_axis_of_tooth >
 ;
 
 xlinks
@@ -112,8 +84,10 @@ xlinks
 ;
 
 xlinks
-  Trigonid_configuration_posterior_to_m1 :Anteroposteriorly_compressed
-      < Orientation_of_postprotocristid/metacristid Transverse_to_lower_jaw >
+   Trigonid_configuration_posterior_to_m1 :Open,_with_paraconid_anterolingual
+      < Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_longer >
+   Trigonid_configuration_posterior_to_m1 :Anteroposteriorly_compressed
+      { ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_and_metacristid_subequal ) | ( Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Metacristid_longer ) }
    Postmetacrista_(based_on_penultimate_upper_molar_when_possible:_metatherian_M3/_eutherian_M2) :Strongly_developed_(longer_than_preparacrista)
       <+1 Relative_lengths_of_paracristid_and_metacristid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Paracristid_longer >
    Postmetacrista_(based_on_penultimate_upper_molar_when_possible:_metatherian_M3/_eutherian_M2) :Weakly_developed_(subequal_to_shorter_than_preparacrista)
@@ -121,9 +95,41 @@ xlinks
    Orientation_of_postprotocristid/metacristid :Parallel_or_oblique_to_lower_jaw
       < +1 Dimensions_of_trigonid_(based_on_penultimate_lower_molar_when_possible:_metatherian_m3/_eutherian_m2) Longer_than_wide >
 ; 
- 
+
+
+
+
 
 xlinks [ ;
 vlinks - ;
 vlinks / ;
 vlinks ;
+
+
+
+xmult : replic 100 hit 10 drift 20 norat rss noxss nocss fuse 5 level 5 chklevel 2;
+collapse - ;
+
+silent=all;
+
+macro = ;         /* creating a group of characters that belong to a complex */
+xgroup =10 (incomplex);
+loop 0 nchar
+   if(isinnuc[#1] >= 0)
+      xgroup >10 #1 ;
+   end
+stop
+
+silent-all;
+
+if(piwe == 1)
+
+   xpi=;
+   xpi (*0.5;
+   xpi ({10} /5;
+
+end
+
+macro - ;
+
+p/;
