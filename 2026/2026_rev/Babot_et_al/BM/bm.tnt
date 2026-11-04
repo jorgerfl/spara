@@ -71,39 +71,37 @@ cd holoclemensia_const;
 
 macfloat = ;
 macro = ; 
+
 macfloat 4 ;
 travtree + ;
-var : size counter observed_state scored_max_rga scored_max_bm miss_cel ;
+			/* variables */
+var :		
+	size
+	counter
+	observed_state
+	scored_max_rga
+	scored_max_bm
+
+;
+
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
-proc eIW_dep_k5.tre;
+proc eIW_dep_k5.tre;	/* this tree is read from the folder holoclemensia_const - change the cd line if needed */
 
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
 set scored_max_rga 0.806 ;	/* from Pucadelphys_andinus */
-set miss_cel missing;
 
+
+	/* array variables with dimension set by the number of nodes in the tree just read */
 var :
-visited_node anc_state[('size')]
-mean_bm[('size')]  min_bm[('size')]  max_bm[('size')]
-mean_rga[('size')] min_rga[('size')] max_rga[('size')]
-tagchk ntag_supp[('size')]
+	visited_node anc_state[('size')]
+	mean_bm[('size')]  min_bm[('size')]  max_bm[('size')]
+	mean_rga[('size')] min_rga[('size')] max_rga[('size')]
+	tagchk ntag_supp[('size')]
 ;
 
-
-/*
-travtree up terms 0 root visited_node
-if ('visited_node' == 48)
-	taxlab 'visited_node' ; xread ! 'visited_node'/3 ; taxlab 'visited_node' ;
-	set 0 states[3 'visited_node' 0] ;
-	set miss_cel missing;
-	quote 0 es '0' y miss_cel es 'miss_cel' ; 
-end
-endtrav 
-
-macro-;p/;
-*/
 
 /* --------------------------------------------------------------  */
 /* 2 step: infer ancestral states for the characters of reference  */
@@ -113,6 +111,7 @@ travtree up terms 0 root visited_node
 	set min_bm['visited_node'] maxstate[2] ;
 	set max_bm['visited_node'] 0 ;
 
+						/* iterrecs iterates across reconstructions */
 		set counter 0 ;
 		iterrecs 0 2 anc_state
 			set counter ++ ;
@@ -123,7 +122,7 @@ travtree up terms 0 root visited_node
 			set mean_bm['visited_node'] += 'anc_state['visited_node']' ;
 		endrecs
 	
-
+						/* TNT internally saves continuous characters in a 0-65 range - this operations transforms the mean value back to its original scale */
 		set mean_bm['visited_node'] ('mean_bm['visited_node']'/'counter') ;
 		set mean_bm['visited_node'] ( ( 'mean_bm['visited_node']' * 'scored_max_bm' ) / 65 ) ;
 
@@ -154,7 +153,8 @@ endtrav
 /* ---------------------------------------------- */
 /* 3 step : read tree with support values as tags */
 /* ---------------------------------------------- */
-proc [resampling_eIW_dep_k5.tre; 
+proc [resampling_eIW_dep_k5.tre; /* this tree is read from the folder holoclemensia_const - change the cd line if needed */
+
 loop =ntag 0 nnodes[1]
 	if(#ntag != root)
 		if(ttaghei[#ntag])

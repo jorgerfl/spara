@@ -8,7 +8,9 @@ Both "holoclemensia_const" and "holoclemensia_float" include:
 - optimal tree files inferred under each condition
 - subtopimal tree files inferred under each condition
 - (reduced) consensus tree files under each condition
-- (reduced) resampling tree files under each contidion
+- (reduced) resampling tree files under each contidion 
+
+Except for the "resampling" tree files, which are in newick format, trees are in "plain" parenthetic format.
 
 Analyses included in **holoclemensia_const** were performed by constraining the Metatheria withi Holoclemensia_texana as a member of the clade (see details in the manuscript). In the TNT script probor_searches.run, this is:
 
@@ -30,4 +32,8 @@ The folder *calibrate_and_plot* includes:
 
 	. "date_res.Rdata" -> R data with objects and functions.
 
-The folder *BM* includes a single file "bm.tnt" which consists of dataset with four "characters" (FAD, LAD, BM, RGA) and a TNT script immediately after the main dataset.  
+The folder *BM* includes a single file "bm.tnt" which consists of dataset with four "characters" (FAD, LAD, BM, RGA) and a TNT script immediately after the main dataset (see comments in the script and the description below).  
+
+*BM SCRIPT*
+
+The script (starting in line 72 of bm.tnt) estimates ancestral character states for characters 2 (BM) and 3 (RGA). Optimisations often lead to ambiguous nodes, so that for a single tree (with more than one ambigously optimised node) there might be multiple combinations of ancestral character states. The script traverse the tree of reference (command *travtree*, see "travtree?" in TNT) and loops across reconstructions (using the commad *iterrecs*, see help in TNT with "iterrecs?"). At iteration of iterrecs, the reconstructed state is saved to a user variable for a internal node i (mean_bm[i] or mean_rga[i])
