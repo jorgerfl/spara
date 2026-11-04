@@ -5,6 +5,8 @@ README -- _Babot et al_
 The folder ./Babot_et_al/ includes four folders "holoclemensia_const", "holoclemensia_float", "calibrate_and_plot" and "BM".
 
 Both "holoclemensia_const" and "holoclemensia_float" include:
+- "probor26.tnt" -> dataset in TNT format, including character names.
+- "probor_searches.tnt" -> TNT script to automate analyses.
 - optimal tree files inferred under each condition
 - subtopimal tree files inferred under each condition
 - (reduced) consensus tree files under each condition
@@ -40,8 +42,16 @@ The script (starting in line 72 of bm.tnt) estimates ancestral character states 
 
 *PROBOR_SEARCHES*
 
->>>
+>>> 
 
 *SCRIPT_TO_DATE*
 
->>>
+The R script performs an a posteriori time calibration implemented in the *paleotree* package (Bapst, 2012). In our analyses, we time calibrate both the optimal and the suboptimal trees inferred under extended implied weighting with a strong concavity (5). This time calibration was performed by using the "minimum branch length" (mbl) option, which adds a minimum branch length to branches below a certain threshold (Laurin, 2004). This minimum branch length (set in "vartime") is commonly a fixed value (e.g., Wang and Lloyd, 2016). However, since setting a specific vartime is arbitrary, we explored multiple vartime values, each randomly drawn from a normal distribution with mean 'vartime_mean' (1.5) and SD "vartime_sd_val" (0.25). Each vartime was then employed to calibrate a given topology, whether optimal or suboptimal. Node ages were primarily determined by using FAD values and extending terminal branches to the respective LAD values, using the "firstLast", "add_terminal" and "inc_term_adj" options in the function "timePaleoPhy" (Bapst, 2012). In turn, a given topology is time-calibrated 100 times -each time with a vartime randomly drawn from the normal distribution. Thus, the complete set of time-calibrated topologies entail 100 replicates of the optimal topology and 100 of each of the 10 subtopmal topologies. Bars around node ages reflect then the age variability across vartimes and uncertainty in fossil placement.
+
+In addition, note that the script gives the user the possibility of easily shifting to other strategies. 
+
+Ref.
+
+Laurin M. 2004. The evolution of body size, Cope's rule and the origin of amniotes. Syst. Biol. 53, 594–622.
+
+Min Wang, Graeme T. Lloyd; Rates of morphological evolution are heterogeneous in Early Cretaceous birds. Proc. R. Soc. B 1 April 2016; 283 (1828): 20160214.

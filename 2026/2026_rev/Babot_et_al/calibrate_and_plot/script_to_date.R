@@ -792,7 +792,7 @@ dated_tree_iterative <- function(my_processed_data,
                                  wildcards = NA,
                                  date_treatment = "minMax",
                                  typedate = "mbl",
-                                 sampletime = 70,
+                                 sampletime = 100,
                                  vartime = 3,              # fixed value, or MEAN if vartime_sd > 0
                                  vartime_sd = NULL,        # NULL/0 = fixed; > 0 = random per replicate
                                  vartime_min = 0.01,
@@ -850,7 +850,10 @@ dated_tree_iterative <- function(my_processed_data,
 # ==============================================================================
 
 # --- Preliminary --------------------------------------------------------------
-prefix <- paste(getwd(), "/holoclemensia_const/", sep = "")
+#I guess you working directory corresponds to the location of current script
+or_path <- getwd()
+setwd("..")
+prefix <- paste(getwd(), "/holoclemensia_const/", sep = "") 
 inferior_limit <- -150
 
 rect_data <- data.frame(
@@ -871,6 +874,7 @@ my_alpha <- 0.55
 # --- Data ---------------------------------------------------------------------
 input_A <- paste(prefix, "eIW_dep_k5.tre", sep = "")
 subopt  <- paste(prefix, "suboptimal_eIW_dep_k5.tre", sep = "")
+setwd(or_path)
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt,
                                      FAD_file = "fossil_table.csv", age_filter = 1)
 my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
@@ -878,7 +882,7 @@ my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = "")
 # --- Dating -------------------------------------------------------------------
 # date_treatment tells timePaleoPhy how to read the two columns of rangeCont:
 #
-# "minMax"    (function default here)
+# "minMax"    
 #     The columns are the MINIMUM and MAXIMUM bounds of uncertainty around a
 #     SINGLE point date per taxon (a point occurrence, not a range).
 #     In every replicate, a tip date is drawn at random between those bounds.
@@ -887,7 +891,7 @@ my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = "")
 #     -> add_terminal / inc_term_adj are NOT allowed (there is no range to extend)
 #     -> the retry loop is meaningful (each attempt is a new random draw)
 #
-# "firstLast"
+# "firstLast" (option applied here)
 #     The columns are the FIRST (FAD) and LAST (LAD) appearance dates of a real
 #     stratigraphic range. Nothing is drawn at random:
 #       - add_terminal = FALSE : tips are placed at the FAD
@@ -902,7 +906,7 @@ my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = "")
 #        bars also reflect vartime uncertainty
 #     -> the retry loop is forced to 1 attempt (every attempt is equivalent)
 #
-# vartime (both modes): minimum branch length in Myr for typedate = "mbl".
+# vartime (both modes): minimum branch length in Ma for typedate = "mbl".
 #     It belongs to the time-scaling METHOD, not to date_treatment.
 #     Fixed by default; random if vartime_sd > 0 (see below).
 dating_mode <- "firstLast"
