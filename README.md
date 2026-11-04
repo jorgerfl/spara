@@ -8,6 +8,7 @@ The main folder contains:
 - "probor26.tnt" -> dataset in TNT format, including character names.
 - "probor_searches.tnt" -> TNT script to automate analyses.
 - "dependencies.run" -> TNT file with the dependencies using the xlinks format (see help in TNT with xlinks?)
+- "comp.run" -> TNT script to compute RF distances
 
 Both "holoclemensia_const" and "holoclemensia_float" include:
 - optimal tree files inferred under each condition
