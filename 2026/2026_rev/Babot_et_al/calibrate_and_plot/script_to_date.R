@@ -909,12 +909,6 @@ my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = "")
 # vartime (both modes): minimum branch length in Ma for typedate = "mbl".
 #     It belongs to the time-scaling METHOD, not to date_treatment.
 #     Fixed by default; random if vartime_sd > 0 (see below).
-dating_mode <- "firstLast"
-
-# Settings used by the ACTIVE CALL at the bottom of this section
-vartime_mean   <- 1.5    # fixed vartime, or MEAN of the distribution if vartime_sd_val > 0
-vartime_sd_val <- 0.25    # NULL = fixed vartime; e.g. 0.5 = draw from Normal(vartime_mean, 0.5)
-seed_val       <- 1       # e.g. 123 for reproducible random draws
 
 # --- Optional arguments (can be added to either call): ------------------------
 #
@@ -952,89 +946,14 @@ seed_val       <- 1       # e.g. 123 for reproducible random draws
 #       Makes the random draws reproducible.
 # ------------------------------------------------------------------------------
 
-# ==== EXAMPLE CALLS (uncomment ONE, or use the dating_mode switch below) =======
-#
-# 1. Basic, minMax (random tip dates; bars show tip-date + topology uncertainty)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime = 3)
-#
-# 2. minMax with explicit settings
-#    typedate   : time-scaling method ("mbl", "equal", "basic")
-#    vartime    : minimum branch length in Myr (meaning depends on typedate)
-#    sampletime : replicates per topology (11 topologies x 70 = 770 trees)
-#    max_attempts: retries if any tip falls outside its FAD-LAD range
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   typedate     = "mbl",
-#                                   vartime      = 3,
-#                                   sampletime   = 70,
-#                                   max_attempts = 10)
-#
-# 3. firstLast with add.term and inc.term.adj (deterministic; 11 trees,
-#    sampletime is ignored, no retries; bars show topology uncertainty only)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime        = 3,
-#                                   date_treatment = "firstLast",
-#                                   add_terminal   = TRUE,
-#                                   inc_term_adj   = TRUE)
-#
-# 4. Constrain the root and one clade (minimum ages in Ma)
-# resultado <- dated_tree_iterative(
-#   my_processed_data = my_processed_data,
-#   vartime           = 3,
-#   node_constraints  = list(
-#     list(taxa = "root", age = 100),
-#     list(taxa = c("Borhyaena_tuberata", "Arctodictis_munizi"), age = 20)
-#   ))
-#
-# 5. Collapse ALL ranges to midpoints (tips fixed; very small bars under minMax)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime       = 3,
-#                                   midpoint_taxa = "all")
-#
-# 6. Collapse only some taxa (e.g. poorly constrained ranges)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime       = 3,
-#                                   midpoint_taxa = c("Taxon_A", "Taxon_B"))
-#
-# 7. Different outgroup and removal of taxa AFTER dating (wildcards)
-#    Wildcards are dated with the rest but dropped before matching and plotting.
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime   = 3,
-#                                   outgroup  = "Prokennalestes_spp",
-#                                   wildcards = c("Taxon_X", "Taxon_Y"))
-#
-# 8. Everything together, in firstLast mode.
-#    Do not use midpoint_taxa together with add_terminal for the SAME taxa:
-#    a zero-length range gives add.term nothing to add.
-# resultado <- dated_tree_iterative(
-#   my_processed_data = my_processed_data,
-#   vartime           = 3,
-#   date_treatment    = "firstLast",
-#   add_terminal      = TRUE,
-#   inc_term_adj      = TRUE,
-#   outgroup          = "Prokennalestes_spp",
-#   node_constraints  = list(list(taxa = "root", age = 100)),
-#   midpoint_taxa     = c("Taxon_A", "Taxon_B"))
-#
-# 9. Single run without the retry loop (no range check, no 'success' flag).
-#    The result is the inner list, i.e. the equivalent of resultado$resul_dating.
-# res_single <- generate_dated_tree(processed_data = my_processed_data,
-#                                   vartime = 3, sampletime = 70,
-#                                   typedate = "mbl", date_treatment = "minMax")
-#
-# 10. firstLast + random vartime (11 topologies x 70 trees; bars from vartime only)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   date_treatment = "firstLast",
-#                                   add_terminal   = TRUE,
-#                                   inc_term_adj   = TRUE,
-#                                   vartime        = 3,
-#                                   vartime_sd     = 0.5,
-#                                   sampletime     = 70,
-#                                   seed           = 123)
-#
-# 11. minMax + random vartime (bars from tip dates, topology AND vartime)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime = 3, vartime_sd = 0.5, seed = 123)
+
+# Settings used by the ACTIVE CALL at the bottom of this section
+dating_mode <- "firstLast"
+vartime_mean   <- 1.5    # fixed vartime, or MEAN of the distribution if vartime_sd_val > 0
+vartime_sd_val <- 0.25    # NULL = fixed vartime; e.g. 0.5 = draw from Normal(vartime_mean, 0.5)
+seed_val       <- 1       # e.g. 1 for reproducible random draws
+
+
 
 # ==== ACTIVE CALL (driven by dating_mode and the settings above) ===============
 resultado <- if (dating_mode == "minMax") {
@@ -1047,7 +966,6 @@ resultado <- if (dating_mode == "minMax") {
 } else {
   dated_tree_iterative(my_processed_data = my_processed_data,
                        node_constraints  = list(
-                         #list(taxa = c("Holoclemensia_texana", "Paraborhyaena_boliviana"),age = 113)),
                          list(taxa = "root", age = 125)),
                        vartime = vartime_mean, vartime_sd = vartime_sd_val,
                        seed = seed_val,
@@ -1198,44 +1116,6 @@ for (i in 1:length(main_tree@extraInfo$median_age)) {
 #These ones are missing entries 
 main_tree@extraInfo$mean_bm[c(30)] <- NA
 main_tree@extraInfo$mean_rga[c(26, 29, 30, 36, 45, 52)] <- NA
-# Left tree (normal orientation) ####
-p1 <- ggtree(main_tree, aes(color = mean_bm), size = 1.5, ladderize = T, right = T) + 
-  #scale_color_continuous(low = 'blue', high = 'red', name = "Body mass") +
-  scale_color_gradient2(low = 'blue', mid = 'orange', high = 'red', midpoint = 100, name = "Body mass") +
-  geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
-  scale_x_continuous(breaks = seq(0, 125, by = 25),
-                     labels = function(x) 125 - x,
-                     limits = c(-1, 155)) +
-  theme_minimal() +
-  theme(legend.position = "left",
-        axis.line.y = element_blank(),
-        axis.text.y = element_blank(),
-        axis.ticks.y = element_blank())
-
-p1B <- p1 + clade_layers
-###
-
-# Right tree (reversed orientation) ####
-p2 <- ggtree(main_tree, aes(color = mean_rga), size = 1.5, ladderize = T, right = T) + 
-  #scale_color_continuous(low = 'red', high = 'blue', name = "RGA") +
-  scale_color_gradient2(low = 'red', mid = 'orange', high = 'blue', midpoint = 0.4, name = "RGA") +
-  geom_tiplab(align = F, hjust = -0.0025, size = 3, fontface = "italic") +  # Labels on the right
-  scale_x_reverse(breaks = seq(0, 125, by = 25),
-                  labels = function(x) 125 - x,
-                  limits = c(155, -1)) +
-  theme_minimal() +
-  theme(axis.text.y = element_blank(),
-        axis.ticks.y = element_blank(),
-        legend.position = "right")
-
-
-p2B <- p2 + clade_layers
-
-# Place them side by side ####
-p1B + p2B + plot_layout(widths = c(1, 1))
-
-#ALTERNATIVE PLOTTING OF TWO CONTINUOUS VARIABLES - TREES AS CLADOGRAM ####
-
 # Alternative: prune non-mapped nodes (option preferred for Babot et al) ####
 #check nodes
 # ggtree(main_tree, ladderize = TRUE, right = TRUE) +
