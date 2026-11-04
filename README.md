@@ -4,9 +4,12 @@ README -- _Babot et al_
 
 The folder ./Babot_et_al/ includes four folders "holoclemensia_const", "holoclemensia_float", "calibrate_and_plot" and "BM".
 
-Both "holoclemensia_const" and "holoclemensia_float" include:
+The main folder contains:
 - "probor26.tnt" -> dataset in TNT format, including character names.
 - "probor_searches.tnt" -> TNT script to automate analyses.
+- "dependencies.run" -> TNT file with the dependencies using the xlinks format (see help in TNT with xlinks?)
+
+Both "holoclemensia_const" and "holoclemensia_float" include:
 - optimal tree files inferred under each condition
 - subtopimal tree files inferred under each condition
 - (reduced) consensus tree files under each condition
@@ -42,7 +45,21 @@ The script (starting in line 72 of bm.tnt) estimates ancestral character states 
 
 *PROBOR_SEARCHES*
 
->>> 
+In TNT, the script is run from the command line (or prompt) giving three arguments, and right after the main dataset is read: "proc probor26.tnt; run probor_searches.run X Y Z;".
+
+Argument X can take two values:
+	0- constrains the monophyly of Metatheria with Holoclemensia included 
+	1- constrains the monophyly of Metatheria but Holoclemensia is allow to float across the tree 
+
+Argument Y can take two values:
+	0- runs tree searches under equal weighting
+	1- runs tree searches under extednded implied weighting
+
+Argument Z can take two values: runs in parallel (1) or not (0). 
+
+For details, check comments within the script.
+
+NB. Our analyses were run in a Linux machine. Tree searches under extended implied weighting and using dependencies crashed in machines with TNT mac versions. Tree searches in Windows machines were not attempted.
 
 *SCRIPT_TO_DATE*
 
@@ -138,7 +155,7 @@ In addition, note that the script gives the user the possibility of easily shift
 
 Ref.
 
- Bapst, D. W. (2012). paleotree: an R package for paleontological and phylogenetic analyses of evolution. Methods in Ecology and Evolution, 3(5), 803-807.
+Bapst, D. W. (2012). paleotree: an R package for paleontological and phylogenetic analyses of evolution. Methods in Ecology and Evolution, 3(5), 803-807.
 
 Laurin M. 2004. The evolution of body size, Cope's rule and the origin of amniotes. Syst. Biol. 53, 594–622.
 
