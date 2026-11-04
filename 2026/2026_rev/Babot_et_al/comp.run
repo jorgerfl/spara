@@ -32,7 +32,6 @@ loop =tree_group_A 0 7
 						if(isintgroup[#tree_group_B #b])
 							set counter ++ ;
 							set distance += rrfdist #a/#b ;
-							/* set distance += sprdiff[#a #b 10] ;*/
 						end
 					stop
 				end
