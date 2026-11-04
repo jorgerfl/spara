@@ -48,9 +48,96 @@ The script (starting in line 72 of bm.tnt) estimates ancestral character states 
 
 The R script performs an a posteriori time calibration implemented in the *paleotree* package (Bapst, 2012). In our analyses, we time calibrate both the optimal and the suboptimal trees inferred under extended implied weighting with a strong concavity (5). This time calibration was performed by using the "minimum branch length" (mbl) option, which adds a minimum branch length to branches below a certain threshold (Laurin, 2004). This minimum branch length (set in "vartime") is commonly a fixed value (e.g., Wang and Lloyd, 2016). However, since setting a specific vartime is arbitrary, we explored multiple vartime values, each randomly drawn from a normal distribution with mean 'vartime_mean' (1.5) and SD "vartime_sd_val" (0.25). Each vartime was then employed to calibrate a given topology, whether optimal or suboptimal. Node ages were primarily determined by using FAD values and extending terminal branches to the respective LAD values, using the "firstLast", "add_terminal" and "inc_term_adj" options in the function "timePaleoPhy" (Bapst, 2012). In turn, a given topology is time-calibrated 100 times -each time with a vartime randomly drawn from the normal distribution. Thus, the complete set of time-calibrated topologies entail 100 replicates of the optimal topology and 100 of each of the 10 subtopmal topologies. Bars around node ages reflect then the age variability across vartimes and uncertainty in fossil placement.
 
-In addition, note that the script gives the user the possibility of easily shifting to other strategies. 
+In addition, note that the script gives the user the possibility of easily shifting to other strategies:
+
+# ==== EXAMPLE CALLS (uncomment ONE, or use the dating_mode switch below) =======
+#
+# 1. Basic, minMax (random tip dates; bars show tip-date + topology uncertainty)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime = 3)
+#
+# 2. minMax with explicit settings
+#    typedate   : time-scaling method ("mbl", "equal", "basic")
+#    vartime    : minimum branch length in Myr (meaning depends on typedate)
+#    sampletime : replicates per topology (11 topologies x 70 = 770 trees)
+#    max_attempts: retries if any tip falls outside its FAD-LAD range
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   typedate     = "mbl",
+#                                   vartime      = 3,
+#                                   sampletime   = 70,
+#                                   max_attempts = 10)
+#
+# 3. firstLast with add.term and inc.term.adj (deterministic; 11 trees,
+#    sampletime is ignored, no retries; bars show topology uncertainty only)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime        = 3,
+#                                   date_treatment = "firstLast",
+#                                   add_terminal   = TRUE,
+#                                   inc_term_adj   = TRUE)
+#
+# 4. Constrain the root and one clade (minimum ages in Ma)
+# resultado <- dated_tree_iterative(
+#   my_processed_data = my_processed_data,
+#   vartime           = 3,
+#   node_constraints  = list(
+#     list(taxa = "root", age = 100),
+#     list(taxa = c("Borhyaena_tuberata", "Arctodictis_munizi"), age = 20)
+#   ))
+#
+# 5. Collapse ALL ranges to midpoints (tips fixed; very small bars under minMax)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime       = 3,
+#                                   midpoint_taxa = "all")
+#
+# 6. Collapse only some taxa (e.g. poorly constrained ranges)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime       = 3,
+#                                   midpoint_taxa = c("Taxon_A", "Taxon_B"))
+#
+# 7. Different outgroup and removal of taxa AFTER dating (wildcards)
+#    Wildcards are dated with the rest but dropped before matching and plotting.
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime   = 3,
+#                                   outgroup  = "Prokennalestes_spp",
+#                                   wildcards = c("Taxon_X", "Taxon_Y"))
+#
+# 8. Everything together, in firstLast mode.
+#    Do not use midpoint_taxa together with add_terminal for the SAME taxa:
+#    a zero-length range gives add.term nothing to add.
+# resultado <- dated_tree_iterative(
+#   my_processed_data = my_processed_data,
+#   vartime           = 3,
+#   date_treatment    = "firstLast",
+#   add_terminal      = TRUE,
+#   inc_term_adj      = TRUE,
+#   outgroup          = "Prokennalestes_spp",
+#   node_constraints  = list(list(taxa = "root", age = 100)),
+#   midpoint_taxa     = c("Taxon_A", "Taxon_B"))
+#
+# 9. Single run without the retry loop (no range check, no 'success' flag).
+#    The result is the inner list, i.e. the equivalent of resultado$resul_dating.
+# res_single <- generate_dated_tree(processed_data = my_processed_data,
+#                                   vartime = 3, sampletime = 70,
+#                                   typedate = "mbl", date_treatment = "minMax")
+#
+# 10. firstLast + random vartime (11 topologies x 70 trees; bars from vartime only)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   date_treatment = "firstLast",
+#                                   add_terminal   = TRUE,
+#                                   inc_term_adj   = TRUE,
+#                                   vartime        = 3,
+#                                   vartime_sd     = 0.5,
+#                                   sampletime     = 70,
+#                                   seed           = 123)
+#
+# 11. minMax + random vartime (bars from tip dates, topology AND vartime)
+# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+#                                   vartime = 3, vartime_sd = 0.5, seed = 123)
+
 
 Ref.
+
+ Bapst, D. W. (2012). paleotree: an R package for paleontological and phylogenetic analyses of evolution. Methods in Ecology and Evolution, 3(5), 803-807.
 
 Laurin M. 2004. The evolution of body size, Cope's rule and the origin of amniotes. Syst. Biol. 53, 594–622.
 
