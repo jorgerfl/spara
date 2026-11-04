@@ -38,5 +38,10 @@ The folder *BM* includes a single file "bm.tnt" which consists of dataset with f
 
 The script (starting in line 72 of bm.tnt) estimates ancestral character states for characters 2 (BM) and 3 (RGA). Optimisations often lead to ambiguous nodes, so that for a single tree (with more than one ambigously optimised node) there might be multiple combinations of ancestral character states. The script traverses the tree of reference (command *travtree*, see "travtree?" in TNT) and loops across reconstructions (using the commad *iterrecs*, see help in TNT with "iterrecs?"). At each iteration, the reconstructed state is saved to a user variable for a internal node i (*mean_bm[i]* or *mean_rga[i]*) and checks whether the saved state is higher or lower than the maximum and minimum values set so far (*min_bm[i]*, *min_rga[i]*, *max_bm[i]*, *max_rga[i]*). Afterwards, the script reads a resampling tree (in newick format) with support values as node labels. Values from rga and bm arrays are intergrated along with the support values into the topology of the "resampling tree" topology. This annotated is finally exported as a nweick tree ("annot.tre"). Note that, in order to be properly read by R, "annot.tre" must be manually edited or else read and resaved by other software (e.g., Figtree). Thus, the file "annot.tre" contains a non-calibrated topology whose clades are then matched with those of the calibrated tree in R.
 
+*PROBOR_SEARCHES*
+
+>>>
+
 *SCRIPT_TO_DATE*
 
+>>>
