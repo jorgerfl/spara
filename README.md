@@ -50,89 +50,89 @@ The R script performs an a posteriori time calibration implemented in the *paleo
 
 In addition, note that the script gives the user the possibility of easily shifting to other strategies:
 
-# ==== EXAMPLE CALLS (uncomment ONE, or use the dating_mode switch below) =======
-#
-# 1. Basic, minMax (random tip dates; bars show tip-date + topology uncertainty)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime = 3)
-#
-# 2. minMax with explicit settings
-#    typedate   : time-scaling method ("mbl", "equal", "basic")
-#    vartime    : minimum branch length in Myr (meaning depends on typedate)
-#    sampletime : replicates per topology (11 topologies x 70 = 770 trees)
-#    max_attempts: retries if any tip falls outside its FAD-LAD range
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   typedate     = "mbl",
-#                                   vartime      = 3,
-#                                   sampletime   = 70,
-#                                   max_attempts = 10)
-#
-# 3. firstLast with add.term and inc.term.adj (deterministic; 11 trees,
-#    sampletime is ignored, no retries; bars show topology uncertainty only)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime        = 3,
-#                                   date_treatment = "firstLast",
-#                                   add_terminal   = TRUE,
-#                                   inc_term_adj   = TRUE)
-#
-# 4. Constrain the root and one clade (minimum ages in Ma)
-# resultado <- dated_tree_iterative(
-#   my_processed_data = my_processed_data,
-#   vartime           = 3,
-#   node_constraints  = list(
-#     list(taxa = "root", age = 100),
-#     list(taxa = c("Borhyaena_tuberata", "Arctodictis_munizi"), age = 20)
-#   ))
-#
-# 5. Collapse ALL ranges to midpoints (tips fixed; very small bars under minMax)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime       = 3,
-#                                   midpoint_taxa = "all")
-#
-# 6. Collapse only some taxa (e.g. poorly constrained ranges)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime       = 3,
-#                                   midpoint_taxa = c("Taxon_A", "Taxon_B"))
-#
-# 7. Different outgroup and removal of taxa AFTER dating (wildcards)
-#    Wildcards are dated with the rest but dropped before matching and plotting.
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime   = 3,
-#                                   outgroup  = "Prokennalestes_spp",
-#                                   wildcards = c("Taxon_X", "Taxon_Y"))
-#
-# 8. Everything together, in firstLast mode.
-#    Do not use midpoint_taxa together with add_terminal for the SAME taxa:
-#    a zero-length range gives add.term nothing to add.
-# resultado <- dated_tree_iterative(
-#   my_processed_data = my_processed_data,
-#   vartime           = 3,
-#   date_treatment    = "firstLast",
-#   add_terminal      = TRUE,
-#   inc_term_adj      = TRUE,
-#   outgroup          = "Prokennalestes_spp",
-#   node_constraints  = list(list(taxa = "root", age = 100)),
-#   midpoint_taxa     = c("Taxon_A", "Taxon_B"))
-#
-# 9. Single run without the retry loop (no range check, no 'success' flag).
-#    The result is the inner list, i.e. the equivalent of resultado$resul_dating.
-# res_single <- generate_dated_tree(processed_data = my_processed_data,
-#                                   vartime = 3, sampletime = 70,
-#                                   typedate = "mbl", date_treatment = "minMax")
-#
-# 10. firstLast + random vartime (11 topologies x 70 trees; bars from vartime only)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   date_treatment = "firstLast",
-#                                   add_terminal   = TRUE,
-#                                   inc_term_adj   = TRUE,
-#                                   vartime        = 3,
-#                                   vartime_sd     = 0.5,
-#                                   sampletime     = 70,
-#                                   seed           = 123)
-#
-# 11. minMax + random vartime (bars from tip dates, topology AND vartime)
-# resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
-#                                   vartime = 3, vartime_sd = 0.5, seed = 123)
+==== EXAMPLE CALLS (uncomment ONE, or use the dating_mode switch below) =======
+
+ 1. Basic, minMax (random tip dates; bars show tip-date + topology uncertainty)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime = 3)
+
+ 2. minMax with explicit settings
+    typedate   : time-scaling method ("mbl", "equal", "basic")
+    vartime    : minimum branch length in Myr (meaning depends on typedate)
+    sampletime : replicates per topology (11 topologies x 70 = 770 trees)
+    max_attempts: retries if any tip falls outside its FAD-LAD range
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   typedate     = "mbl",
+                                   vartime      = 3,
+                                   sampletime   = 70,
+                                   max_attempts = 10)
+
+ 3. firstLast with add.term and inc.term.adj (deterministic; 11 trees,
+    sampletime is ignored, no retries; bars show topology uncertainty only)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime        = 3,
+                                   date_treatment = "firstLast",
+                                   add_terminal   = TRUE,
+                                   inc_term_adj   = TRUE)
+
+ 4. Constrain the root and one clade (minimum ages in Ma)
+ resultado <- dated_tree_iterative(
+   my_processed_data = my_processed_data,
+   vartime           = 3,
+   node_constraints  = list(
+     list(taxa = "root", age = 100),
+     list(taxa = c("Borhyaena_tuberata", "Arctodictis_munizi"), age = 20)
+   ))
+
+ 5. Collapse ALL ranges to midpoints (tips fixed; very small bars under minMax)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime       = 3,
+                                   midpoint_taxa = "all")
+
+ 6. Collapse only some taxa (e.g. poorly constrained ranges)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime       = 3,
+                                   midpoint_taxa = c("Taxon_A", "Taxon_B"))
+
+ 7. Different outgroup and removal of taxa AFTER dating (wildcards)
+    Wildcards are dated with the rest but dropped before matching and plotting.
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime   = 3,
+                                   outgroup  = "Prokennalestes_spp",
+                                   wildcards = c("Taxon_X", "Taxon_Y"))
+
+ 8. Everything together, in firstLast mode.
+    Do not use midpoint_taxa together with add_terminal for the SAME taxa:
+    a zero-length range gives add.term nothing to add.
+ resultado <- dated_tree_iterative(
+   my_processed_data = my_processed_data,
+   vartime           = 1.5,
+   date_treatment    = "firstLast",
+   add_terminal      = TRUE,
+   inc_term_adj      = TRUE,
+   outgroup          = "Prokennalestes_spp",
+   node_constraints  = list(list(taxa = "root", age = 100)),
+   midpoint_taxa     = c("Taxon_A", "Taxon_B"))
+
+ 9. Single run without the retry loop (no range check, no 'success' flag).
+    The result is the inner list, i.e. the equivalent of resultado$resul_dating.
+ res_single <- generate_dated_tree(processed_data = my_processed_data,
+                                   vartime = 3, sampletime = 70,
+                                   typedate = "mbl", date_treatment = "minMax")
+
+ 10. firstLast + random vartime (11 topologies x 70 trees; bars from vartime only)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   date_treatment = "firstLast",
+                                   add_terminal   = TRUE,
+                                   inc_term_adj   = TRUE,
+                                   vartime        = 1,
+                                   vartime_sd     = 0.5,
+                                   sampletime     = 70,
+                                   seed           = 123)
+
+ 11. minMax + random vartime (bars from tip dates, topology AND vartime)
+ resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
+                                   vartime = 1, vartime_sd = 0.5, seed = 123)
 
 
 Ref.
