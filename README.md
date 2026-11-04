@@ -50,7 +50,7 @@ The R script performs an a posteriori time calibration implemented in the *paleo
 
 In addition, note that the script gives the user the possibility of easily shifting to other strategies:
 
-==== EXAMPLE CALLS (or use the dating_mode switch) =======
+==== *********** EXAMPLE CALLS (or use the dating_mode switch) *********** =======
 
  1. Basic, minMax (random tip dates; bars show tip-date + topology uncertainty)
  resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
