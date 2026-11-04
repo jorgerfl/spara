@@ -145,6 +145,7 @@ travtree up terms 0 root visited_node
 			set mean_rga['visited_node'] += 'anc_state['visited_node']' ;
 		endrecs
 
+					/* RGA is already in a 0-1 scale so there is no need of a transformation */
 		set mean_rga['visited_node'] ('mean_rga['visited_node']'/'counter') ; /* mean value */
 
 endtrav
@@ -159,12 +160,6 @@ loop =ntag 0 nnodes[1]
 	if(#ntag != root)
 		if(ttaghei[#ntag])
 			set tagchk ($ttag #ntag); /* this is the support value */
-			/*
-			if(eqgroup[1 #ntag 0] > ntax)
-				set ntag_supp[(eqgroup[1 #ntag 0])] 'tagchk';
-			end
-			*/
-
 			
 			travtree up 0 root visited_node
 				if(gcomp[1 #ntag 0 'visited_node'] == 3)
