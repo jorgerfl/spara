@@ -2,7 +2,7 @@ README -- _Babot et al_
 
 *FOLDERS AND FILES*
 
-The folder ./Babot_et_al/ includes four folders "holoclemensia_const", "holoclemensia_float", "calibrate_and_plot" and "BM".
+The folder ./BEA/ includes four folders "holoclemensia_const", "holoclemensia_float", "calibrate_and_plot" and "BM".
 
 The main folder contains:
 - "probor26.tnt" -> dataset in TNT format, including character names.
