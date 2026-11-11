@@ -948,7 +948,7 @@ my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = "")
 
 
 # Settings used by the ACTIVE CALL at the bottom of this section
-dating_mode <- "minMax"
+dating_mode <- "firstLast"
 vartime_mean   <- 1.5    # fixed vartime, or MEAN of the distribution if vartime_sd_val > 0
 vartime_sd_val <- 0.5    # NULL = fixed vartime; e.g. 0.5 = draw from Normal(vartime_mean, 0.5)
 seed_val       <- 1       # e.g. 1 for reproducible random draws
