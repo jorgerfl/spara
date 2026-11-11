@@ -74,7 +74,7 @@ The script computes Robinson-Foulds distance (RF) between topology groups genera
 
 *SCRIPT_TO_DATE*
 
-The R script performs an a posteriori time calibration implemented in the *paleotree* package (Bapst, 2012). In our analyses, we time calibrate both the optimal and the suboptimal trees inferred under extended implied weighting with a strong concavity (5). This time calibration was performed by using the "minimum branch length" (mbl) option, which adds a minimum branch length to branches below a certain threshold (Laurin, 2004). This minimum branch length (set in "vartime") is commonly a fixed value (e.g., Wang and Lloyd, 2016). However, since setting a specific vartime is arbitrary, we explored multiple vartime values, each randomly drawn from a normal distribution with mean 'vartime_mean' (1.5) and SD "vartime_sd_val" (0.25). Each vartime was then employed to calibrate a given topology, whether optimal or suboptimal. Node ages were primarily determined by using FAD values and extending terminal branches to the respective LAD values, using the "firstLast", "add_terminal" and "inc_term_adj" options in the function "timePaleoPhy" (Bapst, 2012). In turn, a given topology is time-calibrated 100 times -each time with a vartime randomly drawn from the normal distribution. Thus, the complete set of time-calibrated topologies entail 100 replicates of the optimal topology and 100 of each of the 10 subtopmal topologies. Bars around node ages reflect then the age variability across vartimes and uncertainty in fossil placement.
+The R script performs an a posteriori time calibration implemented in the *paleotree* package (Bapst, 2012). In our analyses, we time calibrate both the optimal and the suboptimal trees inferred under extended implied weighting with a strong concavity (5). This  calibration was performed by using the "minimum branch length" (mbl) option, which adds a minimum branch length to branches below a certain threshold (Laurin, 2004). This minimum branch length (set in "vartime") is commonly a fixed value (e.g., Wang and Lloyd, 2016). However, since setting a specific vartime is arbitrary, we explored multiple vartime values, each randomly drawn from a normal distribution with mean 'vartime_mean' (1.5) and SD "vartime_sd_val" (0.25). Each vartime was then employed to calibrate a given topology, whether optimal or suboptimal. Node ages were primarily determined by using FAD values and extending terminal branches to the respective LAD values, using the "firstLast", "add_terminal" and "inc_term_adj" options in the function "timePaleoPhy" (Bapst, 2012). In turn, a given topology is time-calibrated 100 times -each time with a vartime randomly drawn from the normal distribution. Thus, the complete set of time-calibrated topologies entail 100 replicates of the optimal topology and 100 of each of the 10 subtopmal topologies. Bars around node ages reflect then the age variability across vartimes (drawn from the normal distribution) and uncertainty in fossil placement (as given by the suboptimal topologies); under "firstLast", the FAD age is always employed across iterations.
 
 In addition, note that the script gives the user the possibility of easily shifting to other strategies:
 
@@ -86,8 +86,8 @@ In addition, note that the script gives the user the possibility of easily shift
 
  2. minMax with explicit settings
     typedate   : time-scaling method ("mbl", "equal", "basic")
-    vartime    : minimum branch length in Myr (meaning depends on typedate)
-    sampletime : replicates per topology (11 topologies x 70 = 770 trees)
+    vartime    : minimum branch length in Myr 
+    sampletime : replicates per topology 
     max_attempts: retries if any tip falls outside its FAD-LAD range
  resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
                                    typedate     = "mbl",
@@ -109,7 +109,7 @@ In addition, note that the script gives the user the possibility of easily shift
    vartime           = 3,
    node_constraints  = list(
      list(taxa = "root", age = 100),
-     list(taxa = c("Borhyaena_tuberata", "Arctodictis_munizi"), age = 20)
+     list(taxa = c("Taxon_A", "Taxon_B"), age = 20)
    ))
 
  5. Collapse ALL ranges to midpoints (tips fixed; very small bars under minMax)
@@ -122,16 +122,15 @@ In addition, note that the script gives the user the possibility of easily shift
                                    vartime       = 3,
                                    midpoint_taxa = c("Taxon_A", "Taxon_B"))
 
- 7. Different outgroup and removal of taxa AFTER dating (wildcards)
-    Wildcards are dated with the rest but dropped before matching and plotting.
+ 7. Different outgroup and removal of wildcard taxa AFTER dating
+    Wildcards are included during the calibration but dropped before matching and plotting.
  resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
                                    vartime   = 3,
-                                   outgroup  = "Prokennalestes_spp",
+                                   outgroup  = "Taxon_A",
                                    wildcards = c("Taxon_X", "Taxon_Y"))
 
  8. Everything together, in firstLast mode.
-    Do not use midpoint_taxa together with add_terminal for the SAME taxa:
-    a zero-length range gives add.term nothing to add.
+    Do not use midpoint_taxa together with add_terminal for the SAME taxa: a zero-length range gives add.term nothing to add.
  resultado <- dated_tree_iterative(
    my_processed_data = my_processed_data,
    vartime           = 1.5,
@@ -148,7 +147,7 @@ In addition, note that the script gives the user the possibility of easily shift
                                    vartime = 3, sampletime = 70,
                                    typedate = "mbl", date_treatment = "minMax")
 
- 10. firstLast + random vartime (11 topologies x 70 trees; bars from vartime only)
+ 10. firstLast + random vartime (uncertainty around nodes are given by vartime only)
  resultado <- dated_tree_iterative(my_processed_data = my_processed_data,
                                    date_treatment = "firstLast",
                                    add_terminal   = TRUE,
