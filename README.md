@@ -9,6 +9,7 @@ The main folder contains:
 - "probor_searches.tnt" -> TNT script to automate analyses.
 - "dependencies.run" -> TNT file with the dependencies using the xlinks format (see help in TNT with xlinks?)
 - "comp.run" -> TNT script to compute RF distances
+- "SEARCHES_OUTPUT_*0.log" -> output log files from the analyses under equal and extented implied weighting and constraining Holoclemensia within Metatheria
 
 Both "holoclemensia_const" and "holoclemensia_float" include:
 - optimal tree files inferred under each condition
