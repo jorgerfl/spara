@@ -18,6 +18,12 @@ Both "holoclemensia_const" and "holoclemensia_float" include:
 - (reduced) resampling tree files under each contidion 
 
 Except for the "resampling" tree files, which are in newick format, trees are in "plain" parenthetic format.
+Tree file names are indicate type of weighting approach and strength, and whether dependencies were included or not:
+"EW": equal weighting
+"eIW": extended implied weighting
+"dep": dependencies included
+"nodep": dependencies excluded
+"k*i*": the strength of the weighting function given by number *i*
 
 Analyses included in **holoclemensia_const** were performed by constraining the Metatheria with Holoclemensia_texana as a member of the clade (see details in the manuscript). In the TNT script probor_searches.run, this is:
 
