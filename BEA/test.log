@@ -1,0 +1,96 @@
+Implied Weighting is ON 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job nodep_5 (10 tasks) 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+nodep_5    0/0     return    1   10            44,491,183     121.74276    done 
+nodep_5    1/0     return    1   10            44,856,248     121.74276    done 
+nodep_5    2/0     return    1   10            44,271,821     121.74276    done 
+nodep_5    3/0     return    1   10            44,544,956     121.74276    done 
+nodep_5    4/0     return    1   10            44,452,272     121.74276    done 
+nodep_5    5/0     return    1   10            45,811,654     121.74276    done 
+nodep_5    6/0     return    1   10            44,488,411     121.74276    done 
+nodep_5    7/0     return    1   10            44,581,954     121.74276    done 
+nodep_5    8/0     return    1   10            44,043,078     121.74276    done 
+nodep_5    9/0     return    1   10            44,391,026     121.74276    done 
+0:00:11       Totals:       10  100           445,932,603     121.74276         
+Getting results from nodep_5 
+Got results from nodep_5 (10 slave tasks) 
+P-TNT: exitting parallel mode... 
+1 trees retained 
+1 trees retained (score 121.742757) 
+Start swapping from 1 trees (score 121.74276)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        0 of 1      ------      121.74276    0:00:00    51,903        
+Completed TBR branch-swapping.
+Total rearrangements examined: 51,903. 
+Constraints enforced during search. 
+Best score (TBR): 121.74276.  1 trees found. 
+Strict consensus of 1 trees (1 taxa excluded) calculated, as tree 1 
+Placed 1 trees in vault (vault now with 1 trees)
+Implied Weighting is ON 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job nodep_10 (10 tasks) 
+       Sending 1 trees to each slave task 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+nodep_10   0/0     return    2   10            45,923,501      76.12424    done 
+nodep_10   1/0     return    2   10            44,803,787      76.12424    done 
+nodep_10   2/0     return    2   10            45,781,135      76.12424    done 
+nodep_10   3/0     return    2   10            44,390,619      76.12424    done 
+nodep_10   4/0     return    2   10            45,239,619      76.12424    done 
+nodep_10   5/0     return    2   10            45,631,293      76.12424    done 
+nodep_10   6/0     return    2   10            45,145,608      76.12424    done 
+nodep_10   7/0     return    2   10            45,660,113      76.12424    done 
+nodep_10   8/0     return    2   10            46,174,343      76.12424    done 
+nodep_10   9/0     return    2   10            45,641,544      76.12424    done 
+0:00:11       Totals:       20  100           454,391,562      76.12424         
+Getting results from nodep_10 
+Got results from nodep_10 (10 slave tasks) 
+P-TNT: exitting parallel mode... 
+5 trees retained 
+4 trees retained (score 76.124236) 
+Start swapping from 2 trees (score 76.12424)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        1 of 2      ------      76.12424     0:00:00    110,422       
+Completed TBR branch-swapping.
+Total rearrangements examined: 110,422. 
+Constraints enforced during search. 
+Best score (TBR): 76.12424.  2 trees found. 
+Strict consensus of 2 trees (1 taxa excluded) calculated, as tree 2 
+Placed 1 trees in vault (vault now with 2 trees)
+Implied Weighting is ON 
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job nodep_15 (10 tasks) 
+       Sending 1 trees to each slave task 
+P-TNT: wait: all jobs monitored finished running 
+ 
+Job     Task/Host Command Trees Repls.         Rearrangs.         Score  Stat
+nodep_15   0/0     return    1   10            52,960,300      55.61747    done 
+nodep_15   1/0     return    1   10            58,326,720      55.61747    done 
+nodep_15   2/0     return    1   10            54,172,106      55.61747    done 
+nodep_15   3/0     return    1   10            49,490,768      55.61747    done 
+nodep_15   4/0     return    1   10            47,616,879      55.61747    done 
+nodep_15   5/0     return    1   10            60,512,975      55.61747    done 
+nodep_15   6/0     return    1   10            57,412,894      55.61747    done 
+nodep_15   7/0     return    1   10            47,802,085      55.61747    done 
+nodep_15   8/0     return    1   10            49,593,683      55.61747    done 
+nodep_15   9/0     return    1   10            47,553,145      55.61747    done 
+0:00:13       Totals:       10  100           525,441,555      55.61747         
+Getting results from nodep_15 
+Got results from nodep_15 (10 slave tasks) 
+P-TNT: exitting parallel mode... 
+6 trees retained 
+3 trees retained (score 55.617473) 
+Start swapping from 1 trees (score 55.61747)... 
+Repl. Algor.     Tree        Score       Best Score   Time       Rearrangs.
+---   TBR        0 of 1      ------      55.61747     0:00:00    54,463        
+Completed TBR branch-swapping.
+Total rearrangements examined: 54,463. 
+Constraints enforced during search. 
+Best score (TBR): 55.61747.  1 trees found. 
+Strict consensus of 1 trees (1 taxa excluded) calculated, as tree 1 
+Placed 1 trees in vault (vault now with 3 trees)
+Macro language is OFF 

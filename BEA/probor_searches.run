@@ -152,6 +152,8 @@ quote &10;
 
 		loop =concav 5+5 15 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
 			
+			piwe = #concav ;
+			xpi ({10} /#concav;
 			k0 ; 
 			
 			rseed * ;			
@@ -313,7 +315,7 @@ quote &10;
 quote =======================================================&10;
 quote TREE SEARCHES UNDER EQUAL WEIGHTING&10;
 quote =======================================================&10;
-pi - ;
+piwe - ;
 xlinks ] ; /* deactivates dependencies */
 quote &10 ======== Dependencies deactivated ======== &10 ; 
 rseed * ; k0 ; tv - ;
