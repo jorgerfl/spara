@@ -21,6 +21,27 @@ ttag - ;
 
 stop
 macro - ;
+
+
+
+xlinks[;
+loop =k 5+5 15
+pi = #k ;
+
+if(piwe == 1)
+
+   xpi ({10} /#k;
+
+end
+
+ttag - ;
+ttag =
+   resample replic 100 cut 0 sym freq nogc nozerowt;
+   ttag &res_dep_#k.svg; 
+ttag - ;
+
+stop
+macro - ;
 log/;
 
 p/;
