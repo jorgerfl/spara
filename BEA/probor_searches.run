@@ -150,11 +150,16 @@ quote &10;
 			quote &10 ========= Dependencies activated ========= &10 ; 
 		end	
 
-		loop =concav 5+5 15 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
+		loop =concav 5+5 20 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
 			
-			piwe = #concav ;
-			xpi ({10} /#concav;
-			k0 ; 
+			if(#concav < 20)
+				piwe = #concav ;
+				xpi ({10} /#concav;
+			else
+				piwe = #concav ;
+				xpi ({10} /#concav;
+			end
+				k0 ; 
 			
 			rseed * ;			
 							/* searches : if argument three is one, run in parallel */
@@ -241,7 +246,7 @@ quote &10;
 			ttag - ; k0 ; 
 			silent - all ;
 
-			resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;	/* Pseudoreplicate trees are saved in parenthetic format */
+			resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;	/* Pseudoreplicate trees are saved in parenthetic format */
 
 			tch 1. ; tv > . ; /* copy pseudoreplicates to the tree vault */
 			
@@ -373,7 +378,7 @@ rseed * ; k0 ; tv - ;
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
 		ttag - ; k0 ; tv - ;
-		resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;
+		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
 			tch 1. ; tv > . ;
 			ttag = ; 
 			 majo ;
@@ -463,7 +468,7 @@ rseed * ; k0 ; tv - ;
 
 							/* Performing resampling under symmatric resampling and not giving zerowt*/
 		ttag - ; k0 ; tv - ;
-		resample replic 1000 cut 50 sym freq nogc nozerowt savetrees ;
+		resample replic 100 cut 50 sym freq nogc nozerowt savetrees ;
 			tch 1. ; tv > . ;
 			ttag = ; 
 			 majo ;

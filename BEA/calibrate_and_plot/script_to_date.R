@@ -987,7 +987,7 @@ clade_tips <- list(
   Hathliacynidae     = c("Sallacyon_hoffstetteri", "MNHN_SAL_271"),
   Borhyaenidae       = c("Borhyaena_tuberata", "Arctodictis_munizi"),
   Thylacosmiliformes = c("Thylacosmiliformes_gen._et_sp._nov.", "Patagosmilus_goini"),
-  Proborhyaenidae    = c("Eomakhaira_molossus", "Paraborhyaena_boliviana")
+  Proborhyaenidae    = c("Callistoe_vincei", "Paraborhyaena_boliviana")
 )
 clade_nodes <- sapply(clade_tips, function(tp) findMRCA(main_tree@phylo, tips = tp))
 
