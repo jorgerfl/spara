@@ -10,10 +10,14 @@ if(piwe == 1)
    xpi ({10} /#k;
 
 end
+/*
 ptnt begin nodep_#k 10 = xm = hit 10 drift 25 noratchet rss xss css  fuse 5 chklevel 1 level 5 ; ; return ;
 ptnt wait; ptnt get . ;  ptnt close ;
 unique ; best ; bbreak ; ne * . ;
 tv > / ;
+*/
+
+
 stop
 macro - ;
 log/;

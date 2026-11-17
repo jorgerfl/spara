@@ -1,0 +1,19 @@
+
+NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:
+ 
+1 terminal taxa are inactive: 
+    28 UF_27881 
+ 
+
+=======================================================
+TREE SEARCHES UNDER EQUAL WEIGHTING
+=======================================================
+Implied Weighting is OFF 
+Any existing links are inactive 
+
+======== Dependencies deactivated ======== 
+Random seed is 1804289383 
+0 trees in memory 
+Cleared tree-vault
+P-TNT: Entering parallel mode (1 hosts). Mode: PVM 
+P-TNT: Spawned job EW_nodep (10 tasks) 

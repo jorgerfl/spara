@@ -1044,9 +1044,9 @@ clade_layers <- lapply(names(clade_nodes), function(nm) {
 
 f4 <- f3 + clade_layers
 f4
-# ggsave(plot = f4,
-#        filename = paste(prefix, "FigX_LTT_TreeA_cladelab_blah", ".pdf", sep = ""),
-#        device = "pdf", units = "cm", height = 25, width = 35)
+ ggsave(plot = f4,
+        filename = paste(prefix, "FigX_LTT_TreeA_cladelab_blah", ".pdf", sep = ""),
+        device = "pdf", units = "cm", height = 25, width = 35)
 
 
 # --- Diagnostics --------------------------------------------------------------

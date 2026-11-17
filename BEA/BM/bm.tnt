@@ -67,6 +67,7 @@ cname
 
 
 
+cd ..; 
 cd holoclemensia_const;
 
 macfloat = ;
