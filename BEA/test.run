@@ -1,22 +1,23 @@
-hold 100/1000;
+hold 101/1000;
 colla - ;
 macro=;
 xlink];
 log test.log;
+xlinks];
 loop =k 5+5 15
 pi = #k ;
+
 if(piwe == 1)
 
    xpi ({10} /#k;
 
 end
-/*
-ptnt begin nodep_#k 10 = xm = hit 10 drift 25 noratchet rss xss css  fuse 5 chklevel 1 level 5 ; ; return ;
-ptnt wait; ptnt get . ;  ptnt close ;
-unique ; best ; bbreak ; ne * . ;
-tv > / ;
-*/
 
+ttag - ;
+ttag =
+   resample replic 100 cut 0 sym freq nogc nozerowt;
+   ttag &res_nodep_#k.svg; 
+ttag - ;
 
 stop
 macro - ;
