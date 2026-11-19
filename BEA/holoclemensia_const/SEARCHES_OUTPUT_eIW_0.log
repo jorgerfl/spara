@@ -1830,3 +1830,131 @@ Closing suboptimal_eIW_dep_k20.tre (with 10 trees saved)
 Suboptimal 0.000 x 0.000 
 0 trees in memory 
 Output written to console, file, and buffer 
+Note: symmetric resampling lowers weights, instead of deleting 
+ 
+Group freqs., 100 replicates, cut=50 (tree 0) - Symmetric Resampling (P=33) 
+   ,-- Prokennalestes_spp
+   |     ,-- Holoclemensia_texana
+|--|     |    ,-- Maelestes_gobiensis
+   |     |--87--- Asioryctes_nemegtensis
+   `--100|    ,-- Kokopellia_juddi
+         |    |          ,-- Deltatheridium_pretrituberculare
+         |    |    ,--100--- Deltatheroides_cretacicus
+         `--82|    |    ,-- Asiatherium_reshetovi
+              |    |    |    ,-- Mimoperadectes_spp
+              `--75|    |    |-- Alphadon_spp
+                   |    |    |-- Pediomys_spp
+                   |    |    |     ,-- Didelphodon_vorax
+                   `--95|    |--100--- Eodelphis_browni
+                        |    |    ,-- Herpetotherium_fugax
+                        |    |    |          ,-- Monodelphis_spp
+                        |    |--74|    ,--100|     ,-- Metachirus_nudicaudatus
+                        `--80|    |    |     `--100--- Didelphis_albiventris
+                             |    `--54|     ,-- Dromiciops_gliroides
+                             |         `--100|     ,-- Sminthopsis_crassicaudata
+                             |               `--100|    ,-- Thylacinus_cynocephalus
+                             |                     `--99--- Dasyurus_spp
+                             |          ,-- Andinodelphys_cochabambensis
+                             |    ,--100--- Pucadelphys_andinus
+                             |    |    ,-- Mayulestes_ferox
+                             `--73|    |    ,-- Allqokirus_australis
+                                  `--72|    |    ,-- Patene_simpsoni
+                                       `--68|    |         ,-- Stylocynus_paranensis
+                                            |    |    ,--75--- Hondadelphys_fieldsi
+                                            `--86|    |         ,-- Sallacyon_hoffstetteri
+                                                 |    |         |         ,-- Cladosictis_patagonica
+                                                 `--91|    ,--84|    ,--99--- Acyon_myctoderos
+                                                      |    |    `--74|    ,-- Sipalocyon_gracilis
+                                                      |    |         `--80--- MNHN_SAL_271
+                                                      `--96|    ,-- Pampacynus_pascuali
+                                                           |    |    ,-- Lycopsis_viverensis
+                                                           |    |    |-- Lycopsis_torresi
+                                                           `--90|    |-- Lycopsis_padillai
+                                                                |    |    ,-- Lycopsis_longirostrus
+                                                                `--61|    |    ,-- Pharsophorus_lacerans
+                                                                     |    |    |-- Prothylacynus_patagonicus
+                                                                     |    |    |    ,-- Thylacosmiliformes_gen._et_sp._nov.
+                                                                     `--65|    |--98|    ,-- Thylacosmilus_atrox
+                                                                          |    |    `--92|    ,-- Anachlysictis_gracilis
+                                                                          |    |         `--87--- Patagosmilus_goini
+                                                                          `--79|    ,-- Borhyaena_tuberata
+                                                                               |--89|    ,-- Australohyaena_antiquua
+                                                                               |    `--54|     ,-- Arctodictis_sinclairi
+                                                                               |         `--100--- Arctodictis_munizi
+                                                                               |    ,-- Arminiheringia_auceta
+                                                                               |    |-- Eomakhaira_molossus
+                                                                               `--72+-- Callistoe_vincei
+                                                                                    |    ,-- Proborhyaena_gigantea
+                                                                                    `--58--- Paraborhyaena_boliviana
+Average group support: 63.2 
+Note: saved resampled trees as trees 1-100 
+ 
+Note: resampling was done under currently defined constraints. 
+Selecting tree(s) 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,  
+100 trees selected 
+Placed 100 trees in vault (vault now with 400 trees)
+Copied legends: "Majority rule tree (from 100 trees, cut 50)" 
+Majority rule tree (from 100 trees, cut 50) calculated as tree 100 
+Selecting tree(s) 100,  
+1 trees selected 
+Saved trees (Nexus format) to file resampling_eIW_dep_k20.tre 
+ 
+Majority rule tree (from 100 trees, cut 50) 
+   ,-- Prokennalestes_spp
+   |     ,-- Holoclemensia_texana
+|--|     |    ,-- Maelestes_gobiensis
+   |     |--87--- Asioryctes_nemegtensis
+   `--100|    ,-- Kokopellia_juddi
+         |    |          ,-- Deltatheridium_pretrituberculare
+         |    |    ,--100--- Deltatheroides_cretacicus
+         `--82|    |    ,-- Asiatherium_reshetovi
+              |    |    |    ,-- Mimoperadectes_spp
+              `--75|    |    |-- Alphadon_spp
+                   |    |    |-- Pediomys_spp
+                   |    |    |     ,-- Didelphodon_vorax
+                   `--95|    |--100--- Eodelphis_browni
+                        |    |    ,-- Herpetotherium_fugax
+                        |    |    |          ,-- Monodelphis_spp
+                        |    |--74|    ,--100|     ,-- Metachirus_nudicaudatus
+                        `--80|    |    |     `--100--- Didelphis_albiventris
+                             |    `--54|     ,-- Dromiciops_gliroides
+                             |         `--100|     ,-- Sminthopsis_crassicaudata
+                             |               `--100|    ,-- Thylacinus_cynocephalus
+                             |                     `--99--- Dasyurus_spp
+                             |          ,-- Andinodelphys_cochabambensis
+                             |    ,--100--- Pucadelphys_andinus
+                             |    |    ,-- Mayulestes_ferox
+                             `--73|    |    ,-- Allqokirus_australis
+                                  `--72|    |    ,-- Patene_simpsoni
+                                       `--68|    |         ,-- Stylocynus_paranensis
+                                            |    |    ,--75--- Hondadelphys_fieldsi
+                                            `--86|    |         ,-- Sallacyon_hoffstetteri
+                                                 |    |         |         ,-- Cladosictis_patagonica
+                                                 `--91|    ,--84|    ,--99--- Acyon_myctoderos
+                                                      |    |    `--74|    ,-- Sipalocyon_gracilis
+                                                      |    |         `--80--- MNHN_SAL_271
+                                                      `--96|    ,-- Pampacynus_pascuali
+                                                           |    |    ,-- Lycopsis_viverensis
+                                                           |    |    |-- Lycopsis_torresi
+                                                           `--90|    |-- Lycopsis_padillai
+                                                                |    |    ,-- Lycopsis_longirostrus
+                                                                `--61|    |    ,-- Pharsophorus_lacerans
+                                                                     |    |    |-- Prothylacynus_patagonicus
+                                                                     |    |    |    ,-- Thylacosmiliformes_gen._et_sp._nov.
+                                                                     `--65|    |--98|    ,-- Thylacosmilus_atrox
+                                                                          |    |    `--92|    ,-- Anachlysictis_gracilis
+                                                                          |    |         `--87--- Patagosmilus_goini
+                                                                          `--79|    ,-- Borhyaena_tuberata
+                                                                               |--89|    ,-- Australohyaena_antiquua
+                                                                               |    `--54|     ,-- Arctodictis_sinclairi
+                                                                               |         `--100--- Arctodictis_munizi
+                                                                               |    ,-- Arminiheringia_auceta
+                                                                               |    |-- Eomakhaira_molossus
+                                                                               `--72+-- Callistoe_vincei
+                                                                                    |    ,-- Proborhyaena_gigantea
+                                                                                    `--58--- Paraborhyaena_boliviana
+ 
+WARNING: 
+Existing tree-tags will be erased 
+ 
+0 trees in memory 
