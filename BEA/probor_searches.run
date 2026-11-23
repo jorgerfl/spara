@@ -128,7 +128,7 @@ else
 	end
 end	
 
-log X_SEARCHES_OUTPUT_eIW_%1.log;
+log SEARCHES_OUTPUT_eIW_%1.log;
 quote &10 NOTE. SEARCHES ARE RUN WITHOUT THE FOLLOWING TAXA:&10;
 taxcode - ; 
 
@@ -150,7 +150,7 @@ quote &10;
 			quote &10 ========= Dependencies activated ========= &10 ; 
 		end	
 
-		loop =concav 20 20 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
+		loop =concav 5+5 20 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
 			
 			if(#concav < 20)
 				set kcon #concav ; 
@@ -175,14 +175,14 @@ quote &10;
 				unique ; best ; bbreak ; 
 
 			else if(%3 == 0)
-				xmult = hit 10 drift 20 noratchet chklevel 1 level 5 ; bb ;
+				xmult = hit 100 drift 20 noratchet chklevel 1 level 5 ; bb ;
 			end end
 			
 							/* save trees to parenthetical format */
 			if(!#eIW)
-				tsave * eIW_nodep_k#concav.tre ; save ; tsave / ;
+				tsave * eIW_nodep_k'kcon'.tre ; save ; tsave / ;
 			else
-				tsave * eIW_dep_k#concav.tre ; save ; tsave / ;
+				tsave * eIW_dep_k'kcon'.tre ; save ; tsave / ;
 			end
 			
 							/* attempts to find prunable wildcards to improve resolution of the consensus */
@@ -204,18 +204,18 @@ quote &10;
 			
 									/* save trees to parenthetical format */
 								if(!#eIW)
-									tsave * reduced_consensus_eIW_nodep_k#concav.tre ;  save / ; tsave / ;
+									tsave * reduced_consensus_eIW_nodep_k'kcon'.tre ;  save / ; tsave / ;
 								else
-									tsave * reduced_consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
+									tsave * reduced_consensus_eIW_dep_k'kcon'.tre ; save / ; tsave / ;
 								end
 					quote &10 *** Reduced Consensus saved *** &10 ; 
 				else
 					ne * ;
 					set extras ntrees ;
 						if(!#eIW)
-							tsave * consensus_eIW_nodep_k#concav.tre ; save / ; tsave / ;
+							tsave * consensus_eIW_nodep_k'kcon'.tre ; save / ; tsave / ;
 						else
-							tsave * consensus_eIW_dep_k#concav.tre ; save / ; tsave / ;
+							tsave * consensus_eIW_dep_k'kcon'.tre ; save / ; tsave / ;
 						end
 					quote &10 *** Consensus saved *** &10 ;  
 				end
@@ -236,9 +236,9 @@ quote &10;
 			bb=fillonly ;
 			tch 1.10 ;  /* keep 10 suboptimal topologies randomly chosen from the total set */
 				if(!#eIW)
-					tsave * suboptimal_eIW_nodep_k#concav.tre ; save ; tsave /;
+					tsave * suboptimal_eIW_nodep_k'kcon'.tre ; save ; tsave /;
 				else
-					tsave * suboptimal_eIW_dep_k#concav.tre ; save ; tsave /;
+					tsave * suboptimal_eIW_dep_k'kcon'.tre ; save ; tsave /;
 				end
 			subo 0 x 0 ;
 			
@@ -265,9 +265,9 @@ quote &10;
 						end
 					stop
 					if(!#eIW)
-						export < resampling_eIW_nodep_k#concav.tre;
+						export < resampling_eIW_nodep_k'kcon'.tre;
 					else
-						export < resampling_eIW_dep_k#concav.tre;
+						export < resampling_eIW_dep_k'kcon'.tre;
 					end
 
 				ttag ; 
@@ -286,9 +286,9 @@ quote &10;
 						end
 					stop
 					if(!#eIW)
-						export < reduced_resampling_eIW_nodep_k#concav.tre;
+						export < reduced_resampling_eIW_nodep_k'kcon'.tre;
 					else
-						export < reduced_resampling_eIW_dep_k#concav.tre;
+						export < reduced_resampling_eIW_dep_k'kcon'.tre;
 					end
 
 				ttag ;
