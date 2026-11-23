@@ -853,6 +853,7 @@ dated_tree_iterative <- function(my_processed_data,
 #I guess you working directory corresponds to the location of current script
 or_path <- getwd()
 setwd("..")
+fig_path <- paste(getwd(), "/Figures/", sep = "")
 prefix <- paste(getwd(), "/holoclemensia_const/", sep = "") 
 inferior_limit <- -150
 
@@ -872,12 +873,14 @@ rgbfill  <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha <- 0.55
 
 # --- Data ---------------------------------------------------------------------
-input_A <- paste(prefix, "eIW_dep_k5.tre", sep = "")
-subopt  <- paste(prefix, "suboptimal_eIW_dep_k5.tre", sep = "")
+output_suffix <- "dep_k20"
+input_A <- paste(prefix, "eIW_dep_k20.tre", sep = "")
+subopt  <- paste(prefix, "suboptimal_eIW_dep_k20.tre", sep = "")
+annot <- "annot_20.tre"
 setwd(or_path)
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt,
                                      FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot.tre", sep = ""))
+my_processed_data$annotated <- read.mrbayes(paste(prefix, annot, sep = ""))
 
 # --- Dating -------------------------------------------------------------------
 # date_treatment tells timePaleoPhy how to read the two columns of rangeCont:
@@ -987,7 +990,7 @@ clade_tips <- list(
   Hathliacynidae     = c("Sallacyon_hoffstetteri", "MNHN_SAL_271"),
   Borhyaenidae       = c("Borhyaena_tuberata", "Arctodictis_munizi"),
   Thylacosmiliformes = c("Thylacosmiliformes_gen._et_sp._nov.", "Patagosmilus_goini"),
-  Proborhyaenidae    = c("Callistoe_vincei", "Paraborhyaena_boliviana")
+  Proborhyaenidae    = c("Callistoe_vincei", "Eomakhaira_molossus", "Paraborhyaena_boliviana")
 )
 clade_nodes <- sapply(clade_tips, function(tp) findMRCA(main_tree@phylo, tips = tp))
 
@@ -1027,9 +1030,6 @@ f3 <- f3 +
                      expand = expansion(mult = c(0.009, 0.14))) +
   theme(axis.text.x = element_text(size = 10, angle = 45, hjust = 1))
 
-# ggsave(plot = f3,
-#        filename = paste(prefix, "FigX_LTT_TreeA___blah", ".pdf", sep = ""),
-#        device = "pdf", units = "cm", height = 25, width = 35)
 
 # --- Plot with clade labels ---------------------------------------------------
 clade_layers <- lapply(names(clade_nodes), function(nm) {
@@ -1044,8 +1044,8 @@ clade_layers <- lapply(names(clade_nodes), function(nm) {
 
 f4 <- f3 + clade_layers
 f4
- ggsave(plot = f4,
-        filename = paste(prefix, "FigX_LTT_TreeA_cladelab_blah", ".pdf", sep = ""),
+ggsave(plot = f4,
+        filename = paste(fig_path, "Fig_", output_suffix, ".pdf", sep = ""),
         device = "pdf", units = "cm", height = 25, width = 35)
 
 
@@ -1091,7 +1091,7 @@ ltt_plot <- ggplot(my_ltt$lttclime, aes(x = time, y = value, color = variable)) 
                   breaks = -breaks_vec)
 ltt_plot
 ggsave(plot = ltt_plot,
-       filename = paste(prefix, "LTT", ".pdf", sep = ""),
+       filename = paste(fig_path, "LTT_", output_suffix, ".pdf", sep = ""),
        device = "pdf", units = "cm", height = 8, width = 15)
 
  
@@ -1232,7 +1232,7 @@ p2B <- p2 +
 
 # Place them side by side ####
 p1B + p2B + plot_layout(widths = c(1, 1))
-ggsave(filename = paste(prefix, "rgabm_ramasproporcionales_onlyformapped__blah.pdf", sep = ""),
+ggsave(filename = paste(fig_path, "RGABM_", output_suffix, ".pdf", sep = ""),
        device = "pdf", width = 40, height = 25, units = "cm")
 
 
