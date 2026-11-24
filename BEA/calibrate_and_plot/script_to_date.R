@@ -873,10 +873,10 @@ rgbfill  <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha <- 0.55
 
 # --- Data ---------------------------------------------------------------------
-output_suffix <- "dep_k20"
-input_A <- paste(prefix, "eIW_dep_k20.tre", sep = "")
-subopt  <- paste(prefix, "suboptimal_eIW_dep_k20.tre", sep = "")
-annot <- "annot_20.tre"
+output_suffix <- "dep_k5"
+input_A <- paste(prefix, "eIW_dep_k5.tre", sep = "")
+subopt  <- paste(prefix, "suboptimal_eIW_dep_k5.tre", sep = "")
+annot <- "annot.tre"
 setwd(or_path)
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt,
                                      FAD_file = "fossil_table.csv", age_filter = 1)
@@ -1253,7 +1253,7 @@ ggplot(RF_table, aes(x = Y, y = X, fill = RF)) +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         axis.text = element_text(size = 8))
-ggsave(filename = paste(prefix, "sensitivity_plot.pdf", sep = ""),
+ggsave(filename = paste(fig_path, "sensitivity_plot.pdf", sep = ""),
        device = "pdf", width = 15, height = 10, units = "cm")
 
 # SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
