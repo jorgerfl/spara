@@ -1257,306 +1257,202 @@ ggsave(filename = paste(fig_path, "sensitivity_plot.pdf", sep = ""),
        device = "pdf", width = 15, height = 10, units = "cm")
 
 # SUPPLEMENTARY MATERIAL FOR BABOT ET AL *####
-# Plot  Fig5A eIW_nodep_k5 *####
-input_A <- paste(prefix,"eIW_nodep_k5.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_eIW_nodep_k5.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_nodep_k5.tre", sep = ""))
+setwd(or_path)
 
-resultado_nodep_k5 <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
+# THESE STRINGS CHANGE AT EACH LOOP
+output_filename <- c("eIW_nodep_k5",
+                     "eIW_nodep_k10",
+                     "eIW_nodep_k15",
+                     "EW_dep",
+                     "EW_nodep",
+                     "reduced_EW_dep",
+                     "reduced_EW_nodep")
 
-main_tree <- resultado_nodep_k5$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
+input_suffix  <- c("eIW_nodep_k5.tre",
+                   "eIW_nodep_k10.tre",
+                   "eIW_nodep_k15.tre",
+                   "consensus_EW_dep.tre",
+                   "consensus_EW_nodep.tre",
+                   "reduced_consensus_EW_dep.tre",
+                   "reduced_consensus_EW_nodep.tre")
 
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
+subopt_suffix <- c("suboptimal_eIW_nodep_k5.tre",
+                   "suboptimal_eIW_nodep_k10.tre",
+                   "suboptimal_eIW_nodep_k15.tre",
+                   "suboptimal_EW_dep.tre",
+                   "suboptimal_EW_nodep.tre",
+                   "suboptimal_EW_dep.tre",
+                   "suboptimal_EW_nodep.tre")
 
-# Encontrar MRCA
-Marsupialia <- findMRCA(main_tree@phylo, tips = c("Monodelphis_spp", "Dasyurus_spp"))
-Hathliacynidae <- findMRCA(main_tree@phylo, tips = c("Sallacyon_hoffstetteri", "MNHN_SAL_271"))
-Borhyaenidae <- findMRCA(main_tree@phylo, tips = c("Borhyaena_tuberata", "Arctodictis_munizi"))
-Thylacosmiliformes <- findMRCA(main_tree@phylo, tips = c("Thylacosmiliformes_gen._et_sp._nov.", "Patagosmilus_goini"))
-Proborhyaenidae <- findMRCA(main_tree@phylo, tips = c("Eomakhaira_molossus", "Paraborhyaena_boliviana"))
+annot_suffix  <- c("annot_nodep_k5.tre",
+                   "annot_nodep_k10.tre",
+                   "annot_nodep_k15.tre",
+                   "annot_complete_dep_ew.tre",
+                   "annot_complete_nodep_ew.tre",
+                   "annot_reduced_dep_ew.tre",
+                   "annot_reduced_nodep_ew.tre")
 
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
+stopifnot(length(unique(lengths(list(output_filename, input_suffix,
+                                     subopt_suffix, annot_suffix)))) == 1)
 
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
 
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f5 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
+# Helpers to transfer annotations by CLADE (not by position)
+node_keys <- function(phy) {
+  tip_labs <- phy$tip.label
+  ref <- sort(tip_labs)[1]
+  pp   <- ape::prop.part(phy)
+  labs <- attr(pp, "labels")
+  internal <- vapply(seq_along(pp), function(k) {
+    s <- labs[pp[[k]]]
+    if (ref %in% s) s <- setdiff(labs, s)
+    paste(sort(s), collapse = "|")
+  }, character(1))
+  c(tip_labs, internal)
+}
+add_annotations <- function(main_tree, annotated, vars) {
+  if (!setequal(main_tree@phylo$tip.label, annotated@phylo$tip.label))
+    stop("Tip labels differ between the dated tree and the annotated tree")
   
-f5  
-ggsave(plot = f5,
-       filename = paste(prefix, "Fig5A_eIW_nodep_k5", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
+  idx <- match(node_keys(main_tree@phylo), node_keys(annotated@phylo))
+  n_miss <- sum(is.na(idx[-seq_len(Ntip(main_tree@phylo))]))
+  if (n_miss > 0)
+    warning(n_miss, " internal node(s) of the dated tree have no matching clade ",
+            "in the annotated tree (left as NA)")
+  
+  tib   <- as_tibble(annotated)
+  ei    <- main_tree@extraInfo
+  nodes <- if ("node" %in% names(ei)) ei$node else seq_len(nrow(ei))
+  
+  for (v in vars) {
+    vals <- tib[[v]][match(idx, tib$node)]
+    main_tree@extraInfo[[v]] <- as.vector(vals[nodes])
+  }
+  main_tree
+}
+prune_suboptimal_to_reference <- function(processed_data, verbose = TRUE) {
+  
+  opt <- processed_data$reference_trees$optimal_tree
+  sub <- processed_data$reference_trees$suboptimal_trees
+  
+  if (is.null(sub)) return(processed_data)   # nothing to prune
+  
+  # Reference taxa = tips of the optimal tree(s)
+  ref_tips <- if (inherits(opt, "phylo")) opt$tip.label else opt[[1]]$tip.label
+  
+  sub_list <- if (inherits(sub, "phylo")) list(sub) else lapply(seq_along(sub), function(i) sub[[i]])
+  
+  extra_by_tree <- vector("list", length(sub_list))
+  keep <- rep(TRUE, length(sub_list))
+  
+  for (k in seq_along(sub_list)) {
+    tr    <- sub_list[[k]]
+    tr$tip.label <- trimws(tr$tip.label)
+    
+    lacking <- setdiff(ref_tips, tr$tip.label)   # reference taxa missing in this tree
+    extra   <- setdiff(tr$tip.label, ref_tips)   # taxa to prune
+    
+    if (length(lacking) > 0) {
+      keep[k] <- FALSE   # cannot be fixed by pruning
+      warning("Suboptimal tree ", k, " lacks ", length(lacking),
+              " taxa present in the optimal tree (tree dropped): ",
+              paste(lacking, collapse = ", "))
+      next
+    }
+    
+    if (length(extra) > 0) tr <- ape::drop.tip(tr, extra)
+    
+    sub_list[[k]]        <- tr
+    extra_by_tree[[k]]   <- extra
+  }
+  
+  sub_list      <- sub_list[keep]
+  extra_by_tree <- extra_by_tree[keep]
+  
+  if (verbose) {
+    n_pruned <- sum(lengths(extra_by_tree) > 0)
+    all_extra <- sort(unique(unlist(extra_by_tree)))
+    cat("Suboptimal trees kept:", length(sub_list), "of", length(keep), "\n")
+    cat("Suboptimal trees pruned:", n_pruned, "\n")
+    if (length(all_extra) > 0)
+      cat("Taxa removed:", paste(all_extra, collapse = ", "), "\n")
+  }
+  
+  if (length(sub_list) == 0) {
+    processed_data$reference_trees$suboptimal_trees <- NULL
+  } else {
+    class(sub_list) <- "multiPhylo"
+    processed_data$reference_trees$suboptimal_trees <- sub_list
+  }
+  
+  processed_data
+}
 
-# Plot  Fig5B complete EW_dep *#####
-input_A <- paste(prefix,"consensus_EW_dep.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_EW_dep.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_complete_dep_ew.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f5B <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f5B  
-ggsave(plot = f5B,
-       filename = paste(prefix, "Fig5B_complete_EW_dep", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
-
-
-
-
-# Plot  FigS2.1 k10 nodep *####
-input_A <- paste(prefix,"eIW_nodep_k10.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_eIW_nodep_k10.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_nodep_k10.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f21 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f21  
-ggsave(plot = f21,
-       filename = paste(prefix, "Fig21_eIW_nodep_k10", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
-
-# Plot  FigS2.3 k15 nodep *####
-input_A <- paste(prefix,"eIW_nodep_k15.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_eIW_nodep_k15.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_nodep_k15.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f23 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f23  
-ggsave(plot = f23,
-       filename = paste(prefix, "Fig23_eIW_nodep_k15", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
-
-# Plot  FigS2.4 k15 dep *####
-input_A <- paste(prefix,"eIW_dep_k15.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_eIW_dep_k15.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_dep_k15.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f24 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f24  
-ggsave(plot = f24,
-       filename = paste(prefix, "Fig24_eIW_dep_k15", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
-
-# Plot  FigS2.5 reduced EW nodep *####
-input_A <- paste(prefix,"reduced_consensus_EW_nodep.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_EW_nodep.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_reduced_nodep_ew.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f25 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f25  
-ggsave(plot = f25,
-       filename = paste(prefix, "Fig25_reduced_ew_nodep", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
-
-# Plot  FigS2.6 reduced EW_dep *####
-input_A <- paste(prefix,"reduced_consensus_EW_dep.tre", sep = "")
-subopt  <- paste(prefix,"suboptimal_EW_dep.tre", sep = "") 
-my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt, FAD_file = "fossil_table.csv", age_filter = 1)
-my_processed_data$annotated <- read.mrbayes(paste(prefix, "annot_reduced_dep_ew.tre", sep = ""))
-
-resultado_EW_dep <- dated_tree_iterative(my_processed_data = my_processed_data, vartime = 3)
-
-main_tree <- resultado_EW_dep$resul_dating$main_tree
-tib_annotated <- as_tibble(my_processed_data$annotated)  
-
-main_tree@extraInfo$mean_bm  <- as.vector(tib_annotated$mean_bm)  
-main_tree@extraInfo$mean_rga <- as.vector(tib_annotated$mean_rga)
-main_tree@extraInfo$support  <- as.vector(tib_annotated$support)
-
-# Modificar los tip.labels del árbol
-main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
-
-# Base plot
-f3 <- ggtree(main_tree, ladderize = TRUE, right = TRUE) # + theme_tree2()
-#f3 <- revts(f3)
-
-# Extract transformed data (after revts)
-plot_data_transformed <- f3$data
-
-# Using these transformed data for plotting
-internal_data <- plot_data_transformed[!plot_data_transformed$isTip & plot_data_transformed$median_age > 0, ]
-
-# Add layers
-f26 <- f3 +
-  geom_tree(layout = "rectangular", size = 0.95, colour="#4A4847") +
-  geom_text(data = plot_data_transformed,
-            aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
-  geom_tiplab(size = 3.0, offset = 0.5, align = F) +
-  scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
-                     expand = expansion(mult = c(0.009, 0.30)))
-
-f26  
-ggsave(plot = f26,
-       filename = paste(prefix, "Fig26_reduced_EW_dep", ".pdf", sep = ""),
-       device = "pdf", units = "cm", height = 25, width = 35)
+# Looping to generate trees
+for (i in seq_along(input_suffix)) {
+  
+  cat("\n -- I am working on:", input_suffix[[i]], "--\n")
+  
+  input_A <- paste0(prefix, input_suffix[[i]])
+  subopt  <- paste0(prefix, subopt_suffix[[i]])
+  annot   <- paste0(prefix, annot_suffix[[i]])
+  filename <- paste0(fig_path, "SUPP_", output_filename[[i]], ".pdf")
+  
+  missing_files <- c(input_A, subopt, annot)[!file.exists(c(input_A, subopt, annot))]
+  if (length(missing_files) > 0) {
+    warning("Skipping ", output_filename[[i]], ": missing file(s): ",
+            paste(missing_files, collapse = ", "))
+    next
+  }
+  
+  my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt,
+                                       FAD_file = "fossil_table.csv", age_filter = 1)
+  
+  # Prune suboptimal trees to the taxa of the optimal tree(s)
+  my_processed_data <- prune_suboptimal_to_reference(my_processed_data)
+  
+  my_processed_data$annotated <- read.mrbayes(annot)
+  
+  resultado <- if (dating_mode == "minMax") {
+    dated_tree_iterative(my_processed_data = my_processed_data,
+                         node_constraints  = list(
+                           list(taxa = "root", age = 125)),
+                         midpoint_taxa = c("Maelestes_gobiensis", "Asioryctes_nemegtensis"),
+                         vartime = vartime_mean, vartime_sd = vartime_sd_val,
+                         seed = seed_val)
+  } else {
+    dated_tree_iterative(my_processed_data = my_processed_data,
+                         node_constraints  = list(
+                           list(taxa = "root", age = 125)),
+                         vartime = vartime_mean, vartime_sd = vartime_sd_val,
+                         seed = seed_val,
+                         date_treatment = "firstLast",
+                         add_terminal = TRUE, inc_term_adj = TRUE)
+  }
+  
+  main_tree <- resultado$resul_dating$main_tree
+  
+  # Transfer annotations by clade, before changing tip labels
+  main_tree <- add_annotations(main_tree, my_processed_data$annotated,
+                               vars = c("mean_bm", "mean_rga", "support"))
+  
+  # Modify tip labels for plotting
+  main_tree@phylo$tip.label <- gsub("_", " ", main_tree@phylo$tip.label)
+  
+  # Base plot (tree drawn once, with the style set here)
+  fy <- ggtree(main_tree, ladderize = TRUE, right = TRUE,
+               size = 0.95, colour = "#4A4847")   # + theme_tree2()
+  
+  # Transformed data (after ladderize)
+  plot_data_transformed <- fy$data
+  
+  # Add layers
+  fx <- fy +
+    geom_text(data = plot_data_transformed[!plot_data_transformed$isTip, ],
+              aes(x = x, label = support), size = 2.75, hjust = 1, vjust = -0.3) +
+    geom_tiplab(size = 3.0, offset = 0.5, align = FALSE) +
+    scale_x_continuous(breaks = breaks_vec, labels = abs(breaks_vec),
+                       expand = expansion(mult = c(0.009, 0.30)))
+  
+  ggsave(plot = fx, filename = filename,
+         device = "pdf", units = "cm", height = 25, width = 35)
+}

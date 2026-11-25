@@ -150,17 +150,12 @@ quote &10;
 			quote &10 ========= Dependencies activated ========= &10 ; 
 		end	
 
-		loop =concav 5+5 20 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
-			
-			if(#concav < 20)
-				set kcon #concav ; 
-			else
-				set kcon 3 ; 
-			end
-
-				piwe = 'kcon' ;
-				xpi ({10} /'kcon';
-				k0 ; 
+		loop =concav 5+5 15 /* iterating across concavities from 5 up to 15 and increasing by 5 each time */ 
+	 				
+			set kcon #concav ; 
+			piwe = 'kcon' ;
+			xpi ({10} /'kcon';
+			k0 ; 
 			
 			rseed * ;			
 							/* searches : if argument three is one, run in parallel */
