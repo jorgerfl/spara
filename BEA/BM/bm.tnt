@@ -28,14 +28,14 @@ Andinodelphys_cochabambensis  		65.12  64.87  0.1094  0.678
 Mayulestes_ferox  					65.12  64.87  0.397  0.568
 Allqokirus_australis  				65.12  64.87  0.257  0.46
 Patene_simpsoni  					53.00  50.00  1.35  ?
-Hondadelphys_fieldsi  				12.39  11.45  3.7  0.41
+Hondadelphys_fieldsi  				12.39  11.45  3.7  0.60
 Stylocynus_paranensis  				6.92  5.17  31.05  0.61
 Sallacyon_hoffstetteri  			29.4  25.82  2.8  ?
 MNHN_SAL_271						29.4  25.82  ?  ?
 Sipalocyon_gracilis  				17.5  15.5  2.11  0.33
 Acyon_myctoderos  					13.1  12.4  15.25  0.27
 Cladosictis_patagonica  			18.5  15.5  6.6  0.17
-Lycopsis_longirostrus  				12.39  11.84  29.77  0.13
+Lycopsis_longirostrus  				12.39  11.84  29.77  0.19
 Lycopsis_padillai  					15.43  15.14  22.0  ?
 Lycopsis_torresi  					17.5  16.2  25.96  0.3
 Lycopsis_viverensis  				9.43  9.07  14.5  0.26
@@ -51,7 +51,7 @@ Patagosmilus_goini  				15.5  11.81  16.0  ?
 Thylacosmilus_atrox  				7.24  3.04  117.4  0.00
 Proborhyaena_gigantea  				29.4  24.2  200.00  0.00
 Eomakhaira_molossus  				33.00  32.00  9.9  ?
-Thylacosmiliformes_gen._et_sp._nov. 13.46  11.81  5.57  0.23
+Thylacosmiliformes_gen._et_sp._nov. 13.46  11.81  5.57  0.41
 Anachlysictis_gracilis  			13.46  11.81  17.00  0.00
 Pampacynus_pascuali  				56.00  47.8  8.41  0.31
 Arminiheringia_auceta  				45.00  39.5  31.5  0.00
@@ -64,7 +64,6 @@ cname
 {2 BM_(kg);
 {3 RGA;
 ;
-
 
 
 cd ..; 
@@ -88,7 +87,7 @@ var :
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
-proc consensus_EW_nodep.tre;	/* this tree is read from the folder holoclemensia_const - change the cd line if needed */
+proc eIW_dep_k15.tre;	/* this tree is read from the folder holoclemensia_const - change the cd line if needed */
 
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
@@ -155,7 +154,7 @@ endtrav
 /* ---------------------------------------------- */
 /* 3 step : read tree with support values as tags */
 /* ---------------------------------------------- */
-proc [resampling_EW_nodep.tre; /* this tree is read from the folder holoclemensia_const - change the cd line if needed */
+proc [resampling_eIW_dep_k15.tre; /* this tree is read from the folder holoclemensia_const - change the cd line if needed */
 
 loop =ntag 0 nnodes[1]
 	if(#ntag != root)
@@ -204,6 +203,6 @@ loop =nodito 0 nnodes[0]
 	stop 
 ttag);
 taxna=;
-export < annot_complete_nodep_ew.tre;
+export < annot_15.tre;
 cd .. ;
 proc/; 

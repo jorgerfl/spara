@@ -873,10 +873,10 @@ rgbfill  <- rgb(red = 120, green = 180, blue = 220, maxColorValue = 255)
 my_alpha <- 0.55
 
 # --- Data ---------------------------------------------------------------------
-output_suffix <- "dep_k5"
-input_A <- paste(prefix, "eIW_dep_k5.tre", sep = "")
-subopt  <- paste(prefix, "suboptimal_eIW_dep_k5.tre", sep = "")
-annot <- "annot.tre"
+output_suffix <- "dep_k10"
+input_A <- paste(prefix, "eIW_dep_k10.tre", sep = "")
+subopt  <- paste(prefix, "suboptimal_eIW_dep_k10.tre", sep = "")
+annot <- "annot_10.tre"
 setwd(or_path)
 my_processed_data <- prepare_my_data(input_A, suboptimal_tree_file = subopt,
                                      FAD_file = "fossil_table.csv", age_filter = 1)

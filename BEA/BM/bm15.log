@@ -1,0 +1,351 @@
+Reading from bm.tnt 
+Matrices will be read as alpha-numeric data 
+Matrix space: allocate for up to 32 states 
+Matrix (4x53, 32 states). Memory required for data: 0.62 Mbytes 
+ 
+WARNING: 
+Taxon 0 (Prokennalestes_spp), char. 0 (block 1): continuous characters with
+maximum beyond 65.000 will be rescaled to fit the 0-65 range 
+ 
+Current directory is /home/usuario/gTNT/mydata/spara/BEA 
+Current directory is /home/usuario/gTNT/mydata/spara/BEA/holoclemensia_const 
+Macros will use floating point operations 
+Macro language is ON 
+Macros: 50.5 Kb in use, 51.8 Kb free
+Floating point printing uses 4 digits 
+Using the same sequence for plotting and traversing trees 
+Reading from eIW_dep_k15.tre 
+'tree(s) from TNT, for data in probor26.tnt'
+1 trees read (trees 0-0) 
+Again reading from bm.tnt 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 2, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Doing tree 0, char. 3, and var. anc_state 
+Reading from resampling_eIW_dep_k15.tre 
+Again reading from bm.tnt 
+Read 1 tree from Newick tree-file (tree 1) (stored tree-tags as well) 
+Var. 742 ntag_supp: 0 
+    ntag_supp[0]: 0 
+    ntag_supp[1]: 0 
+    ntag_supp[2]: 0 
+    ntag_supp[3]: 0 
+    ntag_supp[4]: 0 
+    ntag_supp[5]: 0 
+    ntag_supp[6]: 0 
+    ntag_supp[7]: 0 
+    ntag_supp[8]: 0 
+    ntag_supp[9]: 0 
+    ntag_supp[10]: 0 
+    ntag_supp[11]: 0 
+    ntag_supp[12]: 0 
+    ntag_supp[13]: 0 
+    ntag_supp[14]: 0 
+    ntag_supp[15]: 0 
+    ntag_supp[16]: 0 
+    ntag_supp[17]: 0 
+    ntag_supp[18]: 0 
+    ntag_supp[19]: 0 
+    ntag_supp[20]: 0 
+    ntag_supp[21]: 0 
+    ntag_supp[22]: 0 
+    ntag_supp[23]: 0 
+    ntag_supp[24]: 0 
+    ntag_supp[25]: 0 
+    ntag_supp[26]: 0 
+    ntag_supp[27]: 0 
+    ntag_supp[28]: 0 
+    ntag_supp[29]: 0 
+    ntag_supp[30]: 0 
+    ntag_supp[31]: 0 
+    ntag_supp[32]: 0 
+    ntag_supp[33]: 0 
+    ntag_supp[34]: 0 
+    ntag_supp[35]: 0 
+    ntag_supp[36]: 0 
+    ntag_supp[37]: 0 
+    ntag_supp[38]: 0 
+    ntag_supp[39]: 0 
+    ntag_supp[40]: 0 
+    ntag_supp[41]: 0 
+    ntag_supp[42]: 0 
+    ntag_supp[43]: 0 
+    ntag_supp[44]: 0 
+    ntag_supp[45]: 0 
+    ntag_supp[46]: 0 
+    ntag_supp[47]: 0 
+    ntag_supp[48]: 0 
+    ntag_supp[49]: 0 
+    ntag_supp[50]: 0 
+    ntag_supp[51]: 0 
+    ntag_supp[52]: 0 
+    ntag_supp[53]: 0 
+    ntag_supp[54]: 87 
+    ntag_supp[55]: 100 
+    ntag_supp[56]: 0 
+    ntag_supp[57]: 100 
+    ntag_supp[58]: 75 
+    ntag_supp[59]: 83 
+    ntag_supp[60]: 100 
+    ntag_supp[61]: 0 
+    ntag_supp[62]: 0 
+    ntag_supp[63]: 83 
+    ntag_supp[64]: 99 
+    ntag_supp[65]: 72 
+    ntag_supp[66]: 0 
+    ntag_supp[67]: 0 
+    ntag_supp[68]: 100 
+    ntag_supp[69]: 100 
+    ntag_supp[70]: 0 
+    ntag_supp[71]: 100 
+    ntag_supp[72]: 99 
+    ntag_supp[73]: 100 
+    ntag_supp[74]: 100 
+    ntag_supp[75]: 77 
+    ntag_supp[76]: 77 
+    ntag_supp[77]: 71 
+    ntag_supp[78]: 87 
+    ntag_supp[79]: 77 
+    ntag_supp[80]: 92 
+    ntag_supp[81]: 86 
+    ntag_supp[82]: 93 
+    ntag_supp[83]: 82 
+    ntag_supp[84]: 76 
+    ntag_supp[85]: 97 
+    ntag_supp[86]: 64 
+    ntag_supp[87]: 0 
+    ntag_supp[88]: 0 
+    ntag_supp[89]: 62 
+    ntag_supp[90]: 87 
+    ntag_supp[91]: 0 
+    ntag_supp[92]: 76 
+    ntag_supp[93]: 0 
+    ntag_supp[94]: 89 
+    ntag_supp[95]: 100 
+    ntag_supp[96]: 53 
+    ntag_supp[97]: 0 
+    ntag_supp[98]: 76 
+    ntag_supp[99]: 51 
+    ntag_supp[100]: 56 
+    ntag_supp[101]: 0 
+    ntag_supp[102]: 87 
+    ntag_supp[103]: 94 
+    ntag_supp[104]: 100 
+ 
+WARNING: 
+Existing tree-tags will be erased 
+ 
+Copied legends: "Tree 0" 
+Taxon names is ON 
+ 
+WARNING: 
+File "annot_15.tre" already exists.  It will be overwritten. 
+ 
+Saved trees (Nexus format) to file annot_15.tre 
+Current directory is /home/usuario/gTNT/mydata/spara/BEA 
