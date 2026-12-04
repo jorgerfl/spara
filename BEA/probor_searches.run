@@ -195,6 +195,7 @@ quote &10;
 							stop
 				silent - all ; 
 				if('wild_counter') /* at least one taxon is wildcard? Then prune */
+					ne //{10} ;
 					ne * /{10} ;
 			
 									/* save trees to parenthetical format */
@@ -205,6 +206,7 @@ quote &10;
 								end
 					quote &10 *** Reduced Consensus saved *** &10 ; 
 				else
+					quote - THERE ARE NO PRUNABLE TAXA;
 					ne * ;
 					set extras ntrees ;
 						if(!#eIW)
@@ -326,7 +328,9 @@ rseed * ; k0 ; tv - ;
 			ptnt begin EW_nodep 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
 			unique ; best ; bbreak ; 
 		else if(%3 == 0)
+			timeout 00:30:00;
 			xmult = hit 100 drift 20 noratchet chklevel 1 level 5 ; bb ;
+			timeout 00:00:00;
 		end end
 		tsave * EW_nodep.tre ; save ; tsave / ;
 		ne * ; tsave * consensus_EW_nodep.tre ; save / ; tsave / ;		
@@ -350,12 +354,14 @@ rseed * ; k0 ; tv - ;
 			silent - all ; 
 			if('wild_counter')
 				agroup ;
+				ne //{10} ;
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
 				tsave * reduced_consensus_EW_nodep.tre ;  save / ; tsave / ;
 				quote &10 *** Reduced Consensus saved *** &10 ; 
 			else
+				quote - THERE ARE NO PRUNABLE TAXA;
 				ne * ;
 				tsave * consensus_EW_nodep.tre ;  save / ; tsave / ;
 				quote &10 *** Consensus saved *** &10 ; 
@@ -416,7 +422,9 @@ rseed * ; k0 ; tv - ;
 			ptnt begin EW_dep 10 = xm = hit 10  drift 20 noratchet chklevel 1 level 5 ; ; return ; ptnt wait; ptnt get . ;  ptnt close ;
 			unique ; best ; bbreak ; 
 		else if(%3 == 0)
+			timeout 00:30:00;
 			xmult = hit 100 drift 20 noratchet chklevel 1 level 5 ; bb ;
+			timeout 00:00:00;
 		end end
 		tsave * EW_dep.tre ; save ; tsave / ;
 		ne * ; tsave * consensus_EW_dep.tre ; save / ; tsave / ;		
@@ -440,12 +448,14 @@ rseed * ; k0 ; tv - ;
 			silent - all ; 
 			if('wild_counter')
 				agroup ;
+				ne //{10} ;
 				ne * /{10} ;
 	
 					/* save trees to parenthetical format */
 				tsave * reduced_consensus_EW_dep.tre ; save / ; tsave / ; 
 				quote &10 *** Reduced Consensus saved *** &10 ; 
 			else 
+				quote - THERE ARE NO PRUNABLE TAXA;
 				ne * ;
 				tsave * consensus_EW_dep.tre ; save / ; tsave / ; 
 				quote &10 *** Consensus saved *** &10 ; 
@@ -495,7 +505,7 @@ rseed * ; k0 ; tv - ;
 		end
 		ttag ; ttag - ; k0;
 
-
+ 
 log / ;
 silent - all ;
 procedure / ;
