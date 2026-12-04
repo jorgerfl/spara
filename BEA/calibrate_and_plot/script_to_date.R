@@ -1260,37 +1260,37 @@ ggsave(filename = paste(fig_path, "sensitivity_plot.pdf", sep = ""),
 setwd(or_path)
 
 # THESE STRINGS CHANGE AT EACH LOOP
-output_filename <- c("eIW_nodep_k5",
-                     "eIW_nodep_k10",
-                     "eIW_nodep_k15",
-                     "EW_dep",
-                     "EW_nodep",
-                     "reduced_EW_dep",
-                     "reduced_EW_nodep")
+output_filename <- "reduced_EW_dep"  #c("eIW_nodep_k5",
+                     #"eIW_nodep_k10",
+                     #"eIW_nodep_k15",
+                     #"EW_dep",
+                     #"EW_nodep",
+                     #"reduced_EW_dep",
+                     #"reduced_EW_nodep")
 
-input_suffix  <- c("eIW_nodep_k5.tre",
-                   "eIW_nodep_k10.tre",
-                   "eIW_nodep_k15.tre",
-                   "consensus_EW_dep.tre",
-                   "consensus_EW_nodep.tre",
-                   "reduced_consensus_EW_dep.tre",
-                   "reduced_consensus_EW_nodep.tre")
+input_suffix  <- "reduced_consensus_EW_dep.tre" #c("eIW_nodep_k5.tre",
+                 # "eIW_nodep_k10.tre",
+                 #   "eIW_nodep_k15.tre",
+                  # "consensus_EW_dep.tre",
+                  # "consensus_EW_nodep.tre",
+                  # "reduced_consensus_EW_dep.tre",
+                  # "reduced_consensus_EW_nodep.tre")
 
-subopt_suffix <- c("suboptimal_eIW_nodep_k5.tre",
-                   "suboptimal_eIW_nodep_k10.tre",
-                   "suboptimal_eIW_nodep_k15.tre",
-                   "suboptimal_EW_dep.tre",
-                   "suboptimal_EW_nodep.tre",
-                   "suboptimal_EW_dep.tre",
-                   "suboptimal_EW_nodep.tre")
+subopt_suffix <- "suboptimal_EW_dep.tre"  #c("suboptimal_eIW_nodep_k5.tre",
+                  # "suboptimal_eIW_nodep_k10.tre",
+                   #"suboptimal_eIW_nodep_k15.tre",
+                   #"suboptimal_EW_dep.tre",
+                   #"suboptimal_EW_nodep.tre",
+                   #"suboptimal_EW_dep.tre",
+                   #"suboptimal_EW_nodep.tre")
 
-annot_suffix  <- c("annot_nodep_k5.tre",
-                   "annot_nodep_k10.tre",
-                   "annot_nodep_k15.tre",
-                   "annot_complete_dep_ew.tre",
-                   "annot_complete_nodep_ew.tre",
-                   "annot_reduced_dep_ew.tre",
-                   "annot_reduced_nodep_ew.tre")
+annot_suffix  <- "annot_reduced_dep_ew.tre" #c("annot_nodep_k5.tre",
+                   #"annot_nodep_k10.tre",
+                   #"annot_nodep_k15.tre",
+                   #"annot_complete_dep_ew.tre",
+                   #"annot_complete_nodep_ew.tre",
+                   #"annot_reduced_dep_ew.tre",
+                   #"annot_reduced_nodep_ew.tre")
 
 stopifnot(length(unique(lengths(list(output_filename, input_suffix,
                                      subopt_suffix, annot_suffix)))) == 1)

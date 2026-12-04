@@ -87,7 +87,7 @@ var :
 /* ---------------------------------------------------------------------------------------------------- */
 /* 1 step: read dated tree from R (node ages and branch lengths representing time will be read as tags) */
 /* ---------------------------------------------------------------------------------------------------- */
-proc eIW_dep_k15.tre;	/* this tree is read from the folder holoclemensia_const - change the cd line if needed */
+proc reduced_consensus_EW_dep.tre;	/* this tree is read from the folder holoclemensia_const - change the cd line if needed */
 
 set size (nnodes[0]+1) ;
 set scored_max_bm 200 ;		/* from Proborhyaena_gigantea */
@@ -154,7 +154,7 @@ endtrav
 /* ---------------------------------------------- */
 /* 3 step : read tree with support values as tags */
 /* ---------------------------------------------- */
-proc [resampling_eIW_dep_k15.tre; /* this tree is read from the folder holoclemensia_const - change the cd line if needed */
+proc [reduced_resampling_EW_dep.tre; /* this tree is read from the folder holoclemensia_const - change the cd line if needed */
 
 loop =ntag 0 nnodes[1]
 	if(#ntag != root)
@@ -203,6 +203,6 @@ loop =nodito 0 nnodes[0]
 	stop 
 ttag);
 taxna=;
-export < annot_15.tre;
+export < annot_reduced_dep_ew.tre;
 cd .. ;
 proc/; 
